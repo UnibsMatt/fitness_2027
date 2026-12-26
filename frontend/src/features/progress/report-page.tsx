@@ -11,7 +11,7 @@ import { percent } from "./chart-data";
 import { useReport } from "./hooks";
 import { Improvements } from "./report/improvements";
 import { ReportMonths } from "./report/report-months";
-import { useLightPrint } from "./report/use-light-print";
+import { useLightPrint } from "@/hooks/use-light-print";
 import { progressText } from "./messages";
 
 const t = progressText.report;

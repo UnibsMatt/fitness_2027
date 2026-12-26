@@ -151,6 +151,10 @@ export interface PrepPlan {
   daily: { date: string; meals: { slot: Slot; title: string; status: "ready" | "finish" | "fresh"; note: string }[] }[];
 }
 
+/** Whole weeks for the printed pages. */
+export interface TrainingPrintWeek { week: ChallengeWeek; workouts: Workout[] }
+export interface RecipesPrintWeek { plan: MealPlan; recipes: Recipe[] } // every recipe in the plan once
+
 export interface DailyLog {
   date: string; water_ml: number; notes: string; weight_kg: number | null; waist_cm: number | null; sleep_hours: number | null;
   energy: number | null; recovery: number | null; soreness: number | null; // 1-5

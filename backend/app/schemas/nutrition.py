@@ -232,3 +232,13 @@ class ProductOut(Schema):
     allergens_verified: bool
     per_100g: Nutrients
     blocked_by: list[str]
+
+
+class PrintInput(Input):
+    week: date
+    weeks: int = Field(default=1, ge=1, le=4)
+
+
+class RecipesPrintWeek(Schema):
+    plan: MealPlanOut
+    recipes: list[RecipeOut]  # every recipe in the plan once

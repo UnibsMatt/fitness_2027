@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router";
 
 import { EmptyState, ErrorState, Page } from "@/components/layout/page";
 import { Button } from "@/components/ui/button";
+import { PrintLink } from "@/features/print/print-link";
 import type { MealPlan } from "@/types/api";
 import { addDays, mondayOf, todayIso } from "@/utils/format";
 
@@ -76,7 +77,12 @@ export function MealPlanPage() {
     <Page
       title={text.title}
       description={text.description}
-      actions={plan.data && !isPast ? <RegenerateDialog week={week} /> : undefined}
+      actions={
+        <>
+          <PrintLink to="/print/recipes" />
+          {plan.data && !isPast && <RegenerateDialog week={week} />}
+        </>
+      }
     >
       <div className="grid gap-6">
         <WeekNav week={week} onChange={setWeek} />

@@ -28,6 +28,7 @@ include = ["app*"]
 
 [tool.setuptools.package-data]
 "app.seed" = ["*.csv", "*.json", "*.txt"]
+"app.locales" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

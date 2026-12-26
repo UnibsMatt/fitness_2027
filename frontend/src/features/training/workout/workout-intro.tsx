@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Page } from "@/components/layout/page";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { PrintLink } from "@/features/print/print-link";
 import type { Workout } from "@/types/api";
 import { formatDate, formatMinutes, todayIso } from "@/utils/format";
 import { useStartWorkout } from "../hooks";
@@ -21,6 +22,7 @@ export function WorkoutIntro({ workout }: { workout: Workout }) {
     <Page
       title={workout.title}
       description={t.about(formatDate(workout.scheduled_on, "long"), formatMinutes(workout.estimated_minutes))}
+      actions={<PrintLink to={`/print/training?week=${workout.week_number}&weeks=1`} />}
     >
       <div data-phase={workout.phase} className="max-w-xl space-y-5">
         <div className="flex flex-wrap gap-2">

@@ -34,6 +34,7 @@ Before onboarding, every endpoint that needs a profile returns 409.
 | POST /challenges/current/stop | | `Challenge` |
 | GET /challenges/current/report | | `FinalReport` |
 | GET /training/calendar | `?start=&end=` (at most 200 days) | `WorkoutSummary[]` |
+| GET /training/print | `?first=&weeks=` (week number, 1-20 weeks) | `TrainingPrintWeek[]` |
 | GET /exercises | `?q=&pattern=&available=` | `Exercise[]` |
 | GET /exercises/{id} | | `Exercise & {alternatives: Exercise[]}` |
 | GET /workouts/{id} | | `Workout` |
@@ -45,6 +46,7 @@ Before onboarding, every endpoint that needs a profile returns 409.
 | POST /workouts/{id}/complete | `WorkoutLogInput` | `Workout` |
 | PATCH /workouts/{id}/schedule | `{scheduled_on}` (same week, free day) | `Workout` |
 | GET /meal-plans | `?week=` (any day in the week) | `MealPlan` or `null` |
+| POST /meal-plans/print | `{week, weeks}` (1-4); plans missing weeks first | `RecipesPrintWeek[]` |
 | POST /meal-plans | `{week, regenerate: boolean}` | 201 `MealPlan` |
 | GET /meal-plans/meals/{id} | | `MealDetail` |
 | PATCH /meal-plans/meals/{id} | `{completed}` | `Meal` |

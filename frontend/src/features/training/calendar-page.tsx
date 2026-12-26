@@ -5,6 +5,7 @@ import { Link, useSearchParams } from "react-router";
 import { EmptyState, ErrorState, Page, PageSkeleton } from "@/components/layout/page";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PrintLink } from "@/features/print/print-link";
 import type { Challenge, WorkoutSummary } from "@/types/api";
 import { todayIso } from "@/utils/format";
 import { buildWeeks, currentWeekNumber } from "./calendar/calendar-logic";
@@ -73,11 +74,14 @@ function Calendar({ challenge, workouts }: { challenge: Challenge; workouts: Wor
       title={t.title}
       description={t.description(challenge.split_name, challenge.days_per_week)}
       actions={
-        <Button asChild variant="outline">
-          <Link to="/training/exercises">
-            <Dumbbell aria-hidden /> {t.exercises}
-          </Link>
-        </Button>
+        <>
+          <PrintLink to={`/print/training?week=${week.number}&weeks=${view === "month" ? 4 : 1}`} />
+          <Button asChild variant="outline">
+            <Link to="/training/exercises">
+              <Dumbbell aria-hidden /> {t.exercises}
+            </Link>
+          </Button>
+        </>
       }
     >
       <div data-phase={week.phase} className="grid gap-6 lg:grid-cols-[1fr_18rem]">

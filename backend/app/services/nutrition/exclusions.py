@@ -17,6 +17,7 @@ from app.services.nutrition.vocabulary import (
     GROUPS,
     LABEL_WORDS,
     LOOKALIKES,
+    SAME_FOOD,
     Group,
 )
 
@@ -51,7 +52,7 @@ class Term:
     label: str
     phrase: Words
     groups: tuple[Group, ...]
-    also: tuple[Words, ...]  # other names of the same catalogue food
+    also: tuple[Words, ...]  # other names of the same food
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,7 @@ class Facts:
     texts: tuple[tuple[Words, str], ...]
 
 
+TRANSLATED = tuple(tuple(words(name) for name in names) for names in SAME_FOOD)
 LOOKALIKE_WORDS = {
     words(word): tuple(words(phrase) for phrase in phrases) for word, phrases in LOOKALIKES.items()
 }
@@ -152,6 +154,9 @@ class Exclusions:
                 names = _names(food)
                 if any(same(phrase, name) for name in names):
                     also += names
+        for names in TRANSLATED:
+            if any(same(phrase, name) for name in names):
+                also += names
         return Term(label, phrase, groups, also)
 
     def _facts(self, food: FoodLike) -> Facts:

@@ -221,3 +221,8 @@ class FinalReportOut(Schema):
     meal_adherence: float | None
     journal: list[JournalOut]
     highlights: list[Translated]
+
+
+class TrainingPrintWeek(Schema):
+    week: ChallengeWeekOut
+    workouts: list[WorkoutOut]

@@ -141,3 +141,18 @@
     scroll-behavior: auto !important;
   }
 }
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+@media print {
+  html {
+    font-size: 11pt;
+  }
+  /* The sheet has its own margins. */
+  main > div {
+    max-width: none;
+    padding: 0;
+  }
+}

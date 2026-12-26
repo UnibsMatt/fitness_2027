@@ -16,7 +16,10 @@ from app.schemas.nutrition import (
     MealPlanOut,
     MealRecipeInput,
     PrepPlanOut,
+    PrintInput,
+    RecipesPrintWeek,
 )
+from app.services import printing
 from app.services.nutrition import meals, planner, prep
 from app.services.nutrition.presenter import plan_out
 
@@ -32,6 +35,11 @@ def read(week: date, ctx: Context, db: Db) -> MealPlanOut | None:
 @router.post("", status_code=201)
 def create(body: MealPlanInput, ctx: Context, db: Db) -> MealPlanOut:
     return plan_out(db, ctx, planner.request_plan(db, ctx, body.week, body.regenerate))
+
+
+@router.post("/print")
+def print_weeks(body: PrintInput, ctx: Context, db: Db) -> list[RecipesPrintWeek]:
+    return printing.recipe_weeks(db, ctx, body.week, body.weeks)
 
 
 @router.get("/prep")
