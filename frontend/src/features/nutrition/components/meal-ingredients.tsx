@@ -11,6 +11,7 @@ import type { Ingredient, MealDetail } from "@/types/api";
 import { ALLERGEN_LABELS, ingredientAmount } from "@/utils/format";
 
 import { useChangeIngredient } from "../hooks";
+import { nutritionText } from "../messages";
 import { GramsField } from "./grams-field";
 
 type Substitute = { food_id: string; name: string };
@@ -24,7 +25,7 @@ function SwapMenu(props: { ingredient: Ingredient; options: Substitute[]; disabl
           size="icon"
           className="size-11"
           disabled={props.disabled}
-          aria-label={`Swap ${props.ingredient.name}`}
+          aria-label={nutritionText.ingredients.swap(props.ingredient.name)}
         >
           <ArrowLeftRight aria-hidden />
         </Button>
@@ -46,10 +47,10 @@ export function MealIngredients({ meal }: { meal: MealDetail }) {
   return (
     <section aria-labelledby="ingredients-title">
       <h2 id="ingredients-title" className="text-xl">
-        Ingredients
+        {nutritionText.ingredients.title}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        For one person. Change an amount or swap an ingredient: every swap offered follows your rules, and your shopping list updates for everyone you cook for.
+        {nutritionText.ingredients.help}
       </p>
       <ul className="mt-3 divide-y divide-border" aria-busy={change.isPending}>
         {meal.ingredients.map((ingredient) => {

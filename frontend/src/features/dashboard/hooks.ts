@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import type { Dashboard } from "@/types/api";
 
 import * as dashboardApi from "./api";
+import { dashboardText } from "./messages";
 
 export const useDashboard = () => useQuery({ queryKey: ["dashboard"], queryFn: dashboardApi.getDashboard });
 
@@ -20,7 +21,7 @@ export function useSaveLog(date: string) {
       await client.cancelQueries({ queryKey });
       client.setQueryData<Dashboard>(queryKey, (today) => today && { ...today, log: { ...today.log, ...change } });
     },
-    onError: (error) => toast.error(`That was not saved. ${error.message}`),
+    onError: (error) => toast.error(dashboardText.saveFailed(error.message)),
     // Reading the day again also takes back a change that failed.
     onSettled: () => {
       if (client.isMutating({ mutationKey }) !== 1) return;

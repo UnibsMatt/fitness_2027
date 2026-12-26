@@ -1,5 +1,6 @@
 import { Toaster as Sonner } from "sonner";
 import { useTheme } from "@/hooks/use-theme";
+import { notificationText } from "@/components/messages";
 
 export function Toaster() {
   const { theme } = useTheme();
@@ -7,6 +8,7 @@ export function Toaster() {
     <Sonner
       theme={theme}
       position="top-center"
+      containerAriaLabel={notificationText.title}
       toastOptions={{
         style: {
           background: "var(--raised)",

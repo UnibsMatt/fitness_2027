@@ -4,9 +4,13 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
 
 from fastapi import APIRouter, Depends, FastAPI, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from sqlalchemy import text
+from starlette.exceptions import HTTPException
 
 from app.api import (
     auth,
@@ -27,6 +31,7 @@ from app.api import (
 from app.api.deps import Db, check_csrf
 from app.core.config import get_settings
 from app.core.errors import DomainError
+from app.core.i18n import LocaleMiddleware, current_locale, tr
 from app.services.challenge.sync import sync_everyone
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -73,6 +78,8 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type", "X-CSRF-Token"],
     )
 
+    app.add_middleware(LocaleMiddleware)
+
     api = APIRouter(prefix="/api", dependencies=[Depends(check_csrf)])
     for module in (
         auth, users, profile, challenges, training, exercises, workouts, nutrition, recipes,
@@ -89,7 +96,24 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(DomainError)
     async def domain_error(_: Request, error: DomainError) -> JSONResponse:
-        return JSONResponse({"detail": error.message}, status_code=error.status_code)
+        return JSONResponse({"detail": tr(error.message)}, status_code=error.status_code)
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request: Request, error: HTTPException) -> Response:
+        if isinstance(error.detail, str):
+            error = HTTPException(error.status_code, tr(error.detail), error.headers)
+        return await http_exception_handler(request, error)
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, error: RequestValidationError) -> Response:
+        if current_locale() == "en":
+            return await request_validation_exception_handler(request, error)
+        errors = jsonable_encoder(error.errors())
+        for item in errors:
+            # The frontend strips this prefix, so it stays as it is.
+            prefix = "Value error, " if item["msg"].startswith("Value error, ") else ""
+            item["msg"] = prefix + tr(item["msg"].removeprefix(prefix))
+        return JSONResponse({"detail": errors}, status_code=422)
 
     return app
 

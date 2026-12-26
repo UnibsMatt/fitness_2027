@@ -5,6 +5,7 @@ import { useWorkout } from "./hooks";
 import { WorkoutIntro } from "./workout/workout-intro";
 import { WorkoutRecap } from "./workout/workout-recap";
 import { WorkoutSession } from "./workout/workout-session";
+import { trainingText } from "./messages";
 
 export function WorkoutPage() {
   const { id = "" } = useParams();
@@ -15,7 +16,7 @@ export function WorkoutPage() {
   if (workout) return <WorkoutIntro workout={workout} />;
   if (error) {
     return (
-      <Page title="Workout">
+      <Page title={trainingText.workout.title}>
         <ErrorState error={error} onRetry={() => void refetch()} />
       </Page>
     );

@@ -3,16 +3,18 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { CatalogueTab, ProductsTab, UsdaTab } from "./components/lookup-tabs";
 import { TraceWarning } from "./components/trace-warning";
+import { nutritionText } from "./messages";
 
+const text = nutritionText.lookup;
 const TABS = [
-  { value: "catalogue", label: "Catalogue", Panel: CatalogueTab },
-  { value: "products", label: "Products", Panel: ProductsTab },
-  { value: "usda", label: "USDA", Panel: UsdaTab },
+  { value: "catalogue", label: text.tabs.catalogue, Panel: CatalogueTab },
+  { value: "products", label: text.tabs.products, Panel: ProductsTab },
+  { value: "usda", label: text.tabs.usda, Panel: UsdaTab },
 ];
 
 export function FoodLookupPage() {
   return (
-    <Page title="Look up a food" description="What is in it, where the figures come from, and whether it fits your rules.">
+    <Page title={text.title} description={text.description}>
       <Tabs defaultValue="catalogue">
         <TabsList className="max-w-md">
           {TABS.map(({ value, label }) => (

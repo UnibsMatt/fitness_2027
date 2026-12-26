@@ -3,12 +3,13 @@ import { NavLink, useLocation } from "react-router";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/utils/cn";
 import { MORE_ITEMS, TAB_ITEMS, type NavItem } from "./nav-items";
+import { navText } from "@/components/messages";
 
 const TAB = "flex min-h-14 w-full min-w-0 flex-col items-center justify-center gap-0.5 text-xs transition-colors duration-150 -outline-offset-2";
 
 export function TabBar() {
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t bg-background pb-safe lg:hidden print:hidden">
+    <nav aria-label={navText.main} className="fixed inset-x-0 bottom-0 z-30 border-t bg-background pb-safe lg:hidden print:hidden">
       <ul className="grid grid-cols-5">
         {TAB_ITEMS.map((item) => <li key={item.to}><TabLink {...item} /></li>)}
         <li><MoreSheet /></li>
@@ -45,14 +46,14 @@ function MoreSheet() {
     <Sheet>
       <SheetTrigger className={cn(TAB, active ? "font-semibold" : "text-muted-foreground")}>
         <IconDisc active={active} icon={Ellipsis} />
-        More
+        {navText.more}
       </SheetTrigger>
       <SheetContent side="bottom">
         <SheetHeader>
-          <SheetTitle>More</SheetTitle>
-          <SheetDescription className="sr-only">Other pages</SheetDescription>
+          <SheetTitle>{navText.more}</SheetTitle>
+          <SheetDescription className="sr-only">{navText.otherPages}</SheetDescription>
         </SheetHeader>
-        <nav aria-label="More">
+        <nav aria-label={navText.more}>
           <ul className="grid grid-cols-1 gap-x-4 min-[420px]:grid-cols-2">
             {MORE_ITEMS.map(({ to, label, icon: Icon }) => (
               <li key={to}>

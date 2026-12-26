@@ -4,6 +4,9 @@ import { ProgressDisc } from "@/components/plates";
 import { Button } from "@/components/ui/button";
 import { formatClock } from "./clock";
 import { useCountdown, type Countdown } from "./use-countdown";
+import { trainingText } from "./messages";
+
+const t = trainingText.rest;
 
 export interface RestTimerProps {
   seconds: number;
@@ -25,26 +28,26 @@ function Timer({ seconds, onDone, autoStart = false }: RestTimerProps) {
   const left = Math.ceil(timer.leftMs / 1000);
 
   return (
-    <section aria-label="Rest timer" className="flex items-center gap-4">
-      <ProgressDisc value={timer.totalMs ? timer.leftMs / timer.totalMs : 0} label={`${formatClock(left)} of rest left`} size={84}>
+    <section aria-label={t.timer} className="flex items-center gap-4">
+      <ProgressDisc value={timer.totalMs ? timer.leftMs / timer.totalMs : 0} label={t.left(formatClock(left))} size={84}>
         <span className="text-lg">{formatClock(left)}</span>
       </ProgressDisc>
       <div className="min-w-0 flex-1 space-y-2">
         <p className="text-sm text-muted-foreground">{statusText(timer)}</p>
         <div className="flex flex-wrap gap-2">
           {timer.running ? (
-            <Button size="icon" onClick={timer.pause} aria-label="Pause rest">
+            <Button size="icon" onClick={timer.pause} aria-label={t.pause}>
               <Pause aria-hidden />
             </Button>
           ) : (
-            <Button size="icon" onClick={timer.start} disabled={timer.done} aria-label="Start rest">
+            <Button size="icon" onClick={timer.start} disabled={timer.done} aria-label={t.start}>
               <Play aria-hidden />
             </Button>
           )}
-          <Button variant="outline" className="px-3" onClick={() => timer.extend(15)} aria-label="Add 15 seconds">
+          <Button variant="outline" className="px-3" onClick={() => timer.extend(15)} aria-label={t.add}>
             +15 s
           </Button>
-          <Button variant="ghost" size="icon" onClick={timer.reset} aria-label="Reset rest">
+          <Button variant="ghost" size="icon" onClick={timer.reset} aria-label={t.reset}>
             <RotateCcw aria-hidden />
           </Button>
         </div>
@@ -57,14 +60,14 @@ function Timer({ seconds, onDone, autoStart = false }: RestTimerProps) {
 }
 
 function statusText({ done, running, leftMs, totalMs }: Countdown): string {
-  if (done) return "Rest is over. Go when you're ready.";
-  if (running) return "Resting. Breathe and shake it out.";
-  return leftMs < totalMs ? "Rest paused" : "Rest between sets";
+  if (done) return t.over;
+  if (running) return t.resting;
+  return leftMs < totalMs ? t.paused : t.between;
 }
 
 /** Spoken at the moments that matter, not every second. */
 function announcement({ done, running }: Countdown, left: number): string {
-  if (done) return "Rest is over";
-  if (running && left <= 10) return "10 seconds left";
-  return running ? "Rest started" : "";
+  if (done) return t.sayOver;
+  if (running && left <= 10) return t.sayTen;
+  return running ? t.sayStarted : "";
 }

@@ -5,7 +5,9 @@ import re
 from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
+from app.core.content import by_shown_name, food_name
 from app.core.errors import NotFound
+from app.core.i18n import tr
 from app.integrations import open_food_facts, usda
 from app.integrations.open_food_facts import Product
 from app.models import Food
@@ -42,6 +44,7 @@ def search(db: Session, ctx: UserContext, query: str) -> list[FoodOut]:
         for food in view.exclusions.catalogue.values()
         if matches(query, food.name, food.name_it, *food.aliases)
     ]
+    found = by_shown_name(found, food_name)
     return [view.food(food) for food in (found if not query else found[:MAX_RESULTS])]
 
 
@@ -81,13 +84,15 @@ def product_food(product: Product, ctx: UserContext) -> Food:
 def _product_out(product: Product, ctx: UserContext, exclusions: Exclusions) -> ProductOut:
     food = product_food(product, ctx)
     shown = {name: product[name] for name in ("barcode", "name", "brand", "image_url")}
+    if shown["name"] == "Unnamed product":
+        shown["name"] = tr(shown["name"])
     return ProductOut(
         **shown,
         ingredients_text=product["ingredients_text"],
         allergens=food.allergens,
         allergens_verified=food.allergens_verified,
         per_100g=nutrition.per_100g(food.nutrients, ctx.policy.show_energy),
-        blocked_by=exclusions.food(food),
+        blocked_by=[tr(reason) for reason in exclusions.food(food)],
     )
 
 

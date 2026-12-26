@@ -5,6 +5,7 @@ import { errorText } from "@/features/nutrition/error-text";
 import type { ShoppingItem, ShoppingList } from "@/types/api";
 
 import * as shoppingApi from "./api";
+import { shoppingText } from "./messages";
 
 export const useShoppingList = (week: string) =>
   useQuery({ queryKey: ["shopping", week], queryFn: () => shoppingApi.getShoppingList(week) });
@@ -42,7 +43,7 @@ export function useCheckItem(week: string) {
     },
     onError: (error, { id, checked }) => {
       show(id, !checked);
-      toast.error(errorText(error, "That tick was not saved. Try again."));
+      toast.error(errorText(error, shoppingText.toasts.tickFailed));
     },
     onSettled: () => (client.isMutating({ mutationKey }) === 1 ? refresh() : undefined),
   });
@@ -56,7 +57,7 @@ export function useAddItem(week: string, listId: string) {
       update((items) => [...items, item]);
       await refresh();
     },
-    onError: (error) => toast.error(errorText(error, "The item was not added. Try again.")),
+    onError: (error) => toast.error(errorText(error, shoppingText.toasts.addFailed)),
   });
 }
 
@@ -68,6 +69,6 @@ export function useRemoveItem(week: string) {
       update((items) => items.filter((item) => item.id !== id));
       await refresh();
     },
-    onError: (error) => toast.error(errorText(error, "The item was not removed. Try again.")),
+    onError: (error) => toast.error(errorText(error, shoppingText.toasts.removeFailed)),
   });
 }

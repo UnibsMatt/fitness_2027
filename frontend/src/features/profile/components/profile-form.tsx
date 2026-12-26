@@ -13,21 +13,24 @@ import { KitchenSection } from "../sections/kitchen-section";
 import { ScheduleSection } from "../sections/schedule-section";
 import { SettingsSection } from "./settings-section";
 import { TimezoneField } from "./timezone-field";
+import { profileText as t, sectionText } from "../messages";
+import { useAllowedSession } from "../use-allowed-session";
 
 const SECTIONS = [
-  { title: "About you", Section: AboutSection },
-  { title: "Goals and experience", Section: GoalsSection },
-  { title: "Gym and equipment", Section: GymSection },
-  { title: "Schedule", Section: ScheduleSection },
-  { title: "Food and allergies", Section: FoodSection },
-  { title: "Kitchen", Section: KitchenSection },
-  { title: "Time zone", Section: TimezoneField },
+  { title: sectionText.about, Section: AboutSection },
+  { title: sectionText.goals, Section: GoalsSection },
+  { title: sectionText.gym, Section: GymSection },
+  { title: sectionText.schedule, Section: ScheduleSection },
+  { title: sectionText.food, Section: FoodSection },
+  { title: sectionText.kitchen, Section: KitchenSection },
+  { title: sectionText.timezone, Section: TimezoneField },
 ];
 
 export function ProfileForm({ profile }: { profile: Profile }) {
   const save = useSaveProfile();
   const form = useForm<Values>({ resolver: zodResolver(profileSchema), defaultValues: toForm(profile) });
   const { isDirty, errors } = form.formState;
+  useAllowedSession(form);
   const hasErrors = Object.keys(errors).length > 0;
   const submit = form.handleSubmit((values) => save.mutate(toInput(values), { onSuccess: (saved) => form.reset(toForm(saved)) }));
 
@@ -40,13 +43,13 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 mt-6 space-y-3 rounded-card border bg-background p-4 lg:bottom-4">
           <FormError error={save.error} />
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Button type="submit" disabled={!isDirty || save.isPending}>{save.isPending ? "Saving…" : "Save profile"}</Button>
+            <Button type="submit" disabled={!isDirty || save.isPending}>{save.isPending ? t.saving : t.save}</Button>
             <p className="min-w-0 flex-1 basis-48 text-sm text-muted-foreground" aria-live="polite">
               {hasErrors
-                ? "Some answers need another look."
+                ? t.hasErrors
                 : isDirty
-                  ? "Upcoming workouts and meals will follow your changes. What you've logged stays."
-                  : "Everything is saved."}
+                  ? t.dirty
+                  : t.clean}
             </p>
           </div>
         </div>

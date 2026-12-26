@@ -1,12 +1,13 @@
 import type { Recipe, Slot } from "@/types/api";
 
 import type { RecipeSlot } from "./api";
+import { recipesText } from "./messages";
 
 export const RECIPE_SLOTS: { value: RecipeSlot; label: string }[] = [
-  { value: "breakfast", label: "Breakfast" },
-  { value: "snack", label: "Snack" },
-  { value: "lunch", label: "Lunch" },
-  { value: "dinner", label: "Dinner" },
+  { value: "breakfast", label: recipesText.slots.breakfast },
+  { value: "snack", label: recipesText.slots.snack },
+  { value: "lunch", label: recipesText.slots.lunch },
+  { value: "dinner", label: recipesText.slots.dinner },
 ];
 
 const PLAN_SLOTS: Record<RecipeSlot, Slot[]> = {
@@ -23,7 +24,8 @@ export function planSlots(recipe: Pick<Recipe, "slots">): Slot[] {
   return allowed.length > 0 ? DAY_ORDER.filter((slot) => allowed.includes(slot)) : DAY_ORDER;
 }
 
+/** Sent to the API as they are; shown through `recipesText.areas`. */
 export const AREAS = [
   "Italian", "French", "Greek", "Spanish", "Portuguese", "Turkish", "Moroccan", "Indian", "Japanese", "Thai",
   "Vietnamese", "Mexican", "British",
-];
+] as const;

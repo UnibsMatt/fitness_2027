@@ -9,19 +9,22 @@ import { PasswordForm } from "./components/password-form";
 import { Reminders } from "./components/reminders";
 import { SettingsSection } from "./components/settings-section";
 import { ThemeChoice } from "./components/theme-choice";
+import { LanguageSetting } from "./components/language-setting";
+import { settingsText as t } from "./messages";
 
 export function SettingsPage() {
   const { data: user } = useUser();
   const logout = useLogout();
   return (
-    <Page title="Settings" description={user && `Signed in as ${user.email}`}>
+    <Page title={t.title} description={user && t.signedInAs(user.email)}>
       <div className="divide-y border-y">
-        <SettingsSection title="Reminders" description="They appear under the bell in Fiveplate."><SavedReminders /></SettingsSection>
-        <SettingsSection title="Theme"><ThemeChoice /></SettingsSection>
-        <SettingsSection title="Password"><PasswordForm /></SettingsSection>
-        <SettingsSection title="Account">
+        <SettingsSection title={t.reminders} description={t.remindersDescription}><SavedReminders /></SettingsSection>
+        <SettingsSection title={t.theme}><ThemeChoice /></SettingsSection>
+        <SettingsSection title={t.language}><LanguageSetting /></SettingsSection>
+        <SettingsSection title={t.password}><PasswordForm /></SettingsSection>
+        <SettingsSection title={t.account}>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" disabled={logout.isPending} onClick={() => logout.mutate()}>Sign out</Button>
+            <Button variant="outline" disabled={logout.isPending} onClick={() => logout.mutate()}>{t.signOut}</Button>
             <DeleteAccount />
           </div>
         </SettingsSection>

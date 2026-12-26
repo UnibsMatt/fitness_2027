@@ -10,7 +10,9 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
 from app.core.clock import monday_of
+from app.core.content import by_shown_name, food_name, food_names, recipe_text, recipe_title
 from app.core.errors import NotFound
+from app.core.i18n import current_locale, tr, tr_sentences
 from app.models import Meal, MealPlan, PrepTask, Recipe
 from app.repositories import meal_plans
 from app.schemas.nutrition import DailyMeal, DailyPrep, FreshFood, PrepPlanOut, PrepTaskOut
@@ -248,19 +250,44 @@ def _daily_meal(meal: Meal, place: str | None, batch: Batch | None) -> DailyMeal
     recipe = meal.recipe
     if recipe is None:
         return DailyMeal(slot=meal.slot, title="Nothing planned", status="fresh", note="")
+    title, fresh_note = recipe_title(recipe), recipe_text(recipe)["fresh_note"]
     if place is None or batch is None:
         whole = (recipe.prep_minutes or 0) + (recipe.cook_minutes or 0)
         note = f"Make it on the day, about {whole} min." if whole else "Make it on the day."
-        return DailyMeal(slot=meal.slot, title=recipe.title, status="fresh", note=note)
+        return DailyMeal(slot=meal.slot, title=title, status="fresh", note=tr(note))
     notes = []
     if place == "freezer":
         notes.append("Move it from the freezer to the fridge the night before.")
-    if recipe.fresh_note:
-        notes.append(f"{recipe.fresh_note}.")
+    if fresh_note:
+        notes.append(f"{fresh_note.rstrip('.')}.")
     if not batch.cold and "breakfast" not in recipe.slots and "snack" not in recipe.slots:
         notes.append("Reheat until steaming, unless you eat it cold straight from the fridge.")
     status = "finish" if recipe.fresh_note else "ready"
-    return DailyMeal(slot=meal.slot, title=recipe.title, status=status, note=" ".join(notes))
+    note = " ".join(tr(part) for part in notes)
+    return DailyMeal(slot=meal.slot, title=title, status=status, note=note)
+
+
+def _names(plan: MealPlan) -> dict[str, str]:
+    """English to shown text for the names and recipe phrases inside stored tasks."""
+    if current_locale() == "en":
+        return {}
+    meals = [meal for day in plan.days for meal in day.meals]
+    names = food_names(item.food for meal in meals for item in meal.ingredients if item.food)
+    for recipe in (meal.recipe for meal in meals if meal.recipe):
+        text = recipe_text(recipe)
+        names[recipe.title] = recipe_title(recipe)
+        for field_name in ("make_ahead", "fresh_note"):
+            if original := getattr(recipe, field_name):
+                names[original] = text[field_name].rstrip(".")
+    return names
+
+
+def _task_out(task: PrepTask, names: dict[str, str]) -> PrepTaskOut:
+    out = PrepTaskOut.model_validate(task)
+    out.title = names.get(out.title) or tr(out.title, names=names)
+    out.detail = tr(out.detail, names=names)
+    out.storage = tr_sentences(out.storage, names=names)
+    return out
 
 
 def _out(plan: MealPlan, max_minutes: int) -> PrepPlanOut:
@@ -278,22 +305,28 @@ def _out(plan: MealPlan, max_minutes: int) -> PrepPlanOut:
             for food in (item.food for item in meal.ingredients if item.food):
                 raw_days = RAW_PROTEIN.get(food.sub_group)
                 if row.status == "fresh" and raw_days is not None:
-                    fresh[food.name].add(day.day)
+                    fresh[food_name(food)].add(day.day)
                     if timing.age_in_days(day.day, plan.week_start) > raw_days:
-                        freeze[food.name].add(day.day)
+                        freeze[food_name(food)].add(day.day)
                 elif row.status != "ready" and food.sub_group in DELICATE:
-                    fresh[food.name].add(day.day)
+                    fresh[food_name(food)].add(day.day)
         daily.append(DailyPrep(date=day.day, meals=rows))
+    names = _names(plan)
     tips = list(TIPS)
     if freeze:
-        later = "; ".join(f"{name} ({_days(list(days))})" for name, days in sorted(freeze.items()))
+        later = "; ".join(
+            f"{name} ({tr(_days(list(days)))})" for name, days in sorted(freeze.items())
+        )
         tips.insert(0, f"Buy these within a day of cooking, or freeze them raw on Sunday: {later}.")
     return PrepPlanOut(
         week_start=plan.week_start,
         prep_day=plan.week_start - timedelta(days=1),
         total_minutes=max((t.start_minute + t.minutes for t in plan.prep_tasks), default=0),
-        tasks=[PrepTaskOut.model_validate(task) for task in plan.prep_tasks],
-        fresh=[FreshFood(food=name, days=sorted(days)) for name, days in sorted(fresh.items())],
+        tasks=[_task_out(task, names) for task in plan.prep_tasks],
+        fresh=[
+            FreshFood(food=name, days=sorted(days))
+            for name, days in by_shown_name(sorted(fresh.items()), lambda pair: pair[0])
+        ],
         storage_tips=tips,
         daily=daily,
     )

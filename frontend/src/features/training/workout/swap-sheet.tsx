@@ -8,6 +8,7 @@ import type { WorkoutExercise } from "@/types/api";
 import type { SwapScope } from "../api";
 import { useAlternatives, useSwapExercise } from "../hooks";
 import { ChoiceList } from "./choice-list";
+import { trainingText } from "../messages";
 
 interface SwapSheetProps {
   workoutId: string;
@@ -16,9 +17,11 @@ interface SwapSheetProps {
   onClose: () => void;
 }
 
+const t = trainingText.swap;
+
 const SCOPES: { value: SwapScope; label: string; detail: string }[] = [
-  { value: "this", label: "Only this workout", detail: "Next time you get the original back." },
-  { value: "remaining", label: "All remaining workouts", detail: "For the rest of your challenge." },
+  { value: "this", label: t.thisOne, detail: t.thisDetail },
+  { value: "remaining", label: t.remaining, detail: t.remainingDetail },
 ];
 
 export function SwapSheet({ workoutId, entry, open, onClose }: SwapSheetProps) {
@@ -26,12 +29,12 @@ export function SwapSheet({ workoutId, entry, open, onClose }: SwapSheetProps) {
     <Sheet open={open} onOpenChange={(next) => !next && onClose()}>
       <SheetContent side="bottom">
         <SheetHeader>
-          <SheetTitle>Swap {entry.exercise.name}</SheetTitle>
-          <SheetDescription>These train the same movement with what you have.</SheetDescription>
+          <SheetTitle>{t.title(entry.exercise.name)}</SheetTitle>
+          <SheetDescription>{t.description}</SheetDescription>
         </SheetHeader>
         {open &&
           (entry.sets.length > 0 ? (
-            <p>You already logged sets here. Remove them first if you want to swap.</p>
+            <p>{t.locked}</p>
           ) : (
             <SwapForm workoutId={workoutId} entry={entry} onClose={onClose} />
           ))}
@@ -51,14 +54,14 @@ function SwapForm({ workoutId, entry, onClose }: Omit<SwapSheetProps, "open">) {
       <div className="space-y-3" role="alert">
         <p>{alternatives.error.message}</p>
         <Button onClick={() => void alternatives.refetch()}>
-          Try again
+          {t.retry}
         </Button>
       </div>
     );
   }
   if (!alternatives.data) {
     return (
-      <div className="space-y-2" aria-busy="true" aria-label="Loading alternatives">
+      <div className="space-y-2" aria-busy="true" aria-label={t.loading}>
         <Skeleton className="h-14" />
         <Skeleton className="h-14" />
       </div>
@@ -66,9 +69,7 @@ function SwapForm({ workoutId, entry, onClose }: Omit<SwapSheetProps, "open">) {
   }
   if (alternatives.data.length === 0) {
     return (
-      <p>
-        Nothing else fits your equipment for this movement. You can leave it out today and log the rest.
-      </p>
+      <p>{t.none}</p>
     );
   }
 
@@ -76,25 +77,25 @@ function SwapForm({ workoutId, entry, onClose }: Omit<SwapSheetProps, "open">) {
   return (
     <div className="space-y-5">
       <ChoiceList
-        legend="Swap it for"
+        legend={t.forLegend}
         name="replacement"
         value={choice}
         onChange={setChoice}
         options={alternatives.data.map((item) => ({ value: item.id, label: item.name, detail: item.description }))}
       />
-      <ChoiceList legend="Use it in" name="scope" value={scope} onChange={setScope} options={SCOPES} />
+      <ChoiceList legend={t.inLegend} name="scope" value={scope} onChange={setScope} options={SCOPES} />
       <Button
         className="h-12 w-full"
         disabled={!replacement || isPending}
         onClick={() =>
           replacement &&
           swap({ exerciseId: entry.id, replacementId: replacement.id, scope }, () => {
-            toast.success(`Swapped to ${replacement.name}`);
+            toast.success(t.done(replacement.name));
             onClose();
           })
         }
       >
-        {isPending ? "Swapping…" : "Swap exercise"}
+        {isPending ? t.swapping : t.confirm}
       </Button>
     </div>
   );

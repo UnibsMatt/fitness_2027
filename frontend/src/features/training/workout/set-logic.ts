@@ -1,5 +1,11 @@
+import { formatNumber } from "@/i18n";
 import type { Exercise, Workout, WorkoutExercise, WorkoutSet } from "@/types/api";
 import type { SetInput } from "../api";
+import { trainingText } from "../messages";
+
+const t = trainingText.amount;
+/** Timed work this long, such as a cardio block, is read in minutes. */
+const LONG_SECONDS = 120;
 
 function changeSets(workout: Workout, exerciseId: string, change: (sets: WorkoutSet[]) => WorkoutSet[]): Workout {
   const exercises = workout.exercises.map((entry) =>
@@ -53,19 +59,38 @@ export const weightStep = (exercise: Exercise) =>
 
 export const amountStep = (exercise: Exercise) => (exercise.unit === "seconds" ? 5 : 1);
 
-/** "8-12 reps", "30 seconds", "5-8 minutes" */
-export function targetText({ target_min, target_max, exercise }: WorkoutExercise): string {
-  const inMinutes = exercise.unit === "seconds" && target_min >= 120;
-  const [low, high] = inMinutes ? [target_min / 60, target_max / 60] : [target_min, target_max];
-  const range = low === high ? `${low}` : `${low}\u2013${high}`;
-  return `${range} ${inMinutes ? "minutes" : exercise.unit}`;
+const isLong = (amount: number, unit: Exercise["unit"]) => unit === "seconds" && amount >= LONG_SECONDS;
+
+export const inMinutes = ({ exercise, target_min }: WorkoutExercise) => isLong(target_min, exercise.unit);
+
+/** "31 min", "30 min 30 s" */
+function durationText(seconds: number): string {
+  const rest = seconds % 60;
+  const minutes = `${Math.floor(seconds / 60)} min`;
+  return rest ? `${minutes} ${rest} s` : minutes;
 }
 
-/** "10 × 20 kg", "12 reps", "30 s" */
-export function setText({ amount, weight_kg }: WorkoutSet, unit: Exercise["unit"]): string {
-  const count = unit === "seconds" ? `${amount} s` : `${amount}`;
-  if (weight_kg !== null) return `${count} × ${weight_kg} kg`;
-  return unit === "seconds" ? count : `${count} reps`;
+/** "12 reps", "45 seconds", "31 min" */
+export function amountText(amount: number, unit: Exercise["unit"]): string {
+  if (isLong(amount, unit)) return durationText(amount);
+  return unit === "seconds" ? t.seconds(amount) : t.reps(amount);
+}
+
+/** "8-12 reps", "30 seconds", "31 min" */
+export function targetText(entry: WorkoutExercise): string {
+  const minutes = inMinutes(entry);
+  const [low, high] = [entry.target_min, entry.target_max].map((value) => formatNumber(minutes ? value / 60 : value));
+  const range = low === high ? `${low}` : `${low}\u2013${high}`;
+  if (minutes) return `${range} min`;
+  return entry.exercise.unit === "seconds" ? t.targetSeconds(range) : t.targetReps(range);
+}
+
+/** "10 × 20 kg", "12 reps", "30 s", "31 min" */
+export function setText({ amount, weight_kg }: Pick<WorkoutSet, "amount" | "weight_kg">, unit: Exercise["unit"]): string {
+  const timed = unit === "seconds";
+  const count = isLong(amount, unit) ? durationText(amount) : timed ? `${amount} s` : formatNumber(amount);
+  if (weight_kg !== null) return `${count} × ${formatNumber(weight_kg)} kg`;
+  return timed ? count : t.reps(amount);
 }
 
 /** Minutes since the start, or the plan's estimate if the workout was left open for hours. */

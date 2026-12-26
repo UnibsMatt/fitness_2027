@@ -3,6 +3,7 @@ import type { Meal } from "@/types/api";
 import { SLOT_LABELS } from "@/utils/format";
 
 import { useCompleteMeal } from "../hooks";
+import { nutritionText } from "../messages";
 
 /** A 48px target around the meal's done tick. */
 export function DoneCheck({ meal }: { meal: Meal }) {
@@ -12,7 +13,7 @@ export function DoneCheck({ meal }: { meal: Meal }) {
       <Checkbox
         className="size-6"
         checked={meal.completed}
-        aria-label={`${SLOT_LABELS[meal.slot]} done`}
+        aria-label={nutritionText.doneCheck(SLOT_LABELS[meal.slot])}
         onCheckedChange={(checked) => complete.mutate({ id: meal.id, completed: checked === true })}
       />
     </label>

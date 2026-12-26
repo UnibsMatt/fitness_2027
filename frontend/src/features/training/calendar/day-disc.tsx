@@ -1,7 +1,8 @@
 import { Check, Minus } from "lucide-react";
 
 import { cn } from "@/utils/cn";
-import type { DayState } from "./calendar-logic";
+import { DAY_STATE_LABELS, type DayState } from "./calendar-logic";
+import { trainingText } from "../messages";
 
 const DISC_STYLES: Record<DayState, string> = {
   rest: "size-2 bg-border",
@@ -27,10 +28,10 @@ export function DayDisc({ state }: { state: DayState }) {
 }
 
 const LEGEND: { state: DayState; label: string }[] = [
-  { state: "completed", label: "Completed" },
-  { state: "planned", label: "Planned" },
-  { state: "not_done", label: "Not done" },
-  { state: "rest", label: "Rest" },
+  { state: "completed", label: DAY_STATE_LABELS.completed },
+  { state: "planned", label: DAY_STATE_LABELS.planned },
+  { state: "not_done", label: DAY_STATE_LABELS.not_done },
+  { state: "rest", label: trainingText.legend.rest },
 ];
 
 export function DiscLegend() {

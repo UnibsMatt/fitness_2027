@@ -8,6 +8,7 @@ import { AuthShell } from "../components/auth-shell";
 import { FormError } from "../components/form-error";
 import { useConfirmReset } from "../hooks";
 import { resetSchema } from "../schemas";
+import { authText, resetText as t } from "../messages";
 
 export function ResetPasswordPage() {
   const token = useSearchParams()[0].get("token");
@@ -19,32 +20,32 @@ export function ResetPasswordPage() {
 
   if (!token) {
     return (
-      <AuthShell title="This link is incomplete" intro="Open the link from the email again, or ask for a new one.">
-        <Button asChild><Link to="/forgot-password">Get a new link</Link></Button>
+      <AuthShell title={t.incompleteTitle} intro={t.incompleteIntro}>
+        <Button asChild><Link to="/forgot-password">{t.newLink}</Link></Button>
       </AuthShell>
     );
   }
   if (reset.isSuccess) {
     return (
-      <AuthShell title="Password changed" intro="Sign in with your new password.">
-        <Button asChild size="lg"><Link to="/login">Sign in</Link></Button>
+      <AuthShell title={t.changedTitle} intro={t.changedIntro}>
+        <Button asChild size="lg"><Link to="/login">{authText.signIn}</Link></Button>
       </AuthShell>
     );
   }
   return (
     <AuthShell
-      title="Choose a new password"
-      footer={<Link to="/forgot-password" className="font-semibold text-foreground underline underline-offset-4">Get a new link</Link>}
+      title={t.chooseTitle}
+      footer={<Link to="/forgot-password" className="font-semibold text-foreground underline underline-offset-4">{t.newLink}</Link>}
     >
       <form noValidate onSubmit={handleSubmit(({ password }) => reset.mutate({ token, password }))} className="space-y-5">
         <FormError error={reset.error} />
-        <FormField label="New password" hint="At least 10 characters." error={formState.errors.password?.message}>
+        <FormField label={t.newPassword} hint={t.newPasswordHint} error={formState.errors.password?.message}>
           {(control) => <PasswordInput {...control} {...register("password")} autoComplete="new-password" />}
         </FormField>
-        <FormField label="Repeat it" error={formState.errors.repeat?.message}>
+        <FormField label={t.repeat} error={formState.errors.repeat?.message}>
           {(control) => <PasswordInput {...control} {...register("repeat")} autoComplete="new-password" />}
         </FormField>
-        <Button type="submit" size="lg" className="w-full" disabled={reset.isPending}>{reset.isPending ? "Saving…" : "Save password"}</Button>
+        <Button type="submit" size="lg" className="w-full" disabled={reset.isPending}>{reset.isPending ? t.saving : t.save}</Button>
       </form>
     </AuthShell>
   );

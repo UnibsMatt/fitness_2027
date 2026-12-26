@@ -1,7 +1,7 @@
 # Fiveplate
 
 A personal fitness coach for a 20-week challenge. It plans your training for 3, 4 or 5 days a week, five meals a day,
-Sunday meal prep and the shopping list, and adapts each week to how the last one went.
+Sunday meal prep and the shopping list, and adapts each week to how the last one went. In Italian and English.
 
 React and FastAPI with PostgreSQL, run by Docker Compose.
 
@@ -71,7 +71,13 @@ After changing a model, create a migration with `alembic revision --autogenerate
 | `frontend/src/features` | One folder per area of the app |
 | `nginx` | Reverse proxy and security headers |
 
-See [docs/API.md](docs/API.md) for the endpoints and [docs/DESIGN.md](docs/DESIGN.md) for the design system.
+See [docs/API.md](docs/API.md) for the endpoints, [docs/DESIGN.md](docs/DESIGN.md) for the design system and
+[docs/I18N.md](docs/I18N.md) for the languages.
+
+**What a session contains.** Warm-up, weights, abs, one block of cardio and stretching. A gym session lasts 90, 105 or 120 minutes,
+as you choose. Lighter weeks have fewer sets and fill the time with easy cardio and stretching. Sessions can be shorter at home, and
+for people under 18, over 65 or with a health condition. Plans made with older rules are rebuilt once, from today on; workouts you
+started or finished stay as they are.
 
 **How weeks adapt.** Each finished week is reviewed, using your feedback if you gave any and your logs if not. Pain, poor
 sleep, low energy or low recovery make the next week lighter. Missed sessions, or no recovery information, keep it level. Only a
@@ -91,7 +97,8 @@ A value is *verified* when it comes straight from a source, *estimated* when it 
 
 - Nobody gets calorie targets, calorie deficits or weight-loss plans.
 - The minimum age is 14. From 14 to 17, a guardian must agree, calories and body measurements are hidden, and training uses
-  beginner exercises and moderate repetitions.
+  beginner exercises and moderate repetitions. Sessions last at most 90 minutes, as they do for people over 65 or with a health
+  condition.
 - People who report a health condition, and people over 65, are asked to have the plan checked by a professional.
 - Allergies and unwanted foods are both strict exclusions, including ingredients hidden inside other foods. The app can't know
   about traces or a manufacturer's recipe changes: **always read the label if you have an allergy.**

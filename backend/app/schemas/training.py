@@ -1,10 +1,12 @@
 import uuid
 from datetime import date, datetime
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
-from app.schemas.common import Input, Schema
+from app.core.content import exercise_text
+from app.core.i18n import tr
+from app.schemas.common import Input, Schema, Translated
 
 Score = Annotated[int, Field(ge=1, le=5)]
 Decision = Literal["recover", "hold", "progress"]
@@ -25,6 +27,14 @@ class ExerciseOut(Schema):
     caution: str
     available: bool = True
 
+    @model_validator(mode="after")
+    def localise(self) -> Self:
+        for name, value in exercise_text(self.key).items():
+            if name in ("name", "description", "technique", "caution"):
+                setattr(self, name, value)
+        self.muscles = [tr(muscle) for muscle in self.muscles]
+        return self
+
 
 class ExerciseDetailOut(ExerciseOut):
     alternatives: list[ExerciseOut]
@@ -32,7 +42,7 @@ class ExerciseDetailOut(ExerciseOut):
 
 class WorkoutSummaryOut(Schema):
     id: uuid.UUID
-    title: str
+    title: Translated
     scheduled_on: date
     status: Literal["planned", "started", "completed", "missed"]
     week_number: int
@@ -64,7 +74,7 @@ class WorkoutExerciseOut(Schema):
     target_max: int
     rest_seconds: int
     suggested_weight_kg: float | None
-    suggestion: str
+    suggestion: Translated
     previous: PreviousOut | None
     sets: list[SetOut]
 
@@ -82,7 +92,7 @@ class WorkoutOut(WorkoutSummaryOut):
     completed_at: datetime | None
     exercises: list[WorkoutExerciseOut]
     log: WorkoutLogIO | None
-    notices: list[str]
+    notices: list[Translated]
 
 
 class SetInput(Input):
@@ -105,9 +115,9 @@ class StartChallengeInput(Input):
 
 class PhaseOut(Schema):
     number: int
-    name: str
-    summary: str
-    goals: list[str]
+    name: Translated
+    summary: Translated
+    goals: list[Translated]
 
 
 class ChallengeWeekOut(Schema):
@@ -120,7 +130,7 @@ class ChallengeWeekOut(Schema):
     planned: int
     completed: int
     adaptation: Decision | None
-    adaptation_reasons: list[str]
+    adaptation_reasons: list[Translated]
 
 
 class ChallengeOut(Schema):
@@ -129,11 +139,11 @@ class ChallengeOut(Schema):
     start_date: date
     end_date: date
     current_week: int
-    split_name: str
+    split_name: Translated
     days_per_week: int
     phases: list[PhaseOut]
     weeks: list[ChallengeWeekOut]
-    notices: list[str]
+    notices: list[Translated]
 
 
 class ReviewMetrics(Schema):
@@ -166,7 +176,7 @@ class WeeklyReviewOut(Schema):
     journal: str
     metrics: ReviewMetrics
     decision: Decision
-    reasons: list[str]
+    reasons: list[Translated]
 
 
 class ReviewScreenOut(Schema):
@@ -179,7 +189,7 @@ class ReviewScreenOut(Schema):
 
 class PhaseReportOut(Schema):
     number: int
-    name: str
+    name: Translated
     planned: int
     completed: int
     avg_recovery: float | None
@@ -210,4 +220,4 @@ class FinalReportOut(Schema):
     improvements: list[ImprovementOut]
     meal_adherence: float | None
     journal: list[JournalOut]
-    highlights: list[str]
+    highlights: list[Translated]

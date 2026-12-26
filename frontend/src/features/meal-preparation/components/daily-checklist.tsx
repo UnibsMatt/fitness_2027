@@ -3,13 +3,12 @@ import { useMealPlan } from "@/features/nutrition/hooks";
 import type { PrepPlan } from "@/types/api";
 import { formatDate, SLOT_LABELS, todayIso } from "@/utils/format";
 
+import { prepText } from "../messages";
+
 type DailyMeal = PrepPlan["daily"][number]["meals"][number];
 
-const STATUS: Record<DailyMeal["status"], string> = {
-  ready: "Ready, just serve",
-  finish: "Finish on the day",
-  fresh: "Make it fresh",
-};
+const text = prepText.daily;
+const STATUS: Record<DailyMeal["status"], string> = text;
 
 /** What is left to do each day. Ticking a meal here is the same as marking it done on the plan. */
 export function DailyChecklist({ daily, week }: { daily: PrepPlan["daily"]; week: string }) {
@@ -20,7 +19,7 @@ export function DailyChecklist({ daily, week }: { daily: PrepPlan["daily"]; week
   return (
     <section aria-labelledby="daily-title">
       <h2 id="daily-title" className="text-2xl">
-        Through the week
+        {text.title}
       </h2>
       <div className="mt-3">
         {daily.map((day, index) => (
@@ -30,8 +29,7 @@ export function DailyChecklist({ daily, week }: { daily: PrepPlan["daily"]; week
             className="border-b border-border"
           >
             <summary className="min-h-14 py-3.5 text-lg font-semibold">
-              {formatDate(day.date, "long")}
-              {day.date === today && ", today"}
+              {day.date === today ? text.today(formatDate(day.date, "long")) : formatDate(day.date, "long")}
             </summary>
             <ul className="divide-y divide-border pb-3">
               {day.meals.map((entry) => {

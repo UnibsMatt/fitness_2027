@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { adultProfile } from "@/test/profile";
-import { ageFrom, emptyProfile, profileSchema, toForm, toInput, type ProfileForm } from "./schema";
+import { ageFrom, emptyProfile, profileSchema, sessionLimits, toForm, toInput, type ProfileForm } from "./schema";
 
 beforeEach(() => { vi.useFakeTimers({ now: new Date(2026, 11, 26, 9), toFake: ["Date"] }); });
 afterEach(() => { vi.useRealTimers(); });
@@ -58,5 +58,28 @@ describe("what is sent", () => {
     const sent = toInput({ ...adult, exclusion_draft: " Olives " });
     expect(sent.exclusions).toEqual(["mushrooms", "olives"]);
     for (const extra of ["exclusion_draft", "policy", "reminders", "age"]) expect(sent).not.toHaveProperty(extra);
+  });
+});
+
+describe("session length", () => {
+  it.each<[string, Parameters<typeof sessionLimits>[0], number, number]>([
+    ["an adult at a gym", { date_of_birth: "1994-03-02", gym_access: "full_gym" }, 90, 120],
+    ["an adult who also uses a gym", { date_of_birth: "1994-03-02", gym_access: "both" }, 90, 120],
+    ["an adult at home", { date_of_birth: "1994-03-02", gym_access: "home" }, 30, 120],
+    ["a minor", { date_of_birth: "2008-12-27", gym_access: "full_gym" }, 30, 90],
+    ["someone turning 18 today", { date_of_birth: "2008-12-26", gym_access: "full_gym" }, 90, 120],
+    ["someone of 64", { date_of_birth: "1961-12-27", gym_access: "full_gym" }, 90, 120],
+    ["someone of 65", { date_of_birth: "1961-12-26", gym_access: "full_gym" }, 30, 90],
+    ["a health condition", { date_of_birth: "1994-03-02", gym_access: "full_gym", needs_professional_review: true }, 30, 90],
+    ["a year still being typed", { date_of_birth: "0199-03-02", gym_access: "full_gym" }, 90, 120],
+  ])("is limited for %s", (_, answers, min, max) => {
+    expect(sessionLimits(answers)).toEqual({ min, max });
+  });
+
+  it("refuses a length outside the limits", () => {
+    expect(errorsOf({ session_minutes: 60 })).toHaveProperty("session_minutes");
+    expect(errorsOf({ session_minutes: 120 })).toEqual({});
+    expect(errorsOf({ session_minutes: 60, gym_access: "home" })).toEqual({});
+    expect(errorsOf({ session_minutes: 105, needs_professional_review: true })).toHaveProperty("session_minutes");
   });
 });

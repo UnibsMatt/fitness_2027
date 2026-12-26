@@ -1,9 +1,12 @@
 import { z } from "zod";
-import type { Allergen, Equipment, Goal, Profile, ProfileInput } from "@/types/api";
+import type { Allergen, Equipment, Goal, GymAccess, Profile, ProfileInput } from "@/types/api";
 import { todayIso } from "@/utils/format";
+import { validationText as t } from "./messages";
 
 const MINIMUM_AGE = 14;
 const ADULT_AGE = 18;
+const OLDER_ADULT_AGE = 65;
+const MAXIMUM_AGE = 110;
 
 /** Full years today, or null while the date is incomplete. */
 export function ageFrom(birth: string | undefined): number | null {
@@ -17,53 +20,71 @@ export function isMinor(birth: string | undefined): boolean {
   return age !== null && age < ADULT_AGE;
 }
 
+export const SESSION_LENGTHS = [30, 45, 60, 75, 90, 105, 120] as const;
+
+/** The same rules as the backend (services/safety.py, policy_for): a gym visit is a full session unless age or health says less. */
+export function sessionLimits(answers: { date_of_birth?: string; needs_professional_review?: boolean; gym_access?: GymAccess }) {
+  const age = ageFrom(answers.date_of_birth);
+  // A year that is still being typed (age in the hundreds) says nothing about the person.
+  const byAge = age !== null && age <= MAXIMUM_AGE && (age < ADULT_AGE || age >= OLDER_ADULT_AGE);
+  const cautious = byAge || Boolean(answers.needs_professional_review);
+  return { min: cautious || answers.gym_access === "home" ? 30 : 90, max: cautious ? 90 : 120 };
+}
+
 const dateOfBirth = z.string().superRefine((value, context) => {
   const age = ageFrom(value);
   const fail = (message: string) => context.addIssue({ code: "custom", message });
-  if (age === null) fail("Enter your date of birth");
-  else if (age < 0 || age > 110) fail("Check the year of your date of birth");
-  else if (age < MINIMUM_AGE) fail("Fiveplate is for people aged 14 and over. Until then, sports with a coach and friends are a great way to get strong.");
+  if (age === null) fail(t.birth);
+  else if (age < 0 || age > MAXIMUM_AGE) fail(t.birthYear);
+  else if (age < MINIMUM_AGE) fail(t.tooYoung);
 });
 
 const always = { when: () => true }; // check these even while later steps are still empty
 
 export const profileSchema = z
   .object({
-    first_name: z.string().trim().min(1, "Tell us what to call you").max(80, "Use at most 80 characters"),
+    first_name: z.string().trim().min(1, t.name).max(80, t.nameLength),
     date_of_birth: dateOfBirth,
     sex: z.enum(["female", "male", "other"]).nullable(),
-    height_cm: z.number("Enter your height in centimetres").min(100, "Enter a height between 100 and 250 cm").max(250, "Enter a height between 100 and 250 cm"),
-    weight_kg: z.number("Enter a number, or leave this empty").min(30, "Enter a weight between 30 and 350 kg").max(350, "Enter a weight between 30 and 350 kg").nullable(),
-    experience: z.enum(["beginner", "intermediate", "advanced"], "Choose the one closest to you"),
-    goals: z.array(z.custom<Goal>()).min(1, "Choose at least one goal"),
-    gym_access: z.enum(["full_gym", "home", "both"], "Choose where you train"),
+    height_cm: z.number(t.height).min(100, t.heightRange).max(250, t.heightRange),
+    weight_kg: z.number(t.weight).min(30, t.weightRange).max(350, t.weightRange).nullable(),
+    experience: z.enum(["beginner", "intermediate", "advanced"], t.experience),
+    goals: z.array(z.custom<Goal>()).min(1, t.goals),
+    gym_access: z.enum(["full_gym", "home", "both"], t.gym),
     equipment: z.array(z.custom<Equipment>()),
     days_per_week: z.union([z.literal(3), z.literal(4), z.literal(5)]),
     training_weekdays: z.array(z.number()),
-    session_minutes: z.union([z.literal(30), z.literal(45), z.literal(60), z.literal(75), z.literal(90)]),
+    session_minutes: z.literal(SESSION_LENGTHS),
     needs_professional_review: z.boolean(),
     guardian_confirmed: z.boolean(),
     diet: z.enum(["omnivore", "pescatarian", "vegetarian", "vegan"]),
     allergies: z.array(z.object({ allergen: z.custom<Allergen>(), kind: z.enum(["allergy", "intolerance"]) })),
-    exclusions: z.array(z.string().min(2, "Use at least 2 letters for each food")).max(60, "You can leave out up to 60 foods"),
+    exclusions: z.array(z.string().min(2, t.foodLength)).max(60, t.foodCount),
     exclusion_draft: z.string(), // typed but not added yet: it still counts
     budget: z.enum(["low", "medium", "high"]),
     max_prep_minutes: z.number().min(15).max(120),
-    servings: z.number("Enter a number from 1 to 8").int("Enter a whole number").min(1, "At least 1").max(8, "At most 8"),
+    servings: z.number(t.servings).int(t.wholeNumber).min(1, t.servingsMin).max(8, t.servingsMax),
     portion_scale: z.union([z.literal(1), z.literal(1.25), z.literal(1.5)]),
     pantry: z.array(z.string()),
     timezone: z.string(),
   })
   .refine((values) => !isMinor(values.date_of_birth) || values.guardian_confirmed, {
     path: ["guardian_confirmed"],
-    message: "Ask a parent or guardian to read this with you and agree first",
+    message: t.guardian,
     ...always,
   })
   .refine((values) => values.training_weekdays?.length === values.days_per_week, {
     path: ["training_weekdays"],
-    message: "Choose as many days as you want to train each week",
+    message: t.days,
     ...always,
-  });
+  })
+  .refine(
+    (values) => {
+      const { min, max } = sessionLimits(values);
+      return values.session_minutes >= min && values.session_minutes <= max;
+    },
+    { path: ["session_minutes"], message: t.session, ...always },
+  );
 
 export type ProfileForm = z.infer<typeof profileSchema>;
 
@@ -78,7 +99,7 @@ export function emptyProfile(): Partial<ProfileForm> {
     equipment: [],
     days_per_week: 3,
     training_weekdays: [0, 2, 4],
-    session_minutes: 60,
+    session_minutes: 90,
     needs_professional_review: false,
     guardian_confirmed: false,
     diet: "omnivore",

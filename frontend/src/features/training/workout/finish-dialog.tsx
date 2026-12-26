@@ -12,17 +12,20 @@ import { ChoiceList } from "./choice-list";
 import { parseNumber } from "./number-input";
 import { PainAdvice } from "./pain-advice";
 import { sessionMinutes } from "./set-logic";
+import { trainingText } from "../messages";
+
+const t = trainingText.finish;
 
 export function FinishDialog({ workout, onClose }: { workout: Workout; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Finish {workout.title}</DialogTitle>
+          <DialogTitle>{t.title(workout.title)}</DialogTitle>
           <DialogDescription>
             {workout.completed_sets < workout.set_count
-              ? `You logged ${workout.completed_sets} of ${workout.set_count} sets. Finishing early is fine.`
-              : "All sets logged. How did it go?"}
+              ? t.early(workout.completed_sets, workout.set_count)
+              : t.allLogged}
           </DialogDescription>
         </DialogHeader>
         <FinishForm workout={workout} />
@@ -44,10 +47,10 @@ function FinishForm({ workout }: { workout: Workout }) {
     event.preventDefault();
     const minutes = parseNumber(duration);
     if (minutes === null || !Number.isInteger(minutes) || minutes < 1 || minutes > 600) {
-      return setError("Enter the duration in whole minutes.");
+      return setError(t.wrongDuration);
     }
     if (effort === null || energy === null || pain === null) {
-      return setError("Answer effort, energy and pain so next week can be planned well.");
+      return setError(t.missing);
     }
     setError(null);
     // The page switches to the summary once the workout is completed, which closes this dialog.
@@ -57,30 +60,29 @@ function FinishForm({ workout }: { workout: Workout }) {
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="duration">Duration in minutes</Label>
+        <Label htmlFor="duration">{t.duration}</Label>
         <Input
           id="duration"
           inputMode="numeric"
-         
           value={duration}
           onChange={(event) => setDuration(event.target.value)}
         />
       </div>
-      <ScoreInput label="Effort" value={effort} onChange={setEffort} low="Easy" high="Very hard" />
-      <ScoreInput label="Energy" value={energy} onChange={setEnergy} low="Drained" high="Full of energy" />
+      <ScoreInput label={t.effort} value={effort} onChange={setEffort} low={t.easy} high={t.veryHard} />
+      <ScoreInput label={t.energy} value={energy} onChange={setEnergy} low={t.drained} high={t.full} />
       <ChoiceList
-        legend="Did anything hurt?"
+        legend={t.hurt}
         name="pain"
         value={pain}
         onChange={setPain}
         options={[
-          { value: "no", label: "No", detail: "Tired muscles don't count." },
-          { value: "yes", label: "Yes, I felt pain" },
+          { value: "no", label: t.no, detail: t.tired },
+          { value: "yes", label: t.yes },
         ]}
       />
       {pain === "yes" && <PainAdvice />}
       <div className="space-y-2">
-        <Label htmlFor="workout-notes">Notes, if you like</Label>
+        <Label htmlFor="workout-notes">{t.notes}</Label>
         <Textarea
           id="workout-notes"
           maxLength={2000}
@@ -94,7 +96,7 @@ function FinishForm({ workout }: { workout: Workout }) {
         </p>
       )}
       <Button type="submit" className="h-12 w-full" disabled={complete.isPending}>
-        {complete.isPending ? "Saving…" : "Save workout"}
+        {complete.isPending ? t.saving : t.save}
       </Button>
     </form>
   );

@@ -2,6 +2,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useState, type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { controlText } from "@/components/messages";
 
 export function PasswordInput(props: Omit<ComponentProps<typeof Input>, "type">) {
   const [visible, setVisible] = useState(false);
@@ -12,7 +13,7 @@ export function PasswordInput(props: Omit<ComponentProps<typeof Input>, "type">)
         variant="ghost"
         size="icon"
         className="absolute top-0 right-0"
-        aria-label={visible ? "Hide password" : "Show password"}
+        aria-label={visible ? controlText.hidePassword : controlText.showPassword}
         onClick={() => setVisible(!visible)}
       >
         {visible ? <EyeOff aria-hidden /> : <Eye aria-hidden />}

@@ -13,16 +13,20 @@ import { BlockedNote } from "./components/blocked-note";
 import { FavoriteButton } from "./components/favorite-button";
 import { RecipeFacts } from "./components/recipe-facts";
 import { RecipeSteps } from "./components/recipe-steps";
+import { recipeLang, TitleLang } from "./english-only";
 import { useRecipe } from "./hooks";
+import { recipesText } from "./messages";
+
+const text = recipesText.page;
 
 function Ingredients({ recipe }: { recipe: Recipe }) {
   const allergens = [...new Set(recipe.ingredients.flatMap((ingredient) => ingredient.allergens))];
   return (
     <section aria-labelledby="ingredients-title">
       <h2 id="ingredients-title" className="text-xl">
-        Ingredients
+        {text.ingredients}
       </h2>
-      <p className="mt-1 text-sm text-muted-foreground">For one person. Your shopping list covers everyone you cook for.</p>
+      <p className="mt-1 text-sm text-muted-foreground">{text.onePerson}</p>
       <ul className="mt-3 divide-y divide-border">
         {recipe.ingredients.map((ingredient) => (
           <li key={ingredient.id} className="flex items-baseline justify-between gap-4 py-2.5">
@@ -33,8 +37,8 @@ function Ingredients({ recipe }: { recipe: Recipe }) {
       </ul>
       <p className="mt-3">
         {allergens.length > 0
-          ? `Contains: ${allergens.map((allergen) => ALLERGEN_LABELS[allergen]).join(", ")}.`
-          : "No allergens are listed for these ingredients."}
+          ? text.contains(allergens.map((allergen) => ALLERGEN_LABELS[allergen]).join(", "))
+          : text.noAllergens}
       </p>
       <TraceWarning className="mt-1" />
     </section>
@@ -68,18 +72,20 @@ export function RecipePage() {
   const { id = "" } = useParams();
   const recipe = useRecipe(id);
   if (recipe.isPending) return <PageSkeleton />;
-  const back = <BackLink to="/recipes" label="Recipes" />;
+  const back = <BackLink to="/recipes" label={recipesText.title} />;
   if (recipe.isError) {
     return (
-      <Page title="Recipe" actions={back}>
+      <Page title={text.title} actions={back}>
         <ErrorState error={recipe.error} onRetry={() => void recipe.refetch()} />
       </Page>
     );
   }
   const { title, title_it } = recipe.data;
   return (
-    <Page title={title} description={title_it !== title ? title_it : undefined} actions={back}>
-      <RecipeContent recipe={recipe.data} />
-    </Page>
+    <TitleLang lang={recipeLang(recipe.data.source)}>
+      <Page title={title} description={title_it !== title ? title_it : undefined} actions={back}>
+        <RecipeContent recipe={recipe.data} />
+      </Page>
+    </TitleLang>
   );
 }

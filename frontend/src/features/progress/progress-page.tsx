@@ -15,6 +15,9 @@ import { ExerciseProgress } from "./exercise-progress";
 import { useOverview } from "./hooks";
 import { Records } from "./records";
 import { RecoveryTrends } from "./recovery-trends";
+import { progressText } from "./messages";
+
+const t = progressText.page;
 
 export function ProgressPage() {
   const overview = useOverview();
@@ -23,7 +26,7 @@ export function ProgressPage() {
 
   if (failed) {
     return (
-      <Page title="Progress">
+      <Page title={t.title}>
         <ErrorState error={failed.error} onRetry={() => void failed.refetch()} />
       </Page>
     );
@@ -31,13 +34,13 @@ export function ProgressPage() {
   if (!overview.data || challenge.data === undefined) return <PageSkeleton />;
   if (!challenge.data || overview.data.weeks.length === 0) {
     return (
-      <Page title="Progress">
+      <Page title={t.title}>
         <EmptyState
-          title="Your progress starts with a challenge"
-          body="Once your 20 weeks begin, every workout, habit and good night's sleep adds up here."
+          title={t.emptyTitle}
+          body={t.emptyBody}
           action={
             <Button asChild>
-              <Link to="/challenge">Set up my challenge</Link>
+              <Link to="/challenge">{t.setUp}</Link>
             </Button>
           }
         />
@@ -48,8 +51,7 @@ export function ProgressPage() {
 }
 
 function streakText(weeks: number) {
-  if (weeks === 0) return "Every week is a fresh start.";
-  return `${weeks} ${weeks === 1 ? "week" : "weeks"} in a row with your workouts done.`;
+  return weeks === 0 ? t.freshStart : t.streak(weeks);
 }
 
 function Overview({ overview, challenge }: { overview: ProgressOverview; challenge: Challenge }) {
@@ -63,16 +65,16 @@ function Overview({ overview, challenge }: { overview: ProgressOverview; challen
 
   return (
     <Page
-      title="Progress"
+      title={t.title}
       description={streakText(overview.streak_weeks)}
       actions={
         <>
           <Button asChild>
-            <Link to="/review">Weekly review</Link>
+            <Link to="/review">{t.review}</Link>
           </Button>
           <Button asChild variant="outline">
             <Link to="/progress/report">
-              <FileText aria-hidden /> Report
+              <FileText aria-hidden /> {t.report}
             </Link>
           </Button>
         </>
@@ -86,7 +88,7 @@ function Overview({ overview, challenge }: { overview: ProgressOverview; challen
         </div>
         <section ref={exerciseSection} aria-labelledby="exercise-progress" className="scroll-mt-4 space-y-4">
           <h2 id="exercise-progress" className="text-2xl">
-            Exercise progress
+            {t.exerciseProgress}
           </h2>
           <div className="grid items-start gap-4 lg:grid-cols-[2fr_1fr]">
             <ExerciseProgress exercises={overview.exercises} selected={selected} onSelect={select} />
@@ -101,7 +103,7 @@ function Overview({ overview, challenge }: { overview: ProgressOverview; challen
         </section>
         <section aria-labelledby="recovery" className="space-y-4">
           <h2 id="recovery" className="text-2xl">
-            Rest and recovery
+            {t.recovery}
           </h2>
           <RecoveryTrends recovery={overview.recovery} />
         </section>

@@ -3,6 +3,7 @@ import { useId } from "react";
 
 import { Button } from "@/components/ui/button";
 import { stepValue } from "./number-input";
+import { trainingText } from "../messages";
 
 interface NumberStepperProps {
   label: string; // "Reps", "Seconds", "Weight in kg"
@@ -31,7 +32,7 @@ export function NumberStepper({ label, hint, value, onChange, step, min, decimal
           size="icon"
           className="size-14 rounded-full"
           onClick={() => change(-1)}
-          aria-label={`${label}: ${step} less`}
+          aria-label={trainingText.set.less(label, step)}
         >
           <Minus aria-hidden className="size-6" />
         </Button>
@@ -52,7 +53,7 @@ export function NumberStepper({ label, hint, value, onChange, step, min, decimal
           size="icon"
           className="size-14 rounded-full"
           onClick={() => change(1)}
-          aria-label={`${label}: ${step} more`}
+          aria-label={trainingText.set.more(label, step)}
         >
           <Plus aria-hidden className="size-6" />
         </Button>

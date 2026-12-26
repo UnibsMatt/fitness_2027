@@ -9,6 +9,9 @@ import { CATEGORY_LABELS } from "@/utils/format";
 
 import { CATEGORIES } from "../group-items";
 import { useAddItem } from "../hooks";
+import { shoppingText } from "../messages";
+
+const text = shoppingText.addItem;
 
 export function AddItemForm({ week, listId }: { week: string; listId: string }) {
   const add = useAddItem(week, listId);
@@ -31,27 +34,27 @@ export function AddItemForm({ week, listId }: { week: string; listId: string }) 
   return (
     <form onSubmit={submit} aria-labelledby="add-item-title" className="grid max-w-xl gap-3">
       <h2 id="add-item-title" className="text-xl">
-        Add something else
+        {text.title}
       </h2>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-2">
-          <Label htmlFor="item-name">Item</Label>
+          <Label htmlFor="item-name">{text.item}</Label>
           <Input
             id="item-name"
             maxLength={80}
-            placeholder="Coffee"
+            placeholder={text.placeholder}
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="item-note">Amount or note (optional)</Label>
+          <Label htmlFor="item-note">{text.note}</Label>
           <Input id="item-note" maxLength={120} value={note} onChange={(event) => setNote(event.target.value)} />
         </div>
       </div>
       <div className="flex gap-3">
         <Select value={category} onValueChange={(value) => setCategory(value as FoodCategory)}>
-          <SelectTrigger aria-label="Section" className="flex-1">
+          <SelectTrigger aria-label={text.section} className="flex-1">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -63,7 +66,7 @@ export function AddItemForm({ week, listId }: { week: string; listId: string }) 
           </SelectContent>
         </Select>
         <Button type="submit" disabled={name.trim() === "" || add.isPending}>
-          {add.isPending ? "Adding…" : "Add item"}
+          {add.isPending ? text.adding : text.add}
         </Button>
       </div>
     </form>

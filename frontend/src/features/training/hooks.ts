@@ -5,6 +5,7 @@ import type { Workout, WorkoutLogInput } from "@/types/api";
 import * as trainingApi from "./api";
 import type { ExerciseFilters, SetInput, SwapScope } from "./api";
 import { withSet, withoutSet } from "./workout/set-logic";
+import { trainingText } from "./messages";
 
 const showError = (error: Error) => toast.error(error.message);
 
@@ -120,7 +121,7 @@ function useSetMutation<Input>(
       if (client.isMutating({ mutationKey }) === 1) client.setQueryData(queryKey, workout);
     },
     onError: (error) => {
-      toast.error(`That set was not saved. ${error.message}`);
+      toast.error(trainingText.set.notSaved(error.message));
       void client.invalidateQueries({ queryKey, exact: true });
     },
     onSettled: () => {

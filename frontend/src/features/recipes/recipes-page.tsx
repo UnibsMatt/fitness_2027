@@ -7,7 +7,10 @@ import { DiscoverTab } from "./components/discover-tab";
 import { RecipeFilters } from "./components/recipe-filters";
 import { RecipeGrid } from "./components/recipe-grid";
 import { useRecipes } from "./hooks";
+import { recipesText } from "./messages";
 import { useRecipeFilters } from "./use-recipe-filters";
+
+const text = recipesText.list;
 
 function Catalogue() {
   const [filters, change] = useRecipeFilters();
@@ -22,11 +25,11 @@ function Catalogue() {
         <ErrorState error={recipes.error} onRetry={() => void recipes.refetch()} />
       ) : recipes.data.length === 0 ? (
         <EmptyState
-          title="No recipe matches"
+          title={text.noneTitle}
           body={
             filters.favorites
-              ? "Tap the heart on a recipe to keep it here, or loosen the other filters."
-              : "Loosen a filter, or look for something new under Discover."
+              ? text.noneFavorites
+              : text.noneBody
           }
         />
       ) : (
@@ -38,11 +41,11 @@ function Catalogue() {
 
 export function RecipesPage() {
   return (
-    <Page title="Recipes" description="Everything here can go straight onto your week.">
+    <Page title={recipesText.title} description={text.description}>
       <Tabs defaultValue="catalogue">
         <TabsList className="max-w-sm">
-          <TabsTrigger value="catalogue">Recipes</TabsTrigger>
-          <TabsTrigger value="discover">Discover</TabsTrigger>
+          <TabsTrigger value="catalogue">{recipesText.title}</TabsTrigger>
+          <TabsTrigger value="discover">{text.discover}</TabsTrigger>
         </TabsList>
         <TabsContent value="catalogue" className="pt-2">
           <Catalogue />

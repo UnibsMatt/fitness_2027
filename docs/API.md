@@ -7,6 +7,8 @@ All paths start with `/api`. Bodies and responses are snake_case JSON. Response 
 GET must send the `fp_csrf` value in the `X-CSRF-Token` header. `GET /auth/csrf` sets `fp_csrf` for visitors who have none, so
 login and registration are protected too. On a 401, call `POST /auth/refresh` once and retry.
 
+**Language.** Send `Accept-Language: it` for Italian texts, names and errors; anything else gives English.
+
 **Errors.** `{"detail": "message for the user"}`; 422 validation errors carry FastAPI's list in `detail`.
 400 rule broken, 401 not signed in, 403 not allowed or bad CSRF, 404 missing or not yours, 409 conflict, 429 rate limited, 503 external source down.
 Before onboarding, every endpoint that needs a profile returns 409.
@@ -20,9 +22,10 @@ Before onboarding, every endpoint that needs a profile returns 409.
 | POST /auth/password-reset | `{email}` | 202, always |
 | POST /auth/password-reset/confirm | `{token, password}` | 204 |
 | GET /users/me | | `User` |
+| PUT /users/me/locale | `{locale: "en" \| "it"}` | `User` |
 | POST /users/me/password | `{current_password, new_password}` | 204 |
 | DELETE /users/me | `{password}` | 204 |
-| GET /profile, PUT /profile | `ProfileInput` (PUT creates or replaces) | `Profile` |
+| GET /profile, PUT /profile | `ProfileInput` (PUT creates or replaces; `session_minutes` is 90 or more at a gym, see README) | `Profile` |
 | PATCH /profile/reminders | `{kind: boolean, ...}` | `Profile` |
 | GET /profile/exclusions | | `{exclusions: string[], allergies: [...]}` |
 | PUT /profile/exclusions | the same shape; upcoming meals that break the new rules are replaced | the same shape |

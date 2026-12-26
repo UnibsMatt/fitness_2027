@@ -8,6 +8,9 @@ import { formatDate, formatMinutes, todayIso } from "@/utils/format";
 import { useStartWorkout } from "../hooks";
 import { Notices } from "./notices";
 import { targetText } from "./set-logic";
+import { trainingText } from "../messages";
+
+const t = trainingText.workout;
 
 /** Before the start: what is coming and what to know first. */
 export function WorkoutIntro({ workout }: { workout: Workout }) {
@@ -17,21 +20,21 @@ export function WorkoutIntro({ workout }: { workout: Workout }) {
   return (
     <Page
       title={workout.title}
-      description={`${formatDate(workout.scheduled_on, "long")}, about ${formatMinutes(workout.estimated_minutes)}`}
+      description={t.about(formatDate(workout.scheduled_on, "long"), formatMinutes(workout.estimated_minutes))}
     >
       <div data-phase={workout.phase} className="max-w-xl space-y-5">
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline">
-            Month {workout.phase}, week {workout.week_number}
+            {t.monthWeek(workout.phase, workout.week_number)}
           </Badge>
-          {workout.is_deload && <Badge variant="outline">Deload: lighter on purpose</Badge>}
-          {missed && <Badge variant="outline">Not done</Badge>}
+          {workout.is_deload && <Badge variant="outline">{t.deload}</Badge>}
+          {missed && <Badge variant="outline">{t.notDone}</Badge>}
         </div>
         <Notices notices={workout.notices} />
-        {missed && <p>This one wasn't done, and that's fine. Pick up with the next workout in your plan.</p>}
+        {missed && <p>{t.missed}</p>}
         {later ? (
           <p className="text-muted-foreground">
-            You can start this on {formatDate(workout.scheduled_on, "long")}. Resting until then is part of the plan.
+            {t.later(formatDate(workout.scheduled_on, "long"))}
           </p>
         ) : (
           <Button
@@ -40,7 +43,7 @@ export function WorkoutIntro({ workout }: { workout: Workout }) {
             disabled={start.isPending}
             onClick={() => start.mutate()}
           >
-            {start.isPending ? "Starting…" : missed ? "Do it anyway" : "Start workout"}
+            {start.isPending ? t.starting : missed ? t.anyway : t.start}
           </Button>
         )}
         <ol className="divide-y rounded-card border bg-card">

@@ -5,6 +5,7 @@ import { errorText } from "@/features/nutrition/error-text";
 import type { PrepPlan } from "@/types/api";
 
 import * as prepApi from "./api";
+import { prepText } from "./messages";
 
 export const usePrepPlan = (week: string) =>
   useQuery({ queryKey: ["prep", week], queryFn: () => prepApi.getPrepPlan(week) });
@@ -26,7 +27,7 @@ export function useCheckTask(week: string) {
     },
     onError: (error, { id, checked }) => {
       show(id, !checked);
-      toast.error(errorText(error, "That tick was not saved. Try again."));
+      toast.error(errorText(error, prepText.toasts.tickFailed));
     },
     onSettled: () =>
       client.isMutating({ mutationKey }) === 1 ? client.invalidateQueries({ queryKey }) : undefined,

@@ -4,21 +4,25 @@ import type { ReactNode } from "react";
 import type { Allergen, Nutrients } from "@/types/api";
 import { ALLERGEN_LABELS } from "@/utils/format";
 
+import { nutritionText } from "../messages";
+
+const text = nutritionText.foodResult;
+
 function per100g(n: Nutrients): string {
   const parts = [
-    n.energy_kcal === null ? null : `${Math.round(n.energy_kcal)} kcal`,
-    n.protein_g === null ? null : `${Math.round(n.protein_g)} g protein`,
-    n.carbs_g === null ? null : `${Math.round(n.carbs_g)} g carbohydrate`,
-    n.fat_g === null ? null : `${Math.round(n.fat_g)} g fat`,
-    n.fiber_g === null ? null : `${Math.round(n.fiber_g)} g fibre`,
+    n.energy_kcal === null ? null : text.kcal(Math.round(n.energy_kcal)),
+    n.protein_g === null ? null : text.protein(Math.round(n.protein_g)),
+    n.carbs_g === null ? null : text.carbs(Math.round(n.carbs_g)),
+    n.fat_g === null ? null : text.fat(Math.round(n.fat_g)),
+    n.fiber_g === null ? null : text.fiber(Math.round(n.fiber_g)),
   ].filter((part) => part !== null);
-  return parts.length > 0 ? `Per 100 g: ${parts.join(", ")}` : "No nutrition data";
+  return parts.length > 0 ? text.per100g(parts.join(", ")) : text.noData;
 }
 
 function allergenText(allergens: Allergen[], verified: boolean): string {
   const names = allergens.map((allergen) => ALLERGEN_LABELS[allergen]).join(", ");
-  if (verified) return names ? `Contains: ${names}` : "No declared allergens";
-  return names ? `Allergens not confirmed. Known so far: ${names}` : "Allergens not confirmed. Read the label.";
+  if (verified) return names ? text.contains(names) : text.noAllergens;
+  return names ? text.unconfirmedKnown(names) : text.unconfirmed;
 }
 
 interface FoodResultProps {
@@ -45,17 +49,17 @@ export function FoodResult(props: FoodResultProps) {
         <p className="text-sm text-muted-foreground">{[props.detail, props.source].filter(Boolean).join(" · ")}</p>
         <p className="mt-1 text-sm">{per100g(props.nutrients)}</p>
         <p className="text-sm">
-          {props.allergens ? allergenText(props.allergens, props.verified) : "This source doesn't list allergens."}
+          {props.allergens ? allergenText(props.allergens, props.verified) : text.notListed}
         </p>
         {props.blockedBy.length > 0 && (
           <p className="mt-2 flex items-start gap-2 text-sm font-semibold">
             <Ban aria-hidden className="mt-0.5 size-4 shrink-0" />
-            <span>Not for you: {props.blockedBy.join(", ")}</span>
+            <span>{text.notForYou(props.blockedBy.join(", "))}</span>
           </p>
         )}
         {props.ingredients && (
           <details className="text-sm">
-            <summary className="py-3 underline underline-offset-4">Ingredients on the pack</summary>
+            <summary className="py-3 underline underline-offset-4">{text.packIngredients}</summary>
             <p className="max-w-[65ch] break-words text-muted-foreground">{props.ingredients}</p>
           </details>
         )}

@@ -3,6 +3,7 @@
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.content import recipe_title
 from app.core.errors import NotFound, UpstreamUnavailable
 from app.integrations import themealdb
 from app.integrations.themealdb import MealRecord
@@ -92,7 +93,7 @@ def _from_catalogue(db: Session, query: str) -> list[DiscoveredRecipe]:
     return [
         DiscoveredRecipe(
             external_id=recipe.key.removeprefix(PREFIX),
-            title=recipe.title,
+            title=recipe_title(recipe),
             image_url=recipe.image_url,
             saved_recipe_id=recipe.id,
         )

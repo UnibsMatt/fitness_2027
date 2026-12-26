@@ -1,13 +1,14 @@
 import { ChartFrame } from "@/components/charts/chart";
 import type { ProgressOverview } from "@/types/api";
 import { percent } from "../chart-data";
+import { progressText } from "../messages";
 
 export function HabitBars({ habits }: { habits: ProgressOverview["habits"] }) {
   return (
     <ChartFrame
-      title="Habits"
-      description="Over the last 28 days."
-      table={{ columns: ["Habit", "Rate"], rows: habits.map((habit) => [habit.label, percent(habit.rate)]) }}
+      title={progressText.chart.habits}
+      description={progressText.chart.habitsNote}
+      table={{ columns: [progressText.chart.habit, progressText.chart.rate], rows: habits.map((habit) => [habit.label, percent(habit.rate)]) }}
     >
       <dl className="space-y-4">
         {habits.map((habit) => (

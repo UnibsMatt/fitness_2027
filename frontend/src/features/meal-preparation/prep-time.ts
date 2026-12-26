@@ -1,13 +1,9 @@
 import type { PrepStage, PrepTask } from "@/types/api";
 import { addDays, mondayOf, todayIso } from "@/utils/format";
 
-export const STAGE_LABELS: Record<PrepStage, string> = {
-  wash: "Wash and chop",
-  long_cook: "Slow cooking",
-  batch_cook: "Batch cooking",
-  assemble: "Put together",
-  store: "Store",
-};
+import { prepText } from "./messages";
+
+export const STAGE_LABELS: Record<PrepStage, string> = prepText.stages;
 
 /** Prep happens the Sunday before, so on a Sunday the week that matters is the next one. */
 export const prepWeek = () => mondayOf(addDays(todayIso(), 1));

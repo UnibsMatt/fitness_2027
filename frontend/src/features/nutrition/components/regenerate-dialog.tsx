@@ -13,6 +13,9 @@ import {
 } from "@/components/ui/dialog";
 
 import { useCreateMealPlan } from "../hooks";
+import { nutritionText } from "../messages";
+
+const text = nutritionText.regenerate;
 
 export function RegenerateDialog({ week }: { week: string }) {
   const [open, setOpen] = useState(false);
@@ -21,21 +24,20 @@ export function RegenerateDialog({ week }: { week: string }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline">
-          Plan again
+          {text.again}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Plan this week again?</DialogTitle>
+          <DialogTitle>{text.title}</DialogTitle>
           <DialogDescription>
-            Meals you have marked done stay as they are. The others get new recipes, including any you chose or changed
-            yourself, and the shopping list and Sunday prep follow.
+            {text.body}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">
-              Keep this plan
+              {text.keep}
             </Button>
           </DialogClose>
           <Button
@@ -43,7 +45,7 @@ export function RegenerateDialog({ week }: { week: string }) {
             disabled={create.isPending}
             onClick={() => create.mutate(true, { onSuccess: () => setOpen(false) })}
           >
-            {create.isPending ? "Planning…" : "Plan again"}
+            {create.isPending ? nutritionText.common.planning : text.again}
           </Button>
         </DialogFooter>
       </DialogContent>

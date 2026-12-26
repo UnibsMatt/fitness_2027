@@ -2,13 +2,17 @@ import { Check } from "lucide-react";
 import { Link } from "react-router";
 
 import { RecipeImage } from "@/components/plates";
+import { recipeLang } from "@/features/recipes/english-only";
 import type { Meal, MealPlanDay, Slot } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatDate, SLOT_LABELS, todayIso } from "@/utils/format";
 
+import { nutritionText } from "../messages";
 import { TrainingMark } from "./training-mark";
 
 const SLOTS: Slot[] = ["breakfast", "morning_snack", "lunch", "afternoon_snack", "dinner"];
+
+const text = nutritionText.planWeek;
 
 function MealCell({ meal }: { meal: Meal }) {
   return (
@@ -28,16 +32,16 @@ function MealCell({ meal }: { meal: Meal }) {
         {meal.completed && (
           <span className="absolute -right-1 -bottom-1 grid size-6 place-items-center rounded-full bg-primary text-primary-foreground">
             <Check aria-hidden className="size-4" />
-            <span className="sr-only">Done.</span>
+            <span className="sr-only">{text.done}</span>
           </span>
         )}
       </span>
       {meal.recipe ? (
-        <span className="line-clamp-3" title={meal.recipe.title}>
+        <span lang={recipeLang(meal.recipe.source)} className="line-clamp-3" title={meal.recipe.title}>
           {meal.recipe.title}
         </span>
       ) : (
-        <span className="text-muted-foreground">No safe recipe. Pick one</span>
+        <span className="text-muted-foreground">{text.noSafe}</span>
       )}
     </Link>
   );
@@ -48,11 +52,11 @@ export function PlanWeek({ days }: { days: MealPlanDay[] }) {
   const today = todayIso();
   return (
     <table className="w-full table-fixed border-collapse">
-      <caption className="sr-only">Meals for the week</caption>
+      <caption className="sr-only">{text.caption}</caption>
       <thead>
         <tr>
           <th className="w-22">
-            <span className="sr-only">Meal</span>
+            <span className="sr-only">{text.meal}</span>
           </th>
           {days.map((day) => (
             <th
@@ -65,7 +69,7 @@ export function PlanWeek({ days }: { days: MealPlanDay[] }) {
               <span className="block text-sm text-muted-foreground">{formatDate(day.date, "short")}</span>
               {day.is_training_day && (
                 <span className="mt-1 flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
-                  <TrainingMark /> Training
+                  <TrainingMark /> {text.training}
                 </span>
               )}
             </th>

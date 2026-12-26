@@ -3,15 +3,16 @@ import { cn } from "@/utils/cn";
 import { Brand } from "./brand";
 import { RAIL_GROUPS, type NavItem } from "./nav-items";
 import { NotificationsPopover } from "./notifications-popover";
+import { layoutText, navText } from "@/components/messages";
 
 export function SideRail() {
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 print:hidden shrink-0 flex-col overflow-y-auto border-r px-3 py-5 lg:flex">
       <div className="mb-6 flex items-center justify-between pl-3">
-        <Link to="/" aria-label="Fiveplate, today"><Brand className="text-lg" /></Link>
+        <Link to="/" aria-label={layoutText.home}><Brand className="text-lg" /></Link>
         <NotificationsPopover />
       </div>
-      <nav aria-label="Main" className="space-y-6">
+      <nav aria-label={navText.main} className="space-y-6">
         {RAIL_GROUPS.map((group) => (
           <div key={group.label} role="group" aria-label={group.label}>
             <ul className="space-y-0.5">

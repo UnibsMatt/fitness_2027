@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
+from app.core.content import exercise_name
 from app.core.errors import NotFound
 from app.models import Challenge, Exercise, ProgressLog, RecoveryLog, Workout
 from app.repositories import workouts as repo
@@ -108,7 +109,7 @@ def _records(db: Session, ctx: UserContext) -> tuple[list[PersonalRecord], list[
             continue
         best[item.exercise_id] = PersonalRecord(
             exercise_id=item.exercise_id,
-            exercise=item.exercise.name,
+            exercise=exercise_name(item.exercise),
             best_weight_kg=top.weight_kg,
             best_amount=top.amount,
             unit=item.exercise.unit,

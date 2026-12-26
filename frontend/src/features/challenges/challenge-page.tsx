@@ -11,25 +11,26 @@ import { formatDate } from "@/utils/format";
 import { PhaseSection } from "./components/phase-section";
 import { StartChallenge } from "./components/start-challenge";
 import { StopChallenge } from "./components/stop-challenge";
+import { challengeText } from "./messages";
 
-const TITLE = "Your challenge";
+const t = challengeText.page;
 
 export function ChallengePage() {
   const { data: challenge, error, refetch } = useChallenge();
   if (challenge) return <ChallengeView challenge={challenge} />;
   if (challenge === null) {
     return (
-      <Page title={TITLE} description="Five months, one plate a week.">
+      <Page title={t.title} description={t.intro}>
         <StartChallenge
-          title="Start your 20 weeks"
-          body="We build your training from your profile: your days, your equipment, your experience. Each week adapts to how the last one went, and rest is planned in."
+          title={t.startTitle}
+          body={t.startBody}
         />
       </Page>
     );
   }
   if (error) {
     return (
-      <Page title={TITLE}>
+      <Page title={t.title}>
         <ErrorState error={error} onRetry={() => void refetch()} />
       </Page>
     );
@@ -38,28 +39,28 @@ export function ChallengePage() {
 }
 
 function statusText({ status, current_week, start_date, end_date }: Challenge) {
-  if (status === "completed") return `Completed on ${formatDate(end_date, "long")}`;
-  if (status === "stopped") return "Stopped, and what you did still counts";
-  if (current_week === 0) return `Starts ${formatDate(start_date, "long")}`;
-  return `Week ${current_week} of 20, until ${formatDate(end_date, "long")}`;
+  if (status === "completed") return t.completed(formatDate(end_date, "long"));
+  if (status === "stopped") return t.stopped;
+  if (current_week === 0) return t.starts(formatDate(start_date, "long"));
+  return t.current(current_week, formatDate(end_date, "long"));
 }
 
 function ChallengeView({ challenge }: { challenge: Challenge }) {
   const active = challenge.status === "active";
   return (
     <Page
-      title={TITLE}
-      description={`${statusText(challenge)}. ${challenge.split_name}, ${challenge.days_per_week} days a week.`}
+      title={t.title}
+      description={t.description(statusText(challenge), challenge.split_name, challenge.days_per_week)}
       actions={
         <>
           <Button asChild variant="outline">
             <Link to="/training">
-              <CalendarDays aria-hidden /> Calendar
+              <CalendarDays aria-hidden /> {t.calendar}
             </Link>
           </Button>
           <Button asChild variant="outline">
             <Link to="/progress/report">
-              <FileText aria-hidden /> Report
+              <FileText aria-hidden /> {t.report}
             </Link>
           </Button>
         </>
@@ -68,15 +69,15 @@ function ChallengeView({ challenge }: { challenge: Challenge }) {
       <div className="space-y-8">
         {!active && (
           <StartChallenge
-            title={challenge.status === "completed" ? "Ready for another 20 weeks?" : "Ready to begin again?"}
-            body="A new challenge starts from your current profile, so update your days or equipment first if they changed."
+            title={challenge.status === "completed" ? t.another : t.again}
+            body={t.againBody}
           />
         )}
         <Notices notices={challenge.notices} />
         <BarbellProgress weeks={challenge.weeks} />
         <section aria-labelledby="months" className="space-y-4">
           <h2 id="months" className="text-2xl">
-            Month by month
+            {t.monthByMonth}
           </h2>
           {challenge.phases.map((phase) => (
             <PhaseSection

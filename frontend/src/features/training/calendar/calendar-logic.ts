@@ -1,5 +1,6 @@
 import type { Challenge, ChallengeWeek, WorkoutSummary } from "@/types/api";
 import { addDays } from "@/utils/format";
+import { trainingText } from "../messages";
 
 export type DayState = "rest" | "completed" | "not_done" | "in_progress" | "today" | "planned";
 
@@ -20,14 +21,7 @@ export interface CalendarWeek {
   completed: number;
 }
 
-export const DAY_STATE_LABELS: Record<DayState, string> = {
-  rest: "Rest day",
-  completed: "Completed",
-  not_done: "Not done",
-  in_progress: "In progress",
-  today: "Today's workout",
-  planned: "Planned",
-};
+export const DAY_STATE_LABELS: Record<DayState, string> = trainingText.day;
 
 function dayState(workout: WorkoutSummary | null, today: string): DayState {
   if (!workout) return "rest";

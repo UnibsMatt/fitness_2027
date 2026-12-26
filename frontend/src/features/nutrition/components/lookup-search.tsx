@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import { nutritionText } from "../messages";
+
 interface LookupSearchProps {
   label: string;
   placeholder: string;
@@ -32,7 +34,7 @@ export function LookupSearch({ label, placeholder, onSearch }: LookupSearchProps
           onChange={(event) => setText(event.target.value)}
         />
         <Button type="submit">
-          <Search aria-hidden /> Search
+          <Search aria-hidden /> {nutritionText.lookup.search}
         </Button>
       </div>
     </form>

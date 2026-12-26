@@ -5,6 +5,9 @@ import type { WorkoutSummary } from "@/types/api";
 import { formatDate, formatMinutes } from "@/utils/format";
 import { DAY_STATE_LABELS, upcomingWorkouts, type CalendarWeek } from "./calendar-logic";
 import { DayDisc } from "./day-disc";
+import { trainingText } from "../messages";
+
+const t = trainingText.calendar;
 
 /** What today asks for, then the next few sessions. */
 export function Upcoming({ weeks, today }: { weeks: CalendarWeek[]; today: string }) {
@@ -15,14 +18,14 @@ export function Upcoming({ weeks, today }: { weeks: CalendarWeek[]; today: strin
       {todayEntry && (
         <section aria-labelledby="today-heading" className="rounded-card border bg-card p-4">
           <h2 id="today-heading" className="font-semibold">
-            Today
+            {t.today}
           </h2>
           <div className="mt-2 flex items-center gap-3">
             <DayDisc state={todayEntry.state} />
             <p>
-              {todayEntry.workout?.title ?? "Rest day"}
+              {todayEntry.workout?.title ?? t.restDay}
               <span className="block text-sm text-muted-foreground">
-                {todayEntry.workout ? DAY_STATE_LABELS[todayEntry.state] : "Your body adapts while you rest."}
+                {todayEntry.workout ? DAY_STATE_LABELS[todayEntry.state] : t.restBody}
               </span>
             </p>
           </div>
@@ -35,17 +38,17 @@ export function Upcoming({ weeks, today }: { weeks: CalendarWeek[]; today: strin
       )}
       <section aria-labelledby="upcoming-heading" className="rounded-card border bg-card p-4">
         <h2 id="upcoming-heading" className="font-semibold">
-          Coming up
+          {t.comingUp}
         </h2>
         {next.length === 0 ? (
-          <p className="mt-2 text-muted-foreground">Nothing more is planned in this challenge.</p>
+          <p className="mt-2 text-muted-foreground">{t.nothingPlanned}</p>
         ) : (
           <ul className="mt-1 divide-y">
             {next.map((workout) => (
               <li key={workout.id}>
                 <Link to={`/training/workouts/${workout.id}`} className="flex min-h-14 flex-col justify-center hover:underline">
                   <span>{workout.title}</span>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-muted-foreground first-letter:uppercase">
                     {formatDate(workout.scheduled_on, "weekday")} {formatDate(workout.scheduled_on, "short")} ·{" "}
                     {formatMinutes(workout.estimated_minutes)}
                   </span>
@@ -60,6 +63,6 @@ export function Upcoming({ weeks, today }: { weeks: CalendarWeek[]; today: strin
 }
 
 function actionLabel(workout: WorkoutSummary) {
-  if (workout.status === "completed") return "See what you did";
-  return workout.status === "started" ? "Continue" : "Open workout";
+  if (workout.status === "completed") return t.seeDone;
+  return workout.status === "started" ? t.continue : t.open;
 }

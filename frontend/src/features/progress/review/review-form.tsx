@@ -6,6 +6,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { WeeklyReview } from "@/types/api";
 import { useSubmitReview } from "../hooks";
+import { progressText } from "../messages";
+
+const t = progressText.form;
 
 interface ReviewFormProps {
   week: number;
@@ -24,7 +27,7 @@ export function ReviewForm({ week, review, onSaved }: ReviewFormProps) {
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (energy === null || recovery === null || difficulty === null) {
-      return setError("Pick a score for energy, recovery and difficulty.");
+      return setError(t.missing);
     }
     setError(null);
     submit.mutate({ energy, recovery, difficulty, journal: journal.trim() }, { onSuccess: onSaved });
@@ -32,17 +35,17 @@ export function ReviewForm({ week, review, onSaved }: ReviewFormProps) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6 rounded-card border bg-card p-4 sm:p-6">
-      <h2 className="text-2xl">How did it feel?</h2>
-      <ScoreInput label="Energy" value={energy} onChange={setEnergy} low="Drained" high="Full of energy" />
-      <ScoreInput label="Recovery" value={recovery} onChange={setRecovery} low="Worn out" high="Fresh" />
-      <ScoreInput label="Difficulty" value={difficulty} onChange={setDifficulty} low="Very easy" high="Too hard" />
+      <h2 className="text-2xl">{t.title}</h2>
+      <ScoreInput label={t.energy} value={energy} onChange={setEnergy} low={t.drained} high={t.full} />
+      <ScoreInput label={t.recovery} value={recovery} onChange={setRecovery} low={t.wornOut} high={t.fresh} />
+      <ScoreInput label={t.difficulty} value={difficulty} onChange={setDifficulty} low={t.veryEasy} high={t.tooHard} />
       <div className="space-y-2">
-        <Label htmlFor="journal">Journal, if you like</Label>
+        <Label htmlFor="journal">{t.journal}</Label>
         <Textarea
           id="journal"
           rows={4}
           maxLength={4000}
-          placeholder="What went well? What got in the way?"
+          placeholder={t.placeholder}
           value={journal}
           onChange={(event) => setJournal(event.target.value)}
         />
@@ -53,7 +56,7 @@ export function ReviewForm({ week, review, onSaved }: ReviewFormProps) {
         </p>
       )}
       <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submit.isPending}>
-        {submit.isPending ? "Saving…" : "Save and plan next week"}
+        {submit.isPending ? t.saving : t.save}
       </Button>
     </form>
   );

@@ -5,8 +5,10 @@ import { formatDate } from "@/utils/format";
 import { DAY_STATE_LABELS, type CalendarDay, type CalendarWeek } from "./calendar-logic";
 import { DayDisc, DiscLegend } from "./day-disc";
 import { WeekLabel } from "./week-label";
+import { trainingText } from "../messages";
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const t = trainingText.calendar;
+const WEEKDAYS = t.weekdays.split(" ");
 
 interface MonthViewProps {
   weeks: CalendarWeek[];
@@ -24,12 +26,12 @@ export function MonthView({ weeks, onOpenWeek }: MonthViewProps) {
           ))}
         </div>
         {weeks.map((week) => (
-          <section key={week.number} aria-label={`Week ${week.number}`} className="border-t py-2 first-of-type:border-t-0">
+          <section key={week.number} aria-label={t.weekName(week.number)} className="border-t py-2 first-of-type:border-t-0">
             <button
               type="button"
               onClick={() => onOpenWeek(week.number)}
               className="flex min-h-11 w-full items-center rounded-control px-2 text-left hover:bg-raised"
-              aria-label={`Open week ${week.number}`}
+              aria-label={t.openWeek(week.number)}
             >
               <WeekLabel week={week} />
             </button>

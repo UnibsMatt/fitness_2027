@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { endSession } from "@/app/query-client";
 import type { User } from "@/types/api";
 import * as authApi from "./api";
+import { authText } from "./messages";
 
 /** On success the guest guard sees the user and moves on. */
 function useSignIn(mutationFn: (body: authApi.Credentials) => Promise<User>) {
@@ -20,6 +21,6 @@ export function useLogout() {
   return useMutation({
     mutationFn: authApi.logout,
     onSuccess: () => endSession(client),
-    onError: (error) => toast.error(`You're still signed in. ${error.message}`),
+    onError: (error) => toast.error(authText.stillSignedIn(error.message)),
   });
 }

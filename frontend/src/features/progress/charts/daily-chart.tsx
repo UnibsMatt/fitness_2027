@@ -1,8 +1,12 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { ChartFrame, chartTheme } from "@/components/charts/chart";
+import { formatNumber } from "@/i18n";
 import { formatDate } from "@/utils/format";
 import { fillDays, isIsolated, type DayPoint } from "../chart-data";
+import { progressText } from "../messages";
+
+const t = progressText.chart;
 
 interface DailyChartProps {
   title: string;
@@ -24,10 +28,10 @@ export function DailyChart(props: DailyChartProps) {
     <ChartFrame
       title={title}
       description={description}
-      table={{ columns: ["Day", unit], rows: days.map((day) => [formatDate(day.date, "short"), day.value]) }}
+      table={{ columns: [t.day, unit], rows: days.map((day) => [formatDate(day.date, "short"), day.value]) }}
     >
       {logged.length === 0 ? (
-        <p className="grid h-48 place-items-center text-center text-muted-foreground">Nothing logged in this period.</p>
+        <p className="grid h-48 place-items-center text-center text-muted-foreground">{t.nothingLogged}</p>
       ) : (
         <div className="h-48">
           <ResponsiveContainer width="100%" height="100%">
@@ -49,7 +53,7 @@ export function DailyChart(props: DailyChartProps) {
               <Tooltip
                 {...chartTheme.tooltip}
                 labelFormatter={(date) => formatDate(String(date), "long")}
-                formatter={(value) => [`${String(value)} ${unit}`, title]}
+                formatter={(value) => [`${formatNumber(Number(value))} ${unit}`, title]}
               />
               <Line
                 dataKey="value"

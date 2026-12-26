@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 
 import { Input } from "@/components/ui/input";
 
+import { nutritionText } from "../messages";
+
 const MIN = 1;
 const MAX = 2000;
 
@@ -35,7 +37,7 @@ export function GramsField({ name, grams, disabled, onCommit }: GramsFieldProps)
         min={MIN}
         max={MAX}
         className="w-20 text-right tabular-nums"
-        aria-label={`${name}, grams`}
+        aria-label={nutritionText.gramsField(name)}
         value={draft}
         disabled={disabled}
         onChange={(event) => setDraft(event.target.value)}

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import type { Credentials } from "../api";
 import { loginSchema, registerSchema } from "../schemas";
 import { FormError } from "./form-error";
+import { authText as t } from "../messages";
 
 interface CredentialsFormProps {
   mode: "login" | "register";
@@ -27,18 +28,18 @@ export function CredentialsForm({ mode, submitLabel, pending, error, onSubmit, c
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <FormError error={error} />
-      <FormField label="Email" error={formState.errors.email?.message}>
+      <FormField label={t.email} error={formState.errors.email?.message}>
         {(control) => <Input {...control} {...register("email")} type="email" autoComplete="email" inputMode="email" />}
       </FormField>
       <FormField
-        label="Password"
-        hint={isNew ? "At least 10 characters. A few random words work well." : undefined}
+        label={t.password}
+        hint={isNew ? t.passwordHint : undefined}
         error={formState.errors.password?.message}
       >
         {(control) => <PasswordInput {...control} {...register("password")} autoComplete={isNew ? "new-password" : "current-password"} />}
       </FormField>
       {children}
-      <Button type="submit" size="lg" className="w-full" disabled={pending}>{pending ? "One moment…" : submitLabel}</Button>
+      <Button type="submit" size="lg" className="w-full" disabled={pending}>{pending ? t.wait : submitLabel}</Button>
     </form>
   );
 }

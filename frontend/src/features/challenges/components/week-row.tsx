@@ -4,15 +4,13 @@ import { Badge } from "@/components/ui/badge";
 import type { ChallengeWeek, Decision } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatDate } from "@/utils/format";
+import { challengeText } from "../messages";
 
-const ADAPTATION: Record<Decision, string> = {
-  recover: "Made lighter after your last review",
-  hold: "Kept steady after your last review",
-  progress: "Stepped up after your last review",
-};
+const t = challengeText.week;
+const ADAPTATION: Record<Decision, string> = t;
 
 function doneText(week: ChallengeWeek) {
-  return week.status === "upcoming" ? `${week.planned} workouts` : `${week.completed} of ${week.planned} done`;
+  return week.status === "upcoming" ? t.planned(week.planned) : t.done(week.completed, week.planned);
 }
 
 export function WeekRow({ week }: { week: ChallengeWeek }) {
@@ -23,12 +21,12 @@ export function WeekRow({ week }: { week: ChallengeWeek }) {
         to={`/training?view=week&week=${week.number}`}
         className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 hover:underline"
       >
-        <span className="font-semibold">Week {week.number}</span>
+        <span className="font-semibold">{t.name(week.number)}</span>
         <span className="text-sm text-muted-foreground">
-          {formatDate(week.starts_on, "short")} to {formatDate(week.ends_on, "short")}
+          {t.range(formatDate(week.starts_on, "short"), formatDate(week.ends_on, "short"))}
         </span>
-        {current && <Badge>Now</Badge>}
-        {week.is_deload && <Badge variant="outline">Recovery week</Badge>}
+        {current && <Badge>{t.now}</Badge>}
+        {week.is_deload && <Badge variant="outline">{t.recovery}</Badge>}
         <span className="ml-auto text-sm tabular-nums">{doneText(week)}</span>
       </Link>
       {week.adaptation && (

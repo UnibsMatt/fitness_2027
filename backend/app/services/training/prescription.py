@@ -12,7 +12,7 @@ DELOAD_FACTOR = 0.6
 WARM_UP_MINUTES = 8
 SECONDS_PER_REP = 4
 CHANGEOVER_SECONDS = 60  # walking over and setting up the next exercise
-MOBILITY_SET_CAP = 4
+MOBILITY_SET_CAP = 5
 
 # phase: (compound sets, compound reps, accessory sets, accessory reps)
 PHASES = {

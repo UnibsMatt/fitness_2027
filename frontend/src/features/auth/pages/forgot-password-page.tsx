@@ -8,27 +8,28 @@ import { AuthShell } from "../components/auth-shell";
 import { FormError } from "../components/form-error";
 import { useRequestReset } from "../hooks";
 import { forgotSchema } from "../schemas";
+import { authText, resetText as t } from "../messages";
 
 export function ForgotPasswordPage() {
   const request = useRequestReset();
   const { register, handleSubmit, formState } = useForm({ resolver: zodResolver(forgotSchema), defaultValues: { email: "" } });
-  const back = <Link to="/login" className="font-semibold text-foreground underline underline-offset-4">Back to sign in</Link>;
+  const back = <Link to="/login" className="font-semibold text-foreground underline underline-offset-4">{t.back}</Link>;
 
   if (request.isSuccess) {
     return (
-      <AuthShell title="Check your email" footer={back}>
-        <p role="status">If {request.variables.email} has an account, a link to choose a new password is on its way. It can take a few minutes; look in spam too.</p>
+      <AuthShell title={t.checkTitle} footer={back}>
+        <p role="status">{t.checkBody(request.variables.email)}</p>
       </AuthShell>
     );
   }
   return (
-    <AuthShell title="Reset your password" intro="We'll email you a link to choose a new one." footer={back}>
+    <AuthShell title={t.forgotTitle} intro={t.forgotIntro} footer={back}>
       <form noValidate onSubmit={handleSubmit((values) => request.mutate(values))} className="space-y-5">
         <FormError error={request.error} />
-        <FormField label="Email" error={formState.errors.email?.message}>
+        <FormField label={authText.email} error={formState.errors.email?.message}>
           {(control) => <Input {...control} {...register("email")} type="email" autoComplete="email" />}
         </FormField>
-        <Button type="submit" size="lg" className="w-full" disabled={request.isPending}>{request.isPending ? "Sending…" : "Send the link"}</Button>
+        <Button type="submit" size="lg" className="w-full" disabled={request.isPending}>{request.isPending ? t.sending : t.send}</Button>
       </form>
     </AuthShell>
   );

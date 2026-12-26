@@ -3,7 +3,7 @@ from datetime import date, datetime
 
 from pydantic import Field
 
-from app.schemas.common import Input, Schema
+from app.schemas.common import Input, Schema, Translated
 from app.schemas.nutrition import MealOut, NutritionOut
 from app.schemas.training import ChallengeWeekOut, ExerciseOut, Score, WorkoutOut, WorkoutSummaryOut
 from app.schemas.user import PolicyOut
@@ -12,8 +12,8 @@ from app.schemas.user import PolicyOut
 class NotificationOut(Schema):
     id: uuid.UUID
     kind: str
-    title: str
-    body: str
+    title: Translated
+    body: Translated
     link: str
     read: bool
     created_at: datetime
@@ -43,7 +43,7 @@ class DashboardChallenge(Schema):
     status: str
     current_week: int
     phase: int
-    phase_name: str
+    phase_name: Translated
     is_deload: bool
     weeks: list[ChallengeWeekOut]
 
@@ -89,7 +89,7 @@ class RecoveryPoint(Schema):
 
 class Habit(Schema):
     key: str
-    label: str
+    label: Translated
     rate: float
 
 

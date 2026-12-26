@@ -2,6 +2,7 @@ import type { MealPlanDay } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatDate, todayIso } from "@/utils/format";
 
+import { nutritionText } from "../messages";
 import { TrainingMark } from "./training-mark";
 
 interface DayPickerProps {
@@ -13,7 +14,7 @@ interface DayPickerProps {
 export function DayPicker({ days, selected, onSelect }: DayPickerProps) {
   const today = todayIso();
   return (
-    <div role="group" aria-label="Day" className="grid grid-cols-7 gap-0.5">
+    <div role="group" aria-label={nutritionText.dayPicker.label} className="grid grid-cols-7 gap-0.5">
       {days.map((day) => {
         const active = day.date === selected;
         return (
@@ -22,7 +23,11 @@ export function DayPicker({ days, selected, onSelect }: DayPickerProps) {
             type="button"
             aria-pressed={active}
             aria-current={day.date === today ? "date" : undefined}
-            aria-label={`${formatDate(day.date, "long")}${day.is_training_day ? ", training day" : ""}`}
+            aria-label={
+              day.is_training_day
+                ? nutritionText.dayPicker.trainingDay(formatDate(day.date, "long"))
+                : formatDate(day.date, "long")
+            }
             onClick={() => onSelect(day.date)}
             className="flex min-h-20 flex-col items-center gap-1 rounded-control pt-1 text-sm"
           >

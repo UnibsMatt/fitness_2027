@@ -7,13 +7,16 @@ import { ExerciseRow } from "./exercises/exercise-row";
 import { equipmentText, levelLabel, patternLabel } from "./exercises/labels";
 import { TechniqueNotes } from "./exercises/technique-notes";
 import { useExercise } from "./hooks";
+import { trainingText } from "./messages";
+
+const t = trainingText.exercise;
 
 export function ExercisePage() {
   const { id = "" } = useParams();
   const { data: exercise, error, refetch } = useExercise(id);
   if (error) {
     return (
-      <Page title="Exercise">
+      <Page title={t.title}>
         <ErrorState error={error} onRetry={() => void refetch()} />
       </Page>
     );
@@ -21,11 +24,11 @@ export function ExercisePage() {
   if (!exercise) return <PageSkeleton />;
 
   const facts = [
-    ["Movement", patternLabel(exercise.pattern)],
-    ["Works", exercise.muscles.join(", ")],
-    ["Needs", equipmentText(exercise.equipment)],
-    ["Level", levelLabel(exercise.level)],
-    ["Counted in", exercise.unit],
+    [t.movement, patternLabel(exercise.pattern)],
+    [t.works, exercise.muscles.join(", ")],
+    [t.needs, equipmentText(exercise.equipment)],
+    [t.level, levelLabel(exercise.level)],
+    [t.countedIn, exercise.pattern === "conditioning" ? t.minutes : t[exercise.unit]],
   ];
   return (
     <Page
@@ -34,7 +37,7 @@ export function ExercisePage() {
       actions={
         <Button asChild variant="outline">
           <Link to={`/progress?exercise=${exercise.id}`}>
-            <TrendingUp aria-hidden /> My history
+            <TrendingUp aria-hidden /> {t.history}
           </Link>
         </Button>
       }
@@ -43,7 +46,7 @@ export function ExercisePage() {
       <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
         <section aria-labelledby="technique">
           <h2 id="technique" className="mb-3 text-lg">
-            Technique
+            {t.technique}
           </h2>
           <TechniqueNotes exercise={exercise} />
         </section>
@@ -58,15 +61,15 @@ export function ExercisePage() {
       </div>
       {!exercise.available && (
         <p className="text-muted-foreground">
-          This one needs equipment or experience you haven't listed, so it won't appear in your plan.
+          {t.unavailable}
         </p>
       )}
       <section aria-labelledby="alternatives">
         <h2 id="alternatives" className="mb-2 text-lg">
-          Alternatives
+          {t.alternatives}
         </h2>
         {exercise.alternatives.length === 0 ? (
-          <p className="text-muted-foreground">No close alternative in the catalogue.</p>
+          <p className="text-muted-foreground">{t.noAlternative}</p>
         ) : (
           <ul className="divide-y overflow-hidden rounded-card border bg-card">
             {exercise.alternatives.map((item) => (

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FavoriteButton } from "@/features/recipes/components/favorite-button";
 import { RecipeFacts } from "@/features/recipes/components/recipe-facts";
 import { RecipeSteps } from "@/features/recipes/components/recipe-steps";
+import { recipeLang, TitleLang } from "@/features/recipes/english-only";
 import type { MealDetail } from "@/types/api";
 import { formatDate, mondayOf, SLOT_LABELS } from "@/utils/format";
 
@@ -16,6 +17,9 @@ import { NutritionPanel } from "./components/nutrition-panel";
 import { RecipePicker } from "./components/recipe-picker";
 import { TraceWarning } from "./components/trace-warning";
 import { useCompleteMeal, useMeal } from "./hooks";
+import { nutritionText } from "./messages";
+
+const text = nutritionText.mealPage;
 
 function DoneButton({ meal }: { meal: MealDetail }) {
   const complete = useCompleteMeal();
@@ -27,7 +31,7 @@ function DoneButton({ meal }: { meal: MealDetail }) {
       onClick={() => complete.mutate({ id: meal.id, completed: !meal.completed })}
     >
       {meal.completed && <Check aria-hidden />}
-      {meal.completed ? "Done" : "Mark as done"}
+      {meal.completed ? text.done : text.markDone}
     </Button>
   );
 }
@@ -37,13 +41,13 @@ function MealContent({ meal }: { meal: MealDetail }) {
   if (!recipe) {
     return (
       <EmptyState
-        title="No safe recipe for this meal"
-        body="Nothing in the catalogue fits your rules here. Pick a recipe yourself, find a new one under Recipes, or review your rules."
+        title={nutritionText.common.noSafeRecipe}
+        body={text.noSafeBody}
         action={
           <>
             <RecipePicker meal={meal} />
             <Button asChild variant="ghost">
-              <Link to="/nutrition/exclusions">Review your rules</Link>
+              <Link to="/nutrition/exclusions">{nutritionText.common.reviewRules}</Link>
             </Button>
           </>
         }
@@ -77,19 +81,21 @@ export function MealPage() {
   if (meal.isPending) return <PageSkeleton />;
   if (meal.isError) {
     return (
-      <Page title="Meal">
+      <Page title={text.title}>
         <ErrorState error={meal.error} onRetry={() => void meal.refetch()} />
       </Page>
     );
   }
   const { slot, date, recipe } = meal.data;
   return (
-    <Page
-      title={recipe?.title ?? SLOT_LABELS[slot]}
-      description={`${SLOT_LABELS[slot]}, ${formatDate(date, "long")}`}
-      actions={<BackLink to={`/nutrition?week=${mondayOf(date)}&day=${date}`} label="Meals" />}
-    >
-      <MealContent meal={meal.data} />
-    </Page>
+    <TitleLang lang={recipeLang(recipe?.source)}>
+      <Page
+        title={recipe?.title ?? SLOT_LABELS[slot]}
+        description={`${SLOT_LABELS[slot]}, ${formatDate(date, "long")}`}
+        actions={<BackLink to={`/nutrition?week=${mondayOf(date)}&day=${date}`} label={text.back} />}
+      >
+        <MealContent meal={meal.data} />
+      </Page>
+    </TitleLang>
   );
 }

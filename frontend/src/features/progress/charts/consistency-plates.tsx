@@ -3,7 +3,9 @@ import { groupBy } from "@/features/training/group-by";
 import type { ChallengeWeek, ProgressOverview } from "@/types/api";
 import { PHASE_NAMES } from "@/utils/format";
 import { percent } from "../chart-data";
+import { progressText } from "../messages";
 
+const t = progressText.chart;
 type Week = ProgressOverview["weeks"][number];
 const ratio = (week: Week) => (week.planned ? week.completed / week.planned : 0);
 
@@ -20,28 +22,28 @@ export function ConsistencyPlates({ weeks, statuses }: ConsistencyPlatesProps) {
   const groups = groupBy(weeks, (week) => week.phase);
   return (
     <ChartFrame
-      title="Consistency"
+      title={t.consistency}
       description={
         planned > 0
-          ? `${completed} of ${planned} workouts done in the weeks you've finished. Each ring is one week.`
-          : "Each ring fills with the share of that week's workouts."
+          ? t.consistencyDone(completed, planned)
+          : t.consistencyEmpty
       }
       table={{
-        columns: ["Week", "Month", "Done", "Planned", "Share"],
+        columns: [t.week, t.month, t.done, t.planned, t.share],
         rows: weeks.map((week) => [
           week.number,
           PHASE_NAMES[week.phase] ?? week.phase,
           week.completed,
           week.planned,
-          week.planned ? percent(ratio(week)) : "No workouts",
+          week.planned ? percent(ratio(week)) : t.noWorkouts,
         ]),
       }}
     >
       <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-5">
         {[...groups].map(([phase, items]) => (
-          <section key={phase} aria-label={`Month ${phase}, ${PHASE_NAMES[phase]}`}>
+          <section key={phase} aria-label={t.monthName(phase, PHASE_NAMES[phase])}>
             <h4 className="mb-2 text-sm text-muted-foreground">
-              Month {phase}, {PHASE_NAMES[phase]}
+              {t.monthName(phase, PHASE_NAMES[phase])}
             </h4>
             <ol className="grid grid-cols-4 gap-2">
               {items.map((week) => (
@@ -59,7 +61,7 @@ function WeekPlate({ week, upcoming }: { week: Week; upcoming: boolean }) {
   return (
     <li className="flex flex-col items-center text-sm tabular-nums">
       <span className="sr-only">
-        Week {week.number}: {upcoming ? `${week.planned} planned` : `${week.completed} of ${week.planned} done`}
+        {upcoming ? t.weekPlanned(week.number, week.planned) : t.weekDone(week.number, week.completed, week.planned)}
       </span>
       <span aria-hidden className="relative grid size-11 place-items-center">
         <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90">

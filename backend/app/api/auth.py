@@ -4,6 +4,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Request, Response
 
 from app.api.deps import ACCESS_COOKIE, CSRF_COOKIE, REFRESH_COOKIE, Db
 from app.core.config import get_settings
+from app.core.i18n import current_locale, tr, use_locale
 from app.core.rate_limit import rate_limit
 from app.models import User
 from app.schemas.user import (
@@ -21,7 +22,9 @@ REFRESH_PATH = "/api/auth"
 
 
 def user_out(user: User) -> UserOut:
-    return UserOut(id=user.id, email=user.email, onboarded=user.profile is not None, locale=user.locale)
+    return UserOut(
+        id=user.id, email=user.email, onboarded=user.profile is not None, locale=user.locale
+    )
 
 
 def _set_cookie(response: Response, name: str, value: str, *, path: str = "/", http_only=True):
@@ -84,14 +87,14 @@ def logout(request: Request, db: Db, response: Response) -> None:
 )
 def request_reset(body: ResetRequestInput, db: Db, tasks: BackgroundTasks) -> dict[str, str]:
     if link := auth.create_reset_link(db, body.email):
-        tasks.add_task(
-            send_email,
-            body.email,
-            "Reset your Fiveplate password",
-            f"Open this link within {auth.RESET_MINUTES} minutes to choose a new password:\n\n"
-            f"{link}\n\nIf you didn't ask for this, you can ignore this email.",
-        )
-    return {"detail": "If that address has an account, a reset link is on its way."}
+        with use_locale(auth.find_user(db, body.email).locale or current_locale()):
+            subject = tr("Reset your Fiveplate password")
+            message = tr(
+                f"Open this link within {auth.RESET_MINUTES} minutes to choose a new password:\n\n"
+                f"{link}\n\nIf you didn't ask for this, you can ignore this email."
+            )
+        tasks.add_task(send_email, body.email, subject, message)
+    return {"detail": tr("If that address has an account, a reset link is on its way.")}
 
 
 @router.post(

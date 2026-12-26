@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, StringConstraints
 
-from app.schemas.common import Input, Schema
+from app.schemas.common import Input, Schema, Translated
 
 Slot = Literal["breakfast", "morning_snack", "lunch", "afternoon_snack", "dinner"]
 RecipeSlot = Literal["breakfast", "snack", "lunch", "dinner"]
@@ -121,7 +121,7 @@ class MealPlanOut(Schema):
     week_start: date
     servings: int
     days: list[MealPlanDayOut]
-    notes: list[str]
+    notes: list[Translated]
 
 
 class MealPlanInput(Input):
@@ -189,7 +189,7 @@ class FreshFood(Schema):
 
 class DailyMeal(Schema):
     slot: Slot
-    title: str
+    title: Translated
     status: Literal["ready", "finish", "fresh"]
     note: str
 
@@ -205,7 +205,7 @@ class PrepPlanOut(Schema):
     total_minutes: int
     tasks: list[PrepTaskOut]
     fresh: list[FreshFood]
-    storage_tips: list[str]
+    storage_tips: list[Translated]
     daily: list[DailyPrep]
 
 

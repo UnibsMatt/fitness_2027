@@ -10,6 +10,7 @@ interface Summary {
 
 export const progressText = messages(
   {
+    units: { reps: "reps", seconds: "seconds" },
     page: {
       title: "Progress",
       emptyTitle: "Your progress starts with a challenge",
@@ -194,6 +195,7 @@ export const progressText = messages(
     },
   },
   {
+    units: { reps: "ripetizioni", seconds: "secondi" },
     page: {
       title: "Progressi",
       emptyTitle: "I progressi iniziano con un percorso",

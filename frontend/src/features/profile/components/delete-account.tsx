@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dialog";
 import { FormError } from "@/features/auth/components/form-error";
 import { useDeleteAccount } from "../hooks";
+import { deleteText as t } from "../messages";
 
 export function DeleteAccount() {
   const [password, setPassword] = useState("");
@@ -22,24 +23,24 @@ export function DeleteAccount() {
   return (
     <Dialog onOpenChange={reset}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="border-destructive text-destructive">Delete account</Button>
+        <Button variant="outline" className="border-destructive text-destructive">{t.open}</Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={submit} className="space-y-5">
           <DialogHeader>
-            <DialogTitle>Delete your account?</DialogTitle>
-            <DialogDescription>Your profile, workouts, meals and journal are erased for good. This can't be undone.</DialogDescription>
+            <DialogTitle>{t.title}</DialogTitle>
+            <DialogDescription>{t.body}</DialogDescription>
           </DialogHeader>
           <FormError error={remove.error} />
-          <FormField label="Your password">
+          <FormField label={t.password}>
             {(field) => (
               <PasswordInput {...field} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" />
             )}
           </FormField>
           <DialogFooter>
-            <DialogClose asChild><Button variant="ghost">Keep my account</Button></DialogClose>
+            <DialogClose asChild><Button variant="ghost">{t.keep}</Button></DialogClose>
             <Button type="submit" variant="destructive" disabled={!password || remove.isPending}>
-              {remove.isPending ? "Deleting…" : "Delete everything"}
+              {remove.isPending ? t.deleting : t.confirm}
             </Button>
           </DialogFooter>
         </form>

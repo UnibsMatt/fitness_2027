@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
+from app.core.content import by_shown_name, italian_exercise_name
 from app.core.errors import Conflict, DomainError, NotFound
 from app.models import (
     Challenge,
@@ -216,18 +217,19 @@ def list_exercises(
     db: Session, ctx: UserContext, q: str = "", pattern: str = "", available: bool | None = None
 ) -> list[ExerciseOut]:
     query = select(Exercise).order_by(Exercise.name)
-    if q:
-        query = query.where(Exercise.name.icontains(q, autoescape=True))
     if pattern:
         query = query.where(Exercise.pattern == pattern)
     equipment = owned_equipment(ctx.profile)
-    items = []
+    items, wanted = [], q.casefold()
     for exercise in db.scalars(query):
+        names = (exercise.name, italian_exercise_name(exercise.key))
+        if not any(wanted in name.casefold() for name in names):
+            continue
         item = ExerciseOut.model_validate(exercise)
         item.available = is_available(exercise, equipment, ctx.policy)
         if available is None or item.available == available:
             items.append(item)
-    return items
+    return by_shown_name(items, lambda item: item.name)
 
 
 def alternatives(db: Session, ctx: UserContext, exercise: Exercise) -> list[ExerciseOut]:

@@ -3,16 +3,19 @@ import { Bar, BarChart, CartesianGrid, Rectangle, ResponsiveContainer, Tooltip, 
 import { ChartFrame, chartTheme, phaseColor } from "@/components/charts/chart";
 import type { ProgressOverview } from "@/types/api";
 import { PhaseLegend } from "./phase-legend";
+import { progressText } from "../messages";
+
+const t = progressText.chart;
 
 /** Workouts per week, in the colour of their month, on top of what was planned. */
 export function SessionsChart({ weeks }: { weeks: ProgressOverview["weeks"] }) {
   const data = weeks.map((week) => ({ ...week, open: Math.max(week.planned - week.completed, 0) }));
   return (
     <ChartFrame
-      title="Workouts per week"
-      description="Coloured is done, grey is the rest of the plan."
+      title={t.perWeek}
+      description={t.perWeekNote}
       table={{
-        columns: ["Week", "Done", "Planned"],
+        columns: [t.week, t.done, t.planned],
         rows: weeks.map((week) => [week.number, week.completed, week.planned]),
       }}
     >
@@ -22,10 +25,10 @@ export function SessionsChart({ weeks }: { weeks: ProgressOverview["weeks"] }) {
             <CartesianGrid {...chartTheme.grid} />
             <XAxis {...chartTheme.axis} dataKey="number" interval="preserveStartEnd" minTickGap={8} />
             <YAxis {...chartTheme.axis} allowDecimals={false} axisLine={false} />
-            <Tooltip {...chartTheme.tooltip} labelFormatter={(week) => `Week ${String(week)}`} />
+            <Tooltip {...chartTheme.tooltip} labelFormatter={(week) => t.weekName(String(week))} />
             <Bar
               dataKey="completed"
-              name="Done"
+              name={t.done}
               stackId="week"
               maxBarSize={24}
               isAnimationActive={false}
@@ -35,7 +38,7 @@ export function SessionsChart({ weeks }: { weeks: ProgressOverview["weeks"] }) {
             />
             <Bar
               dataKey="open"
-              name="Not done yet"
+              name={t.notYet}
               stackId="week"
               maxBarSize={24}
               radius={[4, 4, 0, 0]}

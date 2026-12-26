@@ -7,6 +7,7 @@ import { useMarkRead, useNotifications } from "@/hooks/use-notifications";
 import type { AppNotification } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatDate } from "@/utils/format";
+import { layoutText, notificationText as t } from "@/components/messages";
 
 export function NotificationsPopover() {
   const { data } = useNotifications();
@@ -14,7 +15,7 @@ export function NotificationsPopover() {
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
-        <Button variant="ghost" size="icon" className="relative" aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}>
+        <Button variant="ghost" size="icon" className="relative" aria-label={unread ? t.titleUnread(unread) : t.title}>
           <Bell aria-hidden />
           {unread > 0 && (
             <span className="absolute top-0.5 right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs text-primary-foreground tabular-nums">
@@ -28,7 +29,7 @@ export function NotificationsPopover() {
           align="end"
           sideOffset={6}
           collisionPadding={12}
-          aria-label="Notifications"
+          aria-label={t.title}
           className="z-50 max-h-[min(32rem,var(--radix-popover-content-available-height))] w-[min(24rem,calc(100vw-1.5rem))] animate-pop-in overflow-y-auto rounded-card border bg-popover p-2"
         >
           <Inbox />
@@ -44,18 +45,18 @@ function Inbox() {
   return (
     <>
       <div className="flex min-h-11 items-center justify-between gap-2 pl-3">
-        <h2 className="text-lg">Notifications</h2>
-        {!!data?.unread && <Button variant="ghost" size="sm" onClick={() => markRead.mutate(undefined)}>Mark all read</Button>}
+        <h2 className="text-lg">{t.title}</h2>
+        {!!data?.unread && <Button variant="ghost" size="sm" onClick={() => markRead.mutate(undefined)}>{t.markAll}</Button>}
       </div>
       {isError && !data ? (
         <div className="p-3">
-          <p className="mb-3 text-muted-foreground">Your notifications didn't load.</p>
-          <Button variant="outline" size="sm" onClick={() => void refetch()}>Try again</Button>
+          <p className="mb-3 text-muted-foreground">{t.failed}</p>
+          <Button variant="outline" size="sm" onClick={() => void refetch()}>{layoutText.tryAgain}</Button>
         </div>
       ) : !data ? (
         <Skeleton className="m-3 h-16" />
       ) : data.items.length === 0 ? (
-        <p className="p-3 text-muted-foreground">Nothing yet. Reminders for training, meals and reviews show up here.</p>
+        <p className="p-3 text-muted-foreground">{t.empty}</p>
       ) : (
         <ul>{data.items.map((item) => <InboxItem key={item.id} item={item} onOpen={() => !item.read && markRead.mutate(item.id)} />)}</ul>
       )}
@@ -72,7 +73,7 @@ function InboxItem({ item, onOpen }: { item: AppNotification; onOpen: () => void
           <span className="min-w-0">
             <span className={cn("block", !item.read && "font-semibold")}>
               {item.title}
-              {!item.read && <span className="sr-only"> (unread)</span>}
+              {!item.read && <span className="sr-only"> {t.unread}</span>}
             </span>
             <span className="block text-sm text-muted-foreground">{item.body}</span>
             <span className="block text-xs text-muted-foreground">{formatDate(item.created_at)}</span>

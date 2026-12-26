@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import type { Recipe } from "@/types/api";
 
+import { recipesText } from "../messages";
 import { AddToPlanForm } from "./add-to-plan-form";
 
 export function AddToPlanDialog({ recipe }: { recipe: Recipe }) {
@@ -18,13 +19,13 @@ export function AddToPlanDialog({ recipe }: { recipe: Recipe }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button>Add to my week</Button>
+        <Button>{recipesText.addToPlan.open}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add to my week</DialogTitle>
+          <DialogTitle>{recipesText.addToPlan.open}</DialogTitle>
           <DialogDescription>
-            {recipe.title} takes the place of the meal you pick. Your shopping list and Sunday prep follow.
+            {recipesText.addToPlan.replacesPicked(recipe.title)}
           </DialogDescription>
         </DialogHeader>
         <AddToPlanForm recipe={recipe} onDone={() => setOpen(false)} />

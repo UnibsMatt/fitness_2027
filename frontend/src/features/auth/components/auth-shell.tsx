@@ -1,5 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { Brand } from "@/components/layout/brand";
+import { LanguageChoice } from "@/components/language-choice";
+import { switchLocale } from "@/i18n";
 
 interface AuthShellProps {
   title: string;
@@ -18,7 +20,10 @@ export function AuthShell({ title, intro, children, footer }: AuthShellProps) {
         <BigPlate />
       </div>
       <main className="mx-auto flex w-full max-w-md flex-col justify-center px-5 pt-6 pb-12 lg:px-8">
-        <Brand className="mb-8 lg:mb-12" />
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 lg:mb-12">
+          <Brand />
+          <LanguageChoice compact onPick={(next) => switchLocale(next, { pending: true })} />
+        </div>
         <h1 className="text-3xl sm:text-4xl">{title}</h1>
         {intro && <div className="mt-3 text-muted-foreground">{intro}</div>}
         <div className="mt-8">{children}</div>

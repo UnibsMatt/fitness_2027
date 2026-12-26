@@ -13,6 +13,9 @@ import { PhaseNav } from "./calendar/phase-nav";
 import { Upcoming } from "./calendar/upcoming";
 import { WeekView } from "./calendar/week-view";
 import { useCalendar, useChallenge } from "./hooks";
+import { trainingText } from "./messages";
+
+const t = trainingText.calendar;
 
 export function CalendarPage() {
   const challenge = useChallenge();
@@ -23,20 +26,20 @@ export function CalendarPage() {
 
   if (failed) {
     return (
-      <Page title="Training">
+      <Page title={t.title}>
         <ErrorState error={failed.error} onRetry={() => void failed.refetch()} />
       </Page>
     );
   }
   if (challenge.data === null) {
     return (
-      <Page title="Training">
+      <Page title={t.title}>
         <EmptyState
-          title="No challenge yet"
-          body="Start your 20 weeks and every workout and rest day will appear here."
+          title={t.emptyTitle}
+          body={t.emptyBody}
           action={
             <Button asChild>
-              <Link to="/challenge">Set up my challenge</Link>
+              <Link to="/challenge">{t.setUp}</Link>
             </Button>
           }
         />
@@ -67,12 +70,12 @@ function Calendar({ challenge, workouts }: { challenge: Challenge; workouts: Wor
 
   return (
     <Page
-      title="Training"
-      description={`${challenge.split_name}, ${challenge.days_per_week} days a week for 20 weeks`}
+      title={t.title}
+      description={t.description(challenge.split_name, challenge.days_per_week)}
       actions={
         <Button asChild variant="outline">
           <Link to="/training/exercises">
-            <Dumbbell aria-hidden /> Exercises
+            <Dumbbell aria-hidden /> {t.exercises}
           </Link>
         </Button>
       }
@@ -80,12 +83,12 @@ function Calendar({ challenge, workouts }: { challenge: Challenge; workouts: Wor
       <div data-phase={week.phase} className="grid gap-6 lg:grid-cols-[1fr_18rem]">
         <Tabs value={view} onValueChange={(next) => show(next, week.number)} className="grid min-w-0 content-start gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <TabsList aria-label="Calendar view">
-              <TabsTrigger value="month">Month</TabsTrigger>
-              <TabsTrigger value="week">Week</TabsTrigger>
+            <TabsList aria-label={t.view}>
+              <TabsTrigger value="month">{t.month}</TabsTrigger>
+              <TabsTrigger value="week">{t.week}</TabsTrigger>
             </TabsList>
             <Button variant="ghost" onClick={() => show(view, currentWeekNumber(weeks, today))}>
-              Go to today
+              {t.goToToday}
             </Button>
           </div>
           <PhaseNav

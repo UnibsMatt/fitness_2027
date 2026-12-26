@@ -4,6 +4,9 @@ import { RouterProvider } from "react-router/dom";
 import { Toaster } from "@/components/ui/sonner";
 import { createRouter } from "@/routes";
 import { createQueryClient } from "./query-client";
+import { appText } from "@/components/messages";
+
+document.querySelector('meta[name="description"]')?.setAttribute("content", appText.description);
 
 export function App() {
   const [client] = useState(createQueryClient);

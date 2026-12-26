@@ -5,6 +5,9 @@ import type { Dashboard, Meal, MealDetail, MealPlan } from "@/types/api";
 
 import * as foodApi from "./api";
 import { errorText } from "./error-text";
+import { nutritionText } from "./messages";
+
+const text = nutritionText.toasts;
 
 /** Everything derived from what is on the weekly plan. */
 function invalidatePlan(client: QueryClient) {
@@ -33,10 +36,10 @@ export function useCreateMealPlan(week: string) {
     mutationFn: (regenerate: boolean) => foodApi.createMealPlan(week, regenerate),
     onSuccess: async (plan, regenerate) => {
       client.setQueryData(["meal-plan", week], plan);
-      toast.success(regenerate ? "New meals are on your plan" : "Your week is planned");
+      toast.success(regenerate ? text.replanned : text.planned);
       await invalidatePlan(client);
     },
-    onError: (error) => toast.error(errorText(error, "The plan could not be made. Try again.")),
+    onError: (error) => toast.error(errorText(error, text.planFailed)),
   });
 }
 
@@ -66,7 +69,7 @@ export function useCompleteMeal() {
     },
     onError: (error, { id, completed }) => {
       show(id, !completed);
-      toast.error(errorText(error, "That was not saved. Try again."));
+      toast.error(errorText(error, text.notSaved));
     },
     onSettled: (_data, _error, { id }) =>
       Promise.all(
@@ -85,10 +88,10 @@ export function useChangeRecipe() {
       foodApi.setMealRecipe(mealId, recipeId),
     onSuccess: async (meal) => {
       await invalidatePlan(client);
-      if (meal.recipe) toast.success(`${meal.recipe.title} is on your plan`);
-      else toast("No other suitable recipe was found for this meal");
+      if (meal.recipe) toast.success(text.recipeSet(meal.recipe.title));
+      else toast(text.noOtherRecipe);
     },
-    onError: (error) => toast.error(errorText(error, "The recipe could not be changed. Try again.")),
+    onError: (error) => toast.error(errorText(error, text.recipeFailed)),
   });
 }
 
@@ -99,10 +102,10 @@ export function useChangeIngredient(mealId: string) {
       foodApi.changeMealIngredient(mealId, ingredientId, change),
     onSuccess: async (meal) => {
       client.setQueryData<MealDetail>(["meal", mealId], (current) => (current ? { ...current, ...meal } : current));
-      toast.success("Meal updated");
+      toast.success(text.mealUpdated);
       await invalidatePlan(client);
     },
-    onError: (error) => toast.error(errorText(error, "The ingredient could not be changed. Try again.")),
+    onError: (error) => toast.error(errorText(error, text.ingredientFailed)),
   });
 }
 
@@ -114,13 +117,13 @@ export function useSaveExclusions() {
     mutationFn: foodApi.saveExclusions,
     onSuccess: async (saved) => {
       client.setQueryData(["exclusions"], saved);
-      toast.success("Saved. Upcoming meals that broke these rules have been replaced.");
+      toast.success(text.rulesSaved);
       await Promise.all([
         invalidatePlan(client),
         ...["profile", "recipes", "recipe", "foods"].map((key) => client.invalidateQueries({ queryKey: [key] })),
       ]);
     },
-    onError: (error) => toast.error(errorText(error, "Your rules were not saved. Try again.")),
+    onError: (error) => toast.error(errorText(error, text.rulesFailed)),
   });
 }
 
@@ -152,9 +155,9 @@ export function useSaveFood(source: "usda" | "products") {
   return useMutation({
     mutationFn: source === "usda" ? foodApi.saveUsdaFood : foodApi.saveProduct,
     onSuccess: async (food) => {
-      toast.success(`${food.name} is in your foods`);
+      toast.success(text.foodSaved(food.name));
       await client.invalidateQueries({ queryKey: ["foods", "catalogue"] });
     },
-    onError: (error) => toast.error(errorText(error, "The food could not be saved. Try again.")),
+    onError: (error) => toast.error(errorText(error, text.foodFailed)),
   });
 }

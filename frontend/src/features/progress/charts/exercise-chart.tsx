@@ -4,10 +4,13 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { ChartFrame, chartTheme } from "@/components/charts/chart";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ExerciseHistory } from "@/types/api";
+import { formatNumber, intlLocale } from "@/i18n";
 import { formatDate } from "@/utils/format";
 import { historyPoints, type HistoryMetric } from "../chart-data";
+import { progressText } from "../messages";
 
-const dayOf = (time: number) => new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const t = progressText.chart;
+const dayOf = (time: number) => new Date(time).toLocaleDateString(intlLocale, { day: "numeric", month: "short" });
 
 /** Best set per session. Weight and reps never share a chart: they are different scales. */
 export function ExerciseChart({ history }: { history: ExerciseHistory }) {
@@ -15,28 +18,36 @@ export function ExerciseChart({ history }: { history: ExerciseHistory }) {
   const hasWeight = sessions.some((session) => session.best_weight_kg !== null);
   const [choice, setChoice] = useState<HistoryMetric>("weight");
   const metric = hasWeight ? choice : "amount";
-  const unit = metric === "weight" ? "kg" : exercise.unit;
-  const amountLabel = exercise.unit === "seconds" ? "Seconds" : "Reps";
-  const points = historyPoints(sessions, metric);
+  // A cardio block is logged in seconds and read in minutes.
+  const minutes = exercise.unit === "seconds" && sessions.some((session) => session.best_amount >= 120);
+  const amountUnit = minutes ? "minutes" : exercise.unit;
+  const amountOf = (value: number) => (minutes ? Number((value / 60).toFixed(2)) : value);
+  const unit = metric === "weight" ? "kg" : minutes ? "min" : progressText.units[exercise.unit];
+  const amountLabel = t[amountUnit];
+  const logged = historyPoints(sessions, metric);
+  const points =
+    metric === "weight"
+      ? logged
+      : logged.map((point) => ({ ...point, value: point.value === null ? null : amountOf(point.value) }));
 
   return (
     <ChartFrame
       title={exercise.name}
-      description={`Your ${metric === "weight" ? "heaviest logged weight" : `most ${exercise.unit} in one set`}, session by session.`}
+      description={metric === "weight" ? t.weightHistory : t[`${amountUnit}History`]}
       table={{
-        columns: ["Day", "Week", "Weight (kg)", amountLabel],
+        columns: [t.day, t.week, t.weightColumn, amountLabel],
         rows: sessions.map((session) => [
           formatDate(session.date, "short"),
           session.week_number,
-          session.best_weight_kg ?? "No weight",
-          session.best_amount,
+          session.best_weight_kg ?? t.noWeight,
+          amountOf(session.best_amount),
         ]),
       }}
     >
       {hasWeight && (
         <Tabs value={metric} onValueChange={(next) => setChoice(next === "amount" ? "amount" : "weight")}>
-          <TabsList aria-label="Measure" className="mb-3 w-fit">
-            <TabsTrigger value="weight">Weight</TabsTrigger>
+          <TabsList aria-label={t.measure} className="mb-3 w-fit">
+            <TabsTrigger value="weight">{t.weight}</TabsTrigger>
             <TabsTrigger value="amount">{amountLabel}</TabsTrigger>
           </TabsList>
         </Tabs>
@@ -64,7 +75,7 @@ export function ExerciseChart({ history }: { history: ExerciseHistory }) {
             <Tooltip
               {...chartTheme.tooltip}
               labelFormatter={(time) => dayOf(Number(time))}
-              formatter={(value) => [`${String(value)} ${unit}`, "Best set"]}
+              formatter={(value) => [`${formatNumber(Number(value))} ${unit}`, t.bestSet]}
             />
             <Line
               dataKey="value"

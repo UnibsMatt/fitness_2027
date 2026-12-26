@@ -3,7 +3,8 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { MemoryRouter } from "react-router";
-import { beforeEach, describe, expect, it } from "vitest";
+import { toast } from "sonner";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createQueryClient } from "@/app/query-client";
 import { mockApi, reply } from "@/test/mock-api";
 import { adultProfile } from "@/test/profile";
@@ -71,7 +72,52 @@ describe("profile", () => {
   });
 });
 
+describe("session length", () => {
+  const length = (name: string) => screen.queryByRole("radio", { name });
+
+  it("moves a saved length that is now too short, and offers only allowed ones", async () => {
+    mockApi({ ...account, "GET /profile": { ...adultProfile, session_minutes: 60 } });
+    open(<ProfilePage />);
+    await waitFor(() => expect(length("90 min")).toBeChecked());
+    expect(length("60 min")).not.toBeInTheDocument();
+    expect(length("120 min")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save profile" })).toBeEnabled();
+  });
+
+  it("follows the place to train", async () => {
+    mockApi(account);
+    open(<ProfilePage />);
+    await userEvent.click(await screen.findByRole("radio", { name: "At home" }));
+    await userEvent.click(screen.getByRole("radio", { name: "30 min" }));
+    await userEvent.click(screen.getByRole("radio", { name: "At a gym" }));
+    await waitFor(() => expect(length("90 min")).toBeChecked());
+    expect(length("30 min")).not.toBeInTheDocument();
+  });
+});
+
 describe("settings", () => {
+  it("saves the language to the account, then switches the device", async () => {
+    const reload = vi.fn();
+    vi.stubGlobal("location", { ...window.location, reload });
+    const calls = mockApi({ ...account, "PUT /users/me/locale": () => reply(204) });
+    open(<SettingsPage />);
+    expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Italiano" }));
+    await waitFor(() => expect(localStorage.getItem("fiveplate-locale")).toBe("it"));
+    expect(calls.find((call) => call.method === "PUT")!.body).toEqual({ locale: "it" });
+    expect(reload).toHaveBeenCalled();
+    localStorage.clear();
+  });
+
+  it("keeps the language when the account can't save it", async () => {
+    const failed = vi.spyOn(toast, "error");
+    mockApi({ ...account, "PUT /users/me/locale": () => reply(500, { detail: "Down" }) });
+    open(<SettingsPage />);
+    await userEvent.click(screen.getByRole("button", { name: "Italiano" }));
+    await waitFor(() => expect(failed).toHaveBeenCalledWith("The language was not changed. Down"));
+    expect(localStorage.getItem("fiveplate-locale")).toBeNull();
+  });
+
   it("switches a reminder at once and puts it back when saving fails", async () => {
     let answer: (response: Response) => void = () => {};
     const calls = mockApi({ ...account, "PATCH /profile/reminders": () => new Promise<Response>((resolve) => { answer = resolve; }) });

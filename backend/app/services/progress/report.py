@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
+from app.core.content import exercise_name
 from app.core.errors import NotFound
 from app.models import RecoveryLog, Workout, WorkoutExercise
 from app.repositories import workouts as repo
@@ -22,13 +23,13 @@ def _improvements(workouts: list[Workout]) -> list[ImprovementOut]:
             if item.sets:
                 history.setdefault(item.exercise.name, []).append(item)
     rows = []
-    for name, items in history.items():
+    for items in history.values():
         if len(items) < 2:
             continue
         first, last = repo.best_set(items[0]), repo.best_set(items[-1])
         rows.append(
             ImprovementOut(
-                exercise=name,
+                exercise=exercise_name(items[0].exercise),
                 unit=items[0].exercise.unit,
                 first_amount=first.amount,
                 first_weight_kg=first.weight_kg,

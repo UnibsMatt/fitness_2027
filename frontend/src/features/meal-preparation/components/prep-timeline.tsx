@@ -6,6 +6,7 @@ import { cn } from "@/utils/cn";
 import { formatMinutes } from "@/utils/format";
 
 import { useCheckTask } from "../hooks";
+import { prepText } from "../messages";
 import { clockAt, groupByStart, STAGE_LABELS } from "../prep-time";
 import { useStartTime } from "../use-start-time";
 
@@ -29,7 +30,7 @@ function TaskRow({ task, week }: { task: PrepTask; week: string }) {
           {task.detail && <span className="mt-1 block text-lg leading-snug">{task.detail}</span>}
           {task.storage && (
             <span className="mt-2 block text-lg leading-snug">
-              <strong className="font-semibold">Store:</strong> {task.storage}
+              <strong className="font-semibold">{prepText.timeline.store}</strong> {task.storage}
             </span>
           )}
         </span>
@@ -44,10 +45,10 @@ export function PrepTimeline({ tasks, week }: { tasks: PrepTask[]; week: string 
     <section aria-labelledby="timeline-title">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 id="timeline-title" className="text-2xl">
-          In this order
+          {prepText.timeline.title}
         </h2>
         <div className="flex items-center gap-3">
-          <Label htmlFor="prep-start">I start at</Label>
+          <Label htmlFor="prep-start">{prepText.timeline.start}</Label>
           <Input
             id="prep-start"
             type="time"
@@ -73,7 +74,7 @@ export function PrepTimeline({ tasks, week }: { tasks: PrepTask[]; week: string 
               <h3 className="text-xl tabular-nums">
                 {clockAt(start, group.minute)}
                 {group.tasks.length > 1 && (
-                  <span className="ml-3 font-sans text-base font-normal text-muted-foreground">side by side</span>
+                  <span className="ml-3 font-sans text-base font-normal text-muted-foreground">{prepText.timeline.sideBySide}</span>
                 )}
               </h3>
               <ul className="divide-y divide-border">

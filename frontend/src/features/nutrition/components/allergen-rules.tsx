@@ -4,6 +4,7 @@ import { cn } from "@/utils/cn";
 import { ALLERGEN_LABELS } from "@/utils/format";
 
 import type { Exclusions } from "../api";
+import { nutritionText } from "../messages";
 
 type Rule = Exclusions["allergies"][number];
 
@@ -11,15 +12,16 @@ const ALLERGENS: Allergen[] = [
   "gluten", "crustaceans", "eggs", "fish", "peanuts", "soy", "milk", "nuts", "celery", "mustard", "sesame",
   "sulphites", "lupin", "molluscs",
 ];
+const text = nutritionText.allergenRules;
 const KINDS = [
-  { value: "allergy", label: "Allergy" },
-  { value: "intolerance", label: "Intolerance" },
+  { value: "allergy", label: text.allergy },
+  { value: "intolerance", label: text.intolerance },
 ] as const;
 
 function KindChoice(props: { allergen: Allergen; kind: Rule["kind"]; onChange: (kind: Rule["kind"]) => void }) {
   return (
     <fieldset className="flex rounded-control border border-border p-0.5">
-      <legend className="sr-only">{ALLERGEN_LABELS[props.allergen]}: allergy or intolerance</legend>
+      <legend className="sr-only">{text.legend(ALLERGEN_LABELS[props.allergen])}</legend>
       {KINDS.map(({ value, label }) => (
         <label
           key={value}

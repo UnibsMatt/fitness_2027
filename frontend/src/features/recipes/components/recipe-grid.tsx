@@ -6,6 +6,9 @@ import type { RecipeSummary } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatMinutes } from "@/utils/format";
 
+import { recipeLang } from "../english-only";
+import { recipesText } from "../messages";
+
 function RecipeTile({ recipe }: { recipe: RecipeSummary }) {
   const blocked = recipe.blocked_by.length > 0;
   return (
@@ -18,20 +21,22 @@ function RecipeTile({ recipe }: { recipe: RecipeSummary }) {
         )}
       />
       <span>
-        <span className="block leading-snug font-semibold group-hover:underline">{recipe.title}</span>
+        <span lang={recipeLang(recipe.source)} className="block leading-snug font-semibold group-hover:underline">
+          {recipe.title}
+        </span>
         <span className="mt-1 flex items-center justify-center gap-2 text-sm text-muted-foreground">
           {recipe.total_minutes !== null && formatMinutes(recipe.total_minutes)}
           {recipe.favorite && (
             <>
               <Heart aria-hidden className="size-4 fill-current" />
-              <span className="sr-only">Favourite</span>
+              <span className="sr-only">{recipesText.favorite.badge}</span>
             </>
           )}
         </span>
         {blocked && (
           <span className="mt-1 flex items-start justify-center gap-1.5 text-sm font-semibold">
             <Ban aria-hidden className="mt-0.5 size-4 shrink-0" />
-            Not for you: {recipe.blocked_by.join(", ")}
+            {recipesText.blocked.notForYou(recipe.blocked_by.join(", "))}
           </span>
         )}
       </span>

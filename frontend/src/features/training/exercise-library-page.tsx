@@ -12,8 +12,10 @@ import { PATTERN_LABELS, patternLabel } from "./exercises/labels";
 import { useDebounced } from "./exercises/use-debounced";
 import { groupBy } from "./group-by";
 import { useExercises } from "./hooks";
+import { trainingText } from "./messages";
 
 const ALL = "all";
+const t = trainingText.library;
 
 export function ExerciseLibraryPage() {
   // Filters live in the URL, so going back from an exercise keeps them.
@@ -35,27 +37,26 @@ export function ExerciseLibraryPage() {
     );
 
   return (
-    <Page title="Exercises" description="How to do every movement in your plan, and what to use instead.">
+    <Page title={t.title} description={t.description}>
       <div className="mb-6 grid gap-3 sm:grid-cols-[1fr_14rem_auto] sm:items-end">
         <div className="space-y-2">
-          <Label htmlFor="exercise-search">Search</Label>
+          <Label htmlFor="exercise-search">{t.search}</Label>
           <Input
             id="exercise-search"
             type="search"
-           
-            placeholder="Squat, row, plank"
+            placeholder={t.placeholder}
             value={search}
             onChange={(event) => update("q", event.target.value)}
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="exercise-pattern">Movement</Label>
+          <Label htmlFor="exercise-pattern">{t.movement}</Label>
           <Select value={pattern || ALL} onValueChange={(value) => update("pattern", value === ALL ? "" : value)}>
             <SelectTrigger id="exercise-pattern" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>All movements</SelectItem>
+              <SelectItem value={ALL}>{t.all}</SelectItem>
               {Object.entries(PATTERN_LABELS).map(([value, label]) => (
                 <SelectItem key={value} value={value}>
                   {label}
@@ -66,7 +67,7 @@ export function ExerciseLibraryPage() {
         </div>
         <Label className="flex min-h-11 items-center gap-3">
           <Switch checked={available} onCheckedChange={(checked) => update("available", checked ? "1" : "")} />
-          Only what I can do
+          {t.onlyAvailable}
         </Label>
       </div>
       <Results query={exercises} onClear={() => setParams({}, { replace: true })} />
@@ -76,15 +77,15 @@ export function ExerciseLibraryPage() {
 
 function Results({ query, onClear }: { query: ReturnType<typeof useExercises>; onClear: () => void }) {
   if (query.error) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
-  if (!query.data) return <Skeleton className="h-96" aria-label="Loading exercises" />;
+  if (!query.data) return <Skeleton className="h-96" aria-label={t.loading} />;
   if (query.data.length === 0) {
     return (
       <EmptyState
-        title="No exercise matches"
-        body="Try another word or show every movement."
+        title={t.noMatchTitle}
+        body={t.noMatchBody}
         action={
           <Button onClick={onClear}>
-            Clear filters
+            {t.clear}
           </Button>
         }
       />
@@ -94,7 +95,7 @@ function Results({ query, onClear }: { query: ReturnType<typeof useExercises>; o
   return (
     <div className="space-y-6" aria-busy={query.isPlaceholderData}>
       <p role="status" className="text-sm text-muted-foreground">
-        {query.data.length} {query.data.length === 1 ? "exercise" : "exercises"}
+        {t.count(query.data.length)}
       </p>
       {[...groups].map(([pattern, exercises]) => (
         <section key={pattern} aria-label={patternLabel(pattern)}>

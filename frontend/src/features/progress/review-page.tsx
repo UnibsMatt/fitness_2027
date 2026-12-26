@@ -11,8 +11,9 @@ import { DecisionCard } from "./review/decision-card";
 import { PastReviews } from "./review/past-reviews";
 import { ReviewForm } from "./review/review-form";
 import { WeekNumbers } from "./review/week-numbers";
+import { progressText } from "./messages";
 
-const TITLE = "Weekly review";
+const t = progressText.review;
 
 export function ReviewPage() {
   const requested = Number(useParams().week);
@@ -22,20 +23,20 @@ export function ReviewPage() {
 
   if (!isRequested && due.error) {
     return (
-      <Page title={TITLE}>
+      <Page title={t.title}>
         <ErrorState error={due.error} onRetry={() => void due.refetch()} />
       </Page>
     );
   }
   if (week === null) {
     return (
-      <Page title={TITLE}>
+      <Page title={t.title}>
         <EmptyState
-          title="Nothing to review yet"
-          body="Your first review opens during week 1 of your challenge."
+          title={t.emptyTitle}
+          body={t.emptyBody}
           action={
             <Button asChild>
-              <Link to="/challenge">See my challenge</Link>
+              <Link to="/challenge">{t.seeChallenge}</Link>
             </Button>
           }
         />
@@ -49,7 +50,7 @@ function WeekReview({ week }: { week: number }) {
   const { data, error, refetch } = useReview(week);
   if (error) {
     return (
-      <Page title={TITLE}>
+      <Page title={t.title}>
         <ErrorState error={error} onRetry={() => void refetch()} />
       </Page>
     );
@@ -63,8 +64,8 @@ function ReviewContent({ screen }: { screen: ReviewScreen }) {
   const showForm = can_submit && (editing || !review?.submitted_by_user);
   return (
     <Page
-      title={`Week ${week.number} review`}
-      description={`${formatDate(week.starts_on, "short")} to ${formatDate(week.ends_on, "short")}${week.is_deload ? ", a deload week" : ""}`}
+      title={t.weekTitle(week.number)}
+      description={t.range(formatDate(week.starts_on, "short"), formatDate(week.ends_on, "short"), week.is_deload)}
     >
       <div data-phase={week.phase} className="grid gap-8 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0 space-y-6">
@@ -80,12 +81,12 @@ function ReviewContent({ screen }: { screen: ReviewScreen }) {
                   <>
                     <Button asChild>
                       <Link to={next_week ? `/training?view=week&week=${next_week.number}` : "/progress/report"}>
-                        {next_week ? "See next week" : "Open my report"}
+                        {next_week ? t.seeNext : t.openReport}
                       </Link>
                     </Button>
                     {can_submit && (
                       <Button variant="outline" onClick={() => setEditing(true)}>
-                        Change my answers
+                        {t.change}
                       </Button>
                     )}
                   </>
@@ -96,11 +97,11 @@ function ReviewContent({ screen }: { screen: ReviewScreen }) {
               )}
             </>
           ) : (
-            <EmptyState title="This review isn't open" body={closedText(week.status)} />
+            <EmptyState title={t.closedTitle} body={closedText(week.status)} />
           )}
           <section aria-labelledby="week-numbers">
             <h2 id="week-numbers" className="mb-3 text-xl">
-              Your week in numbers
+              {t.numbers}
             </h2>
             <WeekNumbers metrics={metrics} />
           </section>
@@ -112,6 +113,5 @@ function ReviewContent({ screen }: { screen: ReviewScreen }) {
 }
 
 function closedText(status: ReviewScreen["week"]["status"]) {
-  if (status === "done") return "The week has closed and the plan has moved on. The next review is a fresh chance to say how it went.";
-  return "It opens towards the end of the week. Until then, train, eat and rest.";
+  return status === "done" ? t.closedDone : t.closedEarly;
 }

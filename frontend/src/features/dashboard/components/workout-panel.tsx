@@ -6,18 +6,19 @@ import { nextOpenIndex, targetText } from "@/features/training/workout/set-logic
 import type { Workout } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatMinutes } from "@/utils/format";
+import { heroText as t } from "../messages";
 
 const ACTION = {
-  planned: "Start workout",
-  missed: "Start workout",
-  started: "Continue workout",
-  completed: "See what you did",
+  planned: t.start,
+  missed: t.start,
+  started: t.resume,
+  completed: t.see,
 } as const;
 
 function lead(workout: Workout): string {
-  if (workout.status === "completed") return "Done for today. Eat, drink and rest: that is when it pays off.";
-  if (workout.status === "started") return `${workout.completed_sets} of ${workout.set_count} sets logged.`;
-  return `${workout.exercise_count} exercises, ${workout.set_count} sets, about ${formatMinutes(workout.estimated_minutes)}.`;
+  if (workout.status === "completed") return t.doneLead;
+  if (workout.status === "started") return t.logged(workout.completed_sets, workout.set_count);
+  return t.lead(workout.exercise_count, workout.set_count, formatMinutes(workout.estimated_minutes));
 }
 
 /** Today's session: what it is, the button that opens it, and what is inside. */
@@ -44,14 +45,14 @@ export function WorkoutPanel({ workout }: { workout: Workout }) {
         </Button>
         {!done && rest !== undefined && rest > 0 && <RestTimer seconds={rest} />}
       </div>
-      <ol aria-label="Exercises" className="divide-y divide-border">
+      <ol aria-label={t.exercises} className="divide-y divide-border">
         {workout.exercises.map((entry) => {
           const finished = entry.sets.length >= entry.target_sets;
           return (
             <li key={entry.id} className="flex items-baseline justify-between gap-4 py-3">
               <span className={cn("font-medium", finished && "text-muted-foreground")}>
                 {entry.exercise.name}
-                {finished && <span className="ml-2 text-sm">Done</span>}
+                {finished && <span className="ml-2 text-sm">{t.done}</span>}
               </span>
               <span className="shrink-0 text-right tabular-nums text-muted-foreground">
                 {entry.target_sets} × {targetText(entry)}

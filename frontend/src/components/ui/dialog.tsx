@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { Dialog as Primitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/utils/cn";
+import { controlText } from "@/components/messages";
 
 export const Dialog = Primitive.Root;
 export const DialogTrigger = Primitive.Trigger;
@@ -21,7 +22,7 @@ export function DialogContent({ className, children, ...props }: ComponentProps<
         {children}
         <Primitive.Close className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-control text-muted-foreground hover:bg-raised hover:text-foreground">
           <X className="size-5" aria-hidden />
-          <span className="sr-only">Close</span>
+          <span className="sr-only">{controlText.close}</span>
         </Primitive.Close>
       </Primitive.Content>
     </Primitive.Portal>

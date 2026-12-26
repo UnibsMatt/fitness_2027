@@ -3,6 +3,7 @@ import uuid
 from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
+from app.core.content import by_shown_name
 from app.core.errors import NotFound
 from app.models import Recipe
 from app.repositories import recipes
@@ -42,7 +43,7 @@ def search(
         summary = view.recipe_summary(recipe)
         if include_blocked or not summary.blocked_by:
             found.append(summary)
-    return found
+    return by_shown_name(found, lambda summary: summary.title)
 
 
 def _get(db: Session, recipe_id: uuid.UUID) -> Recipe:

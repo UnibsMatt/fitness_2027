@@ -8,8 +8,11 @@ import type { ShoppingItem, ShoppingList } from "@/types/api";
 import { CATEGORY_LABELS } from "@/utils/format";
 
 import { groupItems } from "../group-items";
+import { shoppingText } from "../messages";
 import { AddItemForm } from "./add-item-form";
 import { ShoppingRow } from "./shopping-row";
+
+const text = shoppingText.list;
 
 interface SectionProps {
   id: string;
@@ -47,19 +50,19 @@ export function ShoppingChecklist({ list, week }: { list: ShoppingList; week: st
   return (
     <div className="grid gap-8">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <ProgressDisc value={toBuy.length ? done / toBuy.length : 0} label={`${done} of ${toBuy.length} items ticked`} size={88}>
+        <ProgressDisc value={toBuy.length ? done / toBuy.length : 0} label={text.ticked(done, toBuy.length)} size={88}>
           <span className="display text-xl tabular-nums">{left}</span>
         </ProgressDisc>
         <p className="min-w-44 flex-1 text-lg font-semibold" aria-live="polite">
-          {toBuy.length === 0 ? "Nothing to buy" : left === 0 ? "All in the basket" : `${left} of ${toBuy.length} left to find`}
+          {toBuy.length === 0 ? text.nothing : left === 0 ? text.allDone : text.left(left, toBuy.length)}
         </p>
         <Label className="flex min-h-11 items-center gap-3">
           <Switch checked={hideChecked} onCheckedChange={setHideChecked} />
-          Hide ticked
+          {text.hideTicked}
         </Label>
       </div>
       {list.items.length === 0 && (
-        <EmptyState title="The list is empty" body="Your planned meals need nothing. Add your own items below." />
+        <EmptyState title={text.emptyTitle} body={text.emptyBody} />
       )}
       <div className="gap-x-12 lg:columns-2 [&>section]:mb-8">
         {groupItems(toBuy).map((group) => (
@@ -74,8 +77,8 @@ export function ShoppingChecklist({ list, week }: { list: ShoppingList; week: st
         ))}
         <Section
           id="section-pantry"
-          title="Probably at home"
-          hint="From your pantry list. Tick them once you've checked there is enough."
+          title={text.pantryTitle}
+          hint={text.pantryHint}
           items={pantry}
           hidden={hideChecked}
           week={week}

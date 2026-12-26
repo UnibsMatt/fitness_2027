@@ -12,8 +12,11 @@ import { PlanWeek } from "./components/plan-week";
 import { RegenerateDialog } from "./components/regenerate-dialog";
 import { WeekNav } from "./components/week-nav";
 import { useCreateMealPlan, useMealPlan } from "./hooks";
+import { nutritionText } from "./messages";
 import { useWeek } from "./use-week";
 import { useWide } from "./use-wide";
+
+const text = nutritionText.planPage;
 
 function Plan({ plan }: { plan: MealPlan }) {
   const wide = useWide();
@@ -30,7 +33,7 @@ function Plan({ plan }: { plan: MealPlan }) {
   return (
     <>
       {plan.notes.length > 0 && (
-        <section aria-label="Notes about this plan" className="rounded-card border border-border bg-card p-4">
+        <section aria-label={text.notes} className="rounded-card border border-border bg-card p-4">
           <ul className="grid max-w-[70ch] gap-2">
             {plan.notes.map((note) => (
               <li key={note}>{note}</li>
@@ -50,15 +53,15 @@ function Plan({ plan }: { plan: MealPlan }) {
 function NoPlan({ week }: { week: string }) {
   const create = useCreateMealPlan(week);
   if (addDays(week, 6) < todayIso()) {
-    return <EmptyState title="Nothing was planned this week" body="Go to this week or a later one to plan meals." />;
+    return <EmptyState title={text.pastTitle} body={text.pastBody} />;
   }
   return (
     <EmptyState
-      title="This week has no meals yet"
-      body="We'll fill five meals a day with recipes that follow your rules, time and budget. You can change any of them."
+      title={text.emptyTitle}
+      body={text.emptyBody}
       action={
         <Button size="lg" disabled={create.isPending} onClick={() => create.mutate(false)}>
-          {create.isPending ? "Planning…" : "Plan this week"}
+          {create.isPending ? nutritionText.common.planning : text.planWeek}
         </Button>
       }
     />
@@ -71,8 +74,8 @@ export function MealPlanPage() {
   const isPast = week < mondayOf(todayIso());
   return (
     <Page
-      title="Meals"
-      description="Five meals a day, built around your rules."
+      title={text.title}
+      description={text.description}
       actions={plan.data && !isPast ? <RegenerateDialog week={week} /> : undefined}
     >
       <div className="grid gap-6">

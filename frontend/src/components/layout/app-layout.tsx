@@ -8,6 +8,7 @@ import { NotificationsPopover } from "./notifications-popover";
 import { PageSkeleton } from "./page";
 import { SideRail } from "./side-rail";
 import { TabBar } from "./tab-bar";
+import { layoutText } from "@/components/messages";
 
 export function AppLayout() {
   const phase = useCurrentPhase();
@@ -19,12 +20,12 @@ export function AppLayout() {
   return (
     <div className="flex min-h-dvh">
       <a href="#main" className="sr-only z-50 rounded-control bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-        Skip to content
+        {layoutText.skip}
       </a>
       <SideRail />
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 items-center justify-between border-b pr-2 pl-4 lg:hidden print:hidden">
-          <Link to="/" aria-label="Fiveplate, today"><Brand className="text-lg" /></Link>
+          <Link to="/" aria-label={layoutText.home}><Brand className="text-lg" /></Link>
           <NotificationsPopover />
         </header>
         <OfflineNotice />
@@ -47,7 +48,7 @@ function OfflineNotice() {
       {!online && (
         <p className="flex items-center gap-3 border-b bg-raised px-4 py-2.5 text-sm">
           <WifiOff className="size-5 shrink-0" aria-hidden />
-          You're offline. What you see may be out of date. Keep this page open and your changes are sent when you're back.
+          {layoutText.offline}
         </p>
       )}
     </div>

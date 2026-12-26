@@ -5,7 +5,7 @@ from typing import Annotated, Literal, Self
 from pydantic import EmailStr, Field, StringConstraints, field_validator, model_validator
 
 from app.core.clock import is_timezone
-from app.schemas.common import Input, Schema
+from app.schemas.common import Input, Schema, Translated
 
 Password = Annotated[str, StringConstraints(min_length=10, max_length=128, strip_whitespace=False)]
 Allergen = Literal[
@@ -134,7 +134,7 @@ class PolicyOut(Schema):
     is_minor: bool
     show_energy: bool
     allow_body_metrics: bool
-    notices: list[str]
+    notices: list[Translated]
 
 
 class ProfileOut(ProfileInput):

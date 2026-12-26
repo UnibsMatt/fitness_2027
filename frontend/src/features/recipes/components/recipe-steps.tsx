@@ -1,6 +1,11 @@
 import type { Recipe } from "@/types/api";
 
+import { EnglishOnlyNote, recipeLang } from "../english-only";
+import { recipesText } from "../messages";
+
 const SOURCE = { themealdb: "TheMealDB", fiveplate: "Fiveplate" } as const;
+
+const text = recipesText.steps;
 
 /** Only http(s) addresses from outside sources become links. */
 const isWebLink = (url: string | null): url is string => url !== null && /^https?:\/\//i.test(url);
@@ -8,15 +13,15 @@ const isWebLink = (url: string | null): url is string => url !== null && /^https
 function Storage({ recipe }: { recipe: Recipe }) {
   const tips = [
     recipe.make_ahead,
-    recipe.fridge_days ? `Keeps ${recipe.fridge_days} ${recipe.fridge_days === 1 ? "day" : "days"} in the fridge.` : null,
-    recipe.freezable ? "Can be frozen." : null,
+    recipe.fridge_days ? text.keeps(recipe.fridge_days) : null,
+    recipe.freezable ? text.freezable : null,
     recipe.fresh_note,
   ].filter((tip) => tip !== null && tip !== "");
   if (tips.length === 0) return null;
   return (
     <section aria-labelledby="storage-title">
       <h2 id="storage-title" className="text-xl">
-        Ahead and after
+        {text.storage}
       </h2>
       <ul className="mt-2 grid max-w-[65ch] gap-1.5">
         {tips.map((tip) => (
@@ -32,10 +37,11 @@ export function RecipeSteps({ recipe }: { recipe: Recipe }) {
     <>
       <section aria-labelledby="steps-title">
         <h2 id="steps-title" className="text-xl">
-          Method
+          {text.method}
         </h2>
+        <EnglishOnlyNote source={recipe.source} />
         {recipe.steps.length > 0 ? (
-          <ol className="mt-3 grid max-w-[65ch] list-decimal gap-4 pl-6 marker:font-semibold marker:text-muted-foreground">
+          <ol lang={recipeLang(recipe.source)} className="mt-3 grid max-w-[65ch] list-decimal gap-4 pl-6 marker:font-semibold marker:text-muted-foreground">
             {recipe.steps.map((step, index) => (
               <li key={index} className="pl-2">
                 {step}
@@ -43,12 +49,12 @@ export function RecipeSteps({ recipe }: { recipe: Recipe }) {
             ))}
           </ol>
         ) : (
-          <p className="mt-2 text-muted-foreground">The source gives no method for this recipe.</p>
+          <p className="mt-2 text-muted-foreground">{text.noMethod}</p>
         )}
       </section>
       <Storage recipe={recipe} />
       <p className="text-sm text-muted-foreground">
-        Recipe from {SOURCE[recipe.source]}
+        {text.from(SOURCE[recipe.source])}
         {isWebLink(recipe.source_url) && (
           <>
             {". "}
@@ -58,8 +64,8 @@ export function RecipeSteps({ recipe }: { recipe: Recipe }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              See the original
-              <span className="sr-only"> (opens in a new tab)</span>
+              {text.original}
+              <span className="sr-only"> {text.newTab}</span>
             </a>
           </>
         )}

@@ -1,4 +1,6 @@
 import type { Budget, Diet, Equipment, Experience, Goal, GymAccess } from "@/types/api";
+import { optionText as t } from "./messages";
+import { SESSION_LENGTHS } from "./schema";
 
 export interface Option<Value> {
   value: Value;
@@ -6,84 +8,37 @@ export interface Option<Value> {
   hint?: string;
 }
 
+/** One option per value, labelled from a dictionary that has the values as keys, in its order. */
+function fromKeys<Value extends string>(labels: Record<Value, string>, hints: Partial<Record<Value, string>> = {}): Option<Value>[] {
+  return (Object.keys(labels) as Value[]).map((value) => ({ value, label: labels[value], hint: hints[value] }));
+}
+
 export const SEXES: Option<"female" | "male" | "other" | null>[] = [
-  { value: "female", label: "Female" },
-  { value: "male", label: "Male" },
-  { value: "other", label: "Other" },
-  { value: null, label: "Rather not say" },
+  { value: "female", label: t.sex.female },
+  { value: "male", label: t.sex.male },
+  { value: "other", label: t.sex.other },
+  { value: null, label: t.sex.none },
 ];
-export const GOALS: Option<Goal>[] = [
-  { value: "build_strength", label: "Get stronger" },
-  { value: "build_muscle", label: "Build muscle" },
-  { value: "general_fitness", label: "Feel fitter" },
-  { value: "endurance", label: "Last longer" },
-  { value: "mobility", label: "Move more freely" },
-  { value: "build_habit", label: "Make it a habit" },
-];
-export const EXPERIENCES: Option<Experience>[] = [
-  { value: "beginner", label: "New to it", hint: "Never trained with weights, or back after a long break" },
-  { value: "intermediate", label: "Some experience", hint: "Training regularly for six months or more" },
-  { value: "advanced", label: "Experienced", hint: "Years of regular lifting with solid technique" },
-];
-export const GYM_ACCESS: Option<GymAccess>[] = [
-  { value: "full_gym", label: "At a gym" },
-  { value: "home", label: "At home" },
-  { value: "both", label: "Both" },
-];
-export const EQUIPMENT: Option<Equipment>[] = [
-  { value: "dumbbells", label: "Dumbbells" },
-  { value: "barbell", label: "Barbell" },
-  { value: "rack", label: "Squat rack" },
-  { value: "bench", label: "Bench" },
-  { value: "kettlebell", label: "Kettlebell" },
-  { value: "machines", label: "Machines" },
-  { value: "cables", label: "Cables" },
-  { value: "bands", label: "Bands" },
-  { value: "pullup_bar", label: "Pull-up bar" },
-];
+export const GOALS = fromKeys<Goal>(t.goals);
+export const EXPERIENCES = fromKeys<Experience>(t.experience, t.experienceHint);
+export const GYM_ACCESS = fromKeys<GymAccess>(t.gym);
+export const EQUIPMENT = fromKeys<Equipment>(t.equipment);
 export const DAYS_PER_WEEK: Option<3 | 4 | 5>[] = [
-  { value: 3, label: "3 days" },
-  { value: 4, label: "4 days" },
-  { value: 5, label: "5 days" },
+  { value: 3, label: t.days.three },
+  { value: 4, label: t.days.four },
+  { value: 5, label: t.days.five },
 ];
-export const WEEKDAYS: Option<number>[] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, value) => ({ value, label }));
-export const SESSION_MINUTES: Option<30 | 45 | 60 | 75 | 90>[] = ([30, 45, 60, 75, 90] as const).map((value) => ({ value, label: `${value} min` }));
-export const DIETS: Option<Diet>[] = [
-  { value: "omnivore", label: "Everything" },
-  { value: "pescatarian", label: "Pescatarian", hint: "Fish, no meat" },
-  { value: "vegetarian", label: "Vegetarian", hint: "No meat or fish" },
-  { value: "vegan", label: "Vegan", hint: "Plants only" },
-];
-export const BUDGETS: Option<Budget>[] = [
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
-];
+const { mon, tue, wed, thu, fri, sat, sun } = t.weekdays;
+export const WEEKDAYS: Option<number>[] = [mon, tue, wed, thu, fri, sat, sun].map((label, value) => ({ value, label }));
+export const SESSION_MINUTES = SESSION_LENGTHS.map((value) => ({ value, label: `${value} min` }));
+export const DIETS = fromKeys<Diet>(t.diet, t.dietHint);
+export const BUDGETS = fromKeys<Budget>(t.budget);
 export const PORTIONS: Option<1 | 1.25 | 1.5>[] = [
-  { value: 1, label: "Standard" },
-  { value: 1.25, label: "Larger" },
-  { value: 1.5, label: "Largest" },
+  { value: 1, label: t.portion.standard },
+  { value: 1.25, label: t.portion.larger },
+  { value: 1.5, label: t.portion.largest },
 ];
 /** Staples people usually have; the values are food keys from the catalogue. */
-export const PANTRY: Option<string>[] = [
-  { value: "olive_oil", label: "Olive oil" },
-  { value: "salt", label: "Salt" },
-  { value: "black_pepper", label: "Black pepper" },
-  { value: "garlic", label: "Garlic" },
-  { value: "onion", label: "Onions" },
-  { value: "pasta", label: "Pasta" },
-  { value: "rice", label: "Rice" },
-  { value: "oats", label: "Oats" },
-  { value: "flour", label: "Flour" },
-  { value: "stock", label: "Vegetable stock" },
-  { value: "tomato_passata", label: "Crushed tomatoes" },
-  { value: "balsamic", label: "Balsamic vinegar" },
-  { value: "soy_sauce", label: "Soy sauce" },
-  { value: "mustard", label: "Mustard" },
-  { value: "honey", label: "Honey" },
-  { value: "oregano", label: "Dried oregano" },
-  { value: "cinnamon", label: "Cinnamon" },
-  { value: "paprika", label: "Paprika" },
-];
+export const PANTRY = fromKeys<string>(t.pantry);
 
 export const labelOf = <Value,>(options: Option<Value>[], value: Value) => options.find((option) => option.value === value)?.label ?? "";

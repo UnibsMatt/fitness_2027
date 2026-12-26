@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import type { WorkoutExercise } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { nextSetNumber } from "./set-logic";
+import { trainingText } from "../messages";
 
 interface ExerciseNavProps {
   exercises: WorkoutExercise[];
@@ -13,8 +14,8 @@ interface ExerciseNavProps {
 /** The session as a row of plates: one per exercise, filled when its sets are logged. */
 export function ExerciseNav({ exercises, current, onSelect }: ExerciseNavProps) {
   return (
-    <nav aria-label="Exercises" className="-mx-1 overflow-x-auto">
-      <ol className="flex gap-1 p-1">
+    <nav aria-label={trainingText.workout.nav} className="-mx-1">
+      <ol className="flex flex-wrap gap-1 p-1">
         {exercises.map((entry, index) => {
           const done = nextSetNumber(entry) === null;
           return (
@@ -23,7 +24,7 @@ export function ExerciseNav({ exercises, current, onSelect }: ExerciseNavProps) 
                 type="button"
                 onClick={() => onSelect(index)}
                 aria-current={index === current ? "step" : undefined}
-                aria-label={`${entry.exercise.name}, ${entry.sets.length} of ${entry.target_sets} sets logged`}
+                aria-label={trainingText.workout.navItem(entry.exercise.name, entry.sets.length, entry.target_sets)}
                 className={cn(
 "grid size-11 place-items-center rounded-full border-2 font-semibold tabular-nums",
                   done ? "border-phase bg-phase text-background" : "border-border",

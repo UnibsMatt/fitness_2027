@@ -7,7 +7,9 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
 from app.core.clock import monday_of
+from app.core.content import food_name
 from app.core.errors import DomainError, NotFound
+from app.core.i18n import tr_parts
 from app.models import Food, MealPlan, ShoppingList, ShoppingListItem
 from app.repositories import meal_plans
 from app.schemas.nutrition import ShoppingItemInput, ShoppingItemOut, ShoppingListOut
@@ -116,10 +118,17 @@ def sync(db: Session, ctx: UserContext, plan: MealPlan, exclusions: Exclusions) 
     db.flush()
 
 
+def _name(item: ShoppingListItem) -> str:
+    return food_name(item.food) if item.food else item.name
+
+
 def _out(item: ShoppingListItem) -> ShoppingItemOut:
-    names = ShoppingItemOut.model_fields.keys() - {"unit_name", "unit_grams"}
+    names = ShoppingItemOut.model_fields.keys() - {"name", "note", "unit_name", "unit_grams"}
     return ShoppingItemOut(
         **{name: getattr(item, name) for name in names},
+        name=_name(item),
+        # The user's own items keep their words; generated notes are stored in English.
+        note=item.note if item.is_manual else tr_parts(item.note, ". "),
         unit_name=item.food.unit_name if item.food else None,
         unit_grams=item.food.unit_grams if item.food else None,
     )
@@ -130,7 +139,7 @@ def read(db: Session, ctx: UserContext, week: date) -> ShoppingListOut | None:
     found = meal_plans.shopping_list(db, ctx.user.id, week_start)
     if found is None:
         return None
-    items = sorted(found.items, key=lambda i: (CATEGORIES.index(i.category), i.name.casefold()))
+    items = sorted(found.items, key=lambda i: (CATEGORIES.index(i.category), _name(i).casefold()))
     return ShoppingListOut(id=found.id, week_start=week_start, items=[_out(i) for i in items])
 
 

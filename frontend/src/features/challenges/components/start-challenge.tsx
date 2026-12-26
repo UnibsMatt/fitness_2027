@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { ChoiceList } from "@/features/training/workout/choice-list";
 import { addDays, formatDate, mondayOf, todayIso } from "@/utils/format";
 import { useStartChallenge, type StartChoice } from "../hooks";
+import { challengeText } from "../messages";
+
+const t = challengeText.start;
 
 export function StartChallenge({ title, body }: { title: string; body: string }) {
   const start = useStartChallenge();
@@ -18,17 +21,17 @@ export function StartChallenge({ title, body }: { title: string; body: string })
         <p className="mt-2 text-muted-foreground">{body}</p>
       </div>
       <ChoiceList
-        legend="When do you want to begin?"
+        legend={t.when}
         name="start"
         value={choice}
         onChange={setChoice}
         options={[
-          { value: "this_week", label: "This week", detail: `Week 1 is the week of ${formatDate(monday, "long")}.` },
-          { value: "next_monday", label: "Next Monday", detail: `${formatDate(addDays(monday, 7), "long")}, with a full first week.` },
+          { value: "this_week", label: t.thisWeek, detail: t.thisWeekDetail(formatDate(monday, "long")) },
+          { value: "next_monday", label: t.nextMonday, detail: t.nextMondayDetail(formatDate(addDays(monday, 7), "long")) },
         ]}
       />
       <Button size="lg" className="w-full" disabled={start.isPending} onClick={() => start.mutate(choice)}>
-        {start.isPending ? "Building your plan…" : "Start my 20 weeks"}
+        {start.isPending ? t.building : t.submit}
       </Button>
     </section>
   );

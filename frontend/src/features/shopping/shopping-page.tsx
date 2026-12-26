@@ -8,12 +8,15 @@ import { useWeek } from "@/features/nutrition/use-week";
 
 import { ShoppingChecklist } from "./components/shopping-checklist";
 import { useShoppingList } from "./hooks";
+import { shoppingText } from "./messages";
+
+const text = shoppingText.page;
 
 export function ShoppingPage() {
   const [week, setWeek] = useWeek();
   const list = useShoppingList(week);
   return (
-    <Page title="Shopping list" description="Everything your planned meals need, by section.">
+    <Page title={text.title} description={text.description}>
       <div className="grid gap-6">
         <WeekNav week={week} onChange={setWeek} />
         {list.isPending ? (
@@ -24,11 +27,11 @@ export function ShoppingPage() {
           <ShoppingChecklist key={list.data.id} list={list.data} week={week} />
         ) : (
           <EmptyState
-            title="No list for this week"
-            body="The list is made from your meals. Plan the week and it fills itself."
+            title={text.noneTitle}
+            body={text.noneBody}
             action={
               <Button asChild>
-                <Link to={`/nutrition?week=${week}`}>Go to meals</Link>
+                <Link to={`/nutrition?week=${week}`}>{text.goToMeals}</Link>
               </Button>
             }
           />

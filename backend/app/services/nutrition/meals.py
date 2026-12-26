@@ -6,7 +6,9 @@ from datetime import date
 from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
+from app.core.content import food_name, food_names
 from app.core.errors import Conflict, DomainError, NotFound
+from app.core.i18n import tr
 from app.models import Meal, Recipe
 from app.repositories import meal_plans, recipes
 from app.schemas.nutrition import MealDetail, MealIngredientInput, MealOut
@@ -53,12 +55,18 @@ def _finish(db: Session, ctx: UserContext, meal: Meal, exclusions: Exclusions) -
     return View(db, ctx, exclusions).meal(meal, day)
 
 
+def _because(reasons: list[str], exclusions: Exclusions) -> str:
+    names = food_names(exclusions.catalogue.values())
+    return "; ".join(tr(reason, names=names) for reason in reasons)
+
+
 def _allowed(recipe: Recipe | None, exclusions: Exclusions) -> Recipe:
     if recipe is None:
         raise NotFound("We couldn't find that recipe.")
     reasons = exclusions.recipe(recipe)
     if reasons:
-        raise DomainError(f"This recipe doesn't fit your food rules. {'; '.join(reasons[:3])}.")
+        because = _because(reasons[:3], exclusions)
+        raise DomainError(f"This recipe doesn't fit your food rules. {because}.")
     return recipe
 
 
@@ -98,10 +106,14 @@ def update_ingredient(
             raise NotFound("We couldn't find that food.")
         reasons = exclusions.food(food)
         if reasons:
-            raise DomainError(f"{food.name} doesn't fit your food rules. {'; '.join(reasons)}.")
+            raise DomainError(
+                f"{food_name(food)} doesn't fit your food rules. {_because(reasons, exclusions)}."
+            )
         item.food, item.label, item.measure = food, "", ""
     elif reasons := exclusions.ingredients([item]):
-        raise DomainError(f"Swap this ingredient for a safe one first. {'; '.join(reasons)}.")
+        raise DomainError(
+            f"Swap this ingredient for a safe one first. {_because(reasons, exclusions)}."
+        )
     if data.grams is not None:
         item.grams, item.measure = data.grams, ""
     meal.customized = True

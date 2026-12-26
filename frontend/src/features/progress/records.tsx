@@ -1,23 +1,28 @@
+import { amountText } from "@/features/training/workout/set-logic";
+import { formatNumber } from "@/i18n";
 import type { ProgressOverview } from "@/types/api";
 import { formatDate } from "@/utils/format";
+import { progressText } from "./messages";
 
 type Record = ProgressOverview["records"][number];
 
 function best({ best_amount, best_weight_kg, unit }: Record) {
-  const amount = `${best_amount} ${unit}`;
-  return best_weight_kg === null ? amount : `${best_weight_kg} kg, ${amount}`;
+  const amount = amountText(best_amount, unit);
+  return best_weight_kg === null ? amount : `${formatNumber(best_weight_kg)} kg, ${amount}`;
 }
+
+const t = progressText.records;
 
 /** The best sets from normal training. The app never asks anyone to test a maximum. */
 export function Records({ records, onSelect }: { records: Record[]; onSelect: (exerciseId: string) => void }) {
   return (
     <section aria-labelledby="records" className="rounded-card border bg-card p-4 sm:p-5">
       <h3 id="records" className="text-xl">
-        Best sets so far
+        {t.title}
       </h3>
-      <p className="mt-1 text-muted-foreground">From your normal training. No need to test yourself.</p>
+      <p className="mt-1 text-muted-foreground">{t.note}</p>
       {records.length === 0 ? (
-        <p className="mt-4 text-muted-foreground">Log a set and it will show up here.</p>
+        <p className="mt-4 text-muted-foreground">{t.empty}</p>
       ) : (
         <ul className="mt-3 divide-y">
           {records.map((record) => (

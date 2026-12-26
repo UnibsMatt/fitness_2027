@@ -1,21 +1,18 @@
+import { nutritionText } from "@/features/nutrition/messages";
 import type { Nutrition, NutritionBasis } from "@/types/api";
 import { cn } from "@/utils/cn";
 
-const BASIS: Record<NutritionBasis, string> = {
-  verified: "From a source record",
-  estimated: "Estimated from ingredients",
-  partial: "Partial: some ingredients have no data",
-  unavailable: "Nutrition not available",
-};
+const text = nutritionText.nutritionLine;
+const BASIS: Record<NutritionBasis, string> = text.basis;
 
 /** The API sends no energy value when the user's policy hides it, so null simply means "leave it out". */
 export function NutritionLine({ nutrition, className }: { nutrition: Nutrition; className?: string }) {
   const values = [
-    nutrition.energy_kcal !== null && `${Math.round(nutrition.energy_kcal)} kcal`,
-    nutrition.protein_g !== null && `${Math.round(nutrition.protein_g)} g protein`,
-    nutrition.carbs_g !== null && `${Math.round(nutrition.carbs_g)} g carbs`,
-    nutrition.fat_g !== null && `${Math.round(nutrition.fat_g)} g fat`,
-    nutrition.fiber_g !== null && `${Math.round(nutrition.fiber_g)} g fibre`,
+    nutrition.energy_kcal !== null && text.kcal(Math.round(nutrition.energy_kcal)),
+    nutrition.protein_g !== null && text.protein(Math.round(nutrition.protein_g)),
+    nutrition.carbs_g !== null && text.carbs(Math.round(nutrition.carbs_g)),
+    nutrition.fat_g !== null && text.fat(Math.round(nutrition.fat_g)),
+    nutrition.fiber_g !== null && text.fiber(Math.round(nutrition.fiber_g)),
   ].filter((value) => value !== false);
   const known = nutrition.basis !== "unavailable" && values.length > 0;
   return (

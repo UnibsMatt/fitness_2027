@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 import { useFoods, useProducts, useUsda } from "../hooks";
+import { nutritionText } from "../messages";
 import { useDebounced } from "../use-debounced";
 import { FoodDot, FoodResult } from "./food-result";
 import { LookupResults } from "./lookup-results";
@@ -12,29 +13,31 @@ import { SaveFoodButton } from "./save-food-button";
 
 const SOURCE = { usda: "USDA", open_food_facts: "Open Food Facts" } as const;
 
+const labels = nutritionText.lookup;
+
 export function CatalogueTab() {
   const [text, setText] = useState("");
   const foods = useFoods(useDebounced(text.trim()));
   return (
     <>
       <div className="max-w-xl">
-        <Label htmlFor="catalogue-search">Food name, in English or Italian</Label>
+        <Label htmlFor="catalogue-search">{labels.catalogueLabel}</Label>
         <Input
           id="catalogue-search"
           type="search" maxLength={60}
           className="mt-2"
-          placeholder="Chickpeas"
+          placeholder={labels.cataloguePlaceholder}
           value={text}
           onChange={(event) => setText(event.target.value)}
         />
       </div>
-      <LookupResults query={foods} asked source="The catalogue" intro="">
+      <LookupResults query={foods} asked source={labels.catalogueName} intro="">
         {(food) => (
           <FoodResult
             key={food.id}
             name={food.name}
-            detail={food.name_it}
-            source={`Data from ${SOURCE[food.source]}`}
+            detail={food.name_it === food.name ? "" : food.name_it}
+            source={labels.dataFrom(SOURCE[food.source])}
             allergens={food.allergens}
             verified={food.allergens_verified}
             nutrients={food.per_100g}
@@ -52,12 +55,12 @@ export function ProductsTab() {
   const products = useProducts(asked);
   return (
     <>
-      <LookupSearch label="Product name or barcode number" placeholder="Wholewheat pasta, or 8001234567890" onSearch={setAsked} />
+      <LookupSearch label={labels.productsLabel} placeholder={labels.productsPlaceholder} onSearch={setAsked} />
       <LookupResults
         query={products}
         asked={asked !== ""}
         source="Open Food Facts"
-        intro="Packaged products from Open Food Facts, a public database that shoppers fill in. For the exact product, type the digits under its barcode."
+        intro={labels.productsIntro}
       >
         {(product) => (
           <FoodResult
@@ -94,12 +97,12 @@ export function UsdaTab() {
   const foods = useUsda(asked);
   return (
     <>
-      <LookupSearch label="Food name, in English" placeholder="Lentils, cooked" onSearch={setAsked} />
+      <LookupSearch label={labels.usdaLabel} placeholder={labels.usdaPlaceholder} onSearch={setAsked} />
       <LookupResults
         query={foods}
         asked={asked !== ""}
         source="USDA FoodData Central"
-        intro="Basic foods from the US Department of Agriculture. It is good for nutrition figures, but it doesn't list allergens."
+        intro={labels.usdaIntro}
       >
         {(food) => (
           <FoodResult

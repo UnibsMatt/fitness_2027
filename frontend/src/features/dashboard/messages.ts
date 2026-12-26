@@ -39,7 +39,8 @@ export const logText = messages(
     water: "Water",
     removeGlass: "Take away a glass",
     addGlass: "Add a glass, 250 ml",
-    litres: (_ml: number): string => "litres",
+    litre: "litres",
+    litres: "litres",
   },
   {
     notes: "Note",
@@ -60,7 +61,8 @@ export const logText = messages(
     water: "Acqua",
     removeGlass: "Togli un bicchiere",
     addGlass: "Aggiungi un bicchiere, 250 ml",
-    litres: (ml) => (ml === 1000 ? "litro" : "litri"),
+    litre: "litro",
+    litres: "litri",
   },
 );
 

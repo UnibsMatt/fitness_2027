@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import type { Exercise } from "@/types/api";
 import { equipmentText, levelLabel } from "./labels";
+import { trainingText } from "../messages";
 
 export function ExerciseRow({ exercise }: { exercise: Exercise }) {
   return (
@@ -12,7 +13,7 @@ export function ExerciseRow({ exercise }: { exercise: Exercise }) {
       >
         <span className="flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="font-semibold">{exercise.name}</span>
-          {!exercise.available && <span className="text-sm text-muted-foreground">Outside your setup</span>}
+          {!exercise.available && <span className="text-sm text-muted-foreground">{trainingText.library.outside}</span>}
         </span>
         <span className="text-sm text-muted-foreground">
           {exercise.muscles.join(", ")} · {equipmentText(exercise.equipment)} · {levelLabel(exercise.level)}

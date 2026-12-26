@@ -1,6 +1,7 @@
 import { TriangleAlert } from "lucide-react";
 
 import type { Exercise } from "@/types/api";
+import { trainingText } from "../messages";
 
 export function TechniqueNotes({ exercise }: { exercise: Exercise }) {
   return (
@@ -15,7 +16,7 @@ export function TechniqueNotes({ exercise }: { exercise: Exercise }) {
       <p className="flex gap-3 rounded-control border bg-raised p-3">
         <TriangleAlert aria-hidden className="mt-0.5 size-5 shrink-0" />
         <span>
-          <span className="sr-only">Caution: </span>
+          <span className="sr-only">{trainingText.exercise.caution}</span>
           {exercise.caution}
         </span>
       </p>

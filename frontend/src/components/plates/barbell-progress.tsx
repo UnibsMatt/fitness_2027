@@ -1,6 +1,7 @@
 import type { ChallengeWeek } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { PHASE_NAMES } from "@/utils/format";
+import { platesText } from "./messages";
 
 const PLATE_STATE: Record<ChallengeWeek["status"], string> = {
   done: "border-phase bg-phase",
@@ -8,13 +9,15 @@ const PLATE_STATE: Record<ChallengeWeek["status"], string> = {
   upcoming: "border-input bg-card",
 };
 
+const t = platesText;
+
 function summary(weeks: ChallengeWeek[]): string {
   const done = weeks.filter((week) => week.status === "done").length;
   const current = weeks.find((week) => week.status === "current");
   const position = current
-    ? `Week ${current.number} of ${weeks.length}, month ${current.phase}: ${PHASE_NAMES[current.phase]}${current.is_deload ? ", a lighter week" : ""}.`
-    : `${weeks.length} weeks.`;
-  return `${position} ${done} done.`;
+    ? t.position(current.number, weeks.length, current.phase, PHASE_NAMES[current.phase], current.is_deload)
+    : t.weeks(weeks.length);
+  return `${position} ${t.done(done)}`;
 }
 
 /** Twenty plates on a barbell sleeve, seen from the side: one per week, smaller in deload weeks. */
@@ -46,7 +49,7 @@ export function BarbellProgress({ weeks }: { weeks: ChallengeWeek[] }) {
       <div className="mt-3 flex pr-3 pl-3 text-xs sm:pr-5 sm:pl-5">
         {[1, 2, 3, 4, 5].map((phase) => (
           <div key={phase} className={cn("min-w-0 flex-1", phase === currentPhase ? "font-semibold" : "text-muted-foreground")}>
-            <span className="sm:hidden">Mo. {phase}</span>
+            <span className="sm:hidden">{t.monthShort(phase)}</span>
             <span className="hidden sm:inline">{PHASE_NAMES[phase]}</span>
           </div>
         ))}

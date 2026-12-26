@@ -8,13 +8,15 @@ import { EmptySlot } from "@/features/nutrition/components/empty-slot";
 import type { Dashboard, Meal } from "@/types/api";
 import { cn } from "@/utils/cn";
 import { formatMinutes, SLOT_LABELS } from "@/utils/format";
+import { mealsText as t } from "../messages";
 
 const SHOWN = 5;
 
 function ingredientText({ ingredients }: Meal): string {
   const names = ingredients.slice(0, SHOWN).map((ingredient) => ingredient.name);
   const more = ingredients.length - names.length;
-  return names.join(", ") + (more > 0 ? ` and ${more} more` : "");
+  const listed = names.join(", ");
+  return more > 0 ? t.andMore(listed, more) : listed;
 }
 
 function MealCard({ meal }: { meal: Meal }) {
@@ -51,21 +53,21 @@ export function TodayMeals({ meals, nutrition }: Pick<Dashboard, "meals" | "nutr
     <section aria-labelledby="today-meals">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h2 id="today-meals" className="text-2xl">
-          On your plate
+          {t.title}
         </h2>
         {meals.length > 0 && (
           <p className="text-muted-foreground tabular-nums">
-            {done} of {meals.length} done
+            {t.done(done, meals.length)}
           </p>
         )}
       </div>
       {meals.length === 0 ? (
         <div className="mt-3 grid justify-items-start gap-4 border-t py-5">
           <p className="max-w-[50ch] text-muted-foreground">
-            No meals are planned for today. Plan the week and five meals a day appear here, all within your rules.
+            {t.empty}
           </p>
           <Button asChild variant="secondary">
-            <Link to="/nutrition">Plan my meals</Link>
+            <Link to="/nutrition">{t.plan}</Link>
           </Button>
         </div>
       ) : (
@@ -79,7 +81,7 @@ export function TodayMeals({ meals, nutrition }: Pick<Dashboard, "meals" | "nutr
           </ul>
           {nutrition && (
             <div className="mt-4">
-              <p className="text-sm font-semibold">The whole day</p>
+              <p className="text-sm font-semibold">{t.wholeDay}</p>
               <NutritionLine nutrition={nutrition} />
             </div>
           )}

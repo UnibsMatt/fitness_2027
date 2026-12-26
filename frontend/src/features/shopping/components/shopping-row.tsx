@@ -6,6 +6,7 @@ import { cn } from "@/utils/cn";
 import { ingredientAmount } from "@/utils/format";
 
 import { useCheckItem, useRemoveItem } from "../hooks";
+import { shoppingText } from "../messages";
 
 /** The whole row is the target, so it can be hit one-handed with a basket on the other arm. */
 export function ShoppingRow({ item, week }: { item: ShoppingItem; week: string }) {
@@ -31,7 +32,7 @@ export function ShoppingRow({ item, week }: { item: ShoppingItem; week: string }
       {item.is_manual && (
         <button
           type="button"
-          aria-label={`Remove ${item.name}`}
+          aria-label={shoppingText.row.remove(item.name)}
           disabled={remove.isPending}
           onClick={() => remove.mutate(item.id)}
           className="grid size-12 shrink-0 place-items-center rounded-control text-muted-foreground hover:bg-raised hover:text-foreground"

@@ -7,17 +7,21 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { recipeLang } from "@/features/recipes/english-only";
 import { useRecipes } from "@/features/recipes/hooks";
 import type { Meal, RecipeSummary } from "@/types/api";
 import { SLOT_LABELS } from "@/utils/format";
 
 import { useChangeRecipe } from "../hooks";
+import { nutritionText } from "../messages";
 import { recipeSlot } from "../recipe-slot";
 import { useDebounced } from "../use-debounced";
 
+const labels = nutritionText.picker;
+
 function Options(props: { recipes: RecipeSummary[]; disabled: boolean; onPick: (id: string) => void }) {
   if (props.recipes.length === 0) {
-    return <p className="py-6 text-muted-foreground">No suitable recipe matches. Try another word.</p>;
+    return <p className="py-6 text-muted-foreground">{labels.none}</p>;
   }
   return (
     <ul className="divide-y divide-border">
@@ -31,9 +35,11 @@ function Options(props: { recipes: RecipeSummary[]; disabled: boolean; onPick: (
           >
             <RecipeImage recipe={recipe} className="size-14 shrink-0 rounded-full object-cover" />
             <span>
-              <span className="block font-semibold">{recipe.title}</span>
+              <span lang={recipeLang(recipe.source)} className="block font-semibold">
+                {recipe.title}
+              </span>
               {recipe.total_minutes !== null && (
-                <span className="block text-sm text-muted-foreground">{recipe.total_minutes} min</span>
+                <span className="block text-sm text-muted-foreground">{nutritionText.common.minutes(recipe.total_minutes)}</span>
               )}
             </span>
           </button>
@@ -55,22 +61,22 @@ export function RecipePicker({ meal }: { meal: Meal }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline">
-          {meal.recipe ? "Change recipe" : "Pick a recipe"}
+          {meal.recipe ? labels.change : nutritionText.common.pickRecipe}
         </Button>
       </DialogTrigger>
       <DialogContent className="flex max-h-[85dvh] flex-col">
         <DialogHeader>
-          <DialogTitle>{SLOT_LABELS[meal.slot]}: pick a recipe</DialogTitle>
-          <DialogDescription>Only recipes that follow your rules are listed.</DialogDescription>
+          <DialogTitle>{labels.title(SLOT_LABELS[meal.slot])}</DialogTitle>
+          <DialogDescription>{labels.description}</DialogDescription>
         </DialogHeader>
         <Button variant="secondary" className="h-12" disabled={change.isPending} onClick={() => pick(null)}>
-          <Shuffle aria-hidden /> {change.isPending ? "Changing…" : "Surprise me"}
+          <Shuffle aria-hidden /> {change.isPending ? labels.changing : labels.surprise}
         </Button>
         <Input
           type="search" maxLength={60}
           className="shrink-0"
-          aria-label="Search suitable recipes"
-          placeholder="Search recipes"
+          aria-label={labels.searchLabel}
+          placeholder={labels.searchPlaceholder}
           value={text}
           onChange={(event) => setText(event.target.value)}
         />

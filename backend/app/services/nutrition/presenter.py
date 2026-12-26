@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
 from app.core.clock import DEFAULT_TIMEZONE
+from app.core.content import by_shown_name, food_name, food_names, recipe_text, recipe_title
+from app.core.i18n import tr
 from app.models import Food, Meal, MealPlan, Recipe, UserProfile
 from app.repositories import meal_plans, recipes
 from app.schemas.nutrition import (
@@ -71,9 +73,9 @@ def ingredient(item) -> IngredientOut:
     return IngredientOut(
         id=item.id,
         food_id=item.food_id,
-        name=food.name if food else item.label,
+        name=food_name(food) if food else item.label,
         grams=None if item.grams is None else round(item.grams, 1),
-        measure=item.measure,
+        measure=tr(item.measure),
         unit_name=food.unit_name if food else None,
         unit_grams=food.unit_grams if food else None,
         color=food.color if food else UNKNOWN_COLOR,
@@ -90,22 +92,27 @@ class View:
         self.favorites = recipes.favorite_ids(db, ctx.user.id)
         self.show_energy = ctx.policy.show_energy
         self._summaries: dict[uuid.UUID, RecipeSummary] = {}
+        self._names = food_names(self.exclusions.catalogue.values())
+
+    def reasons(self, found: list[str]) -> list[str]:
+        """Exclusion reasons as shown. The rules themselves only ever see English."""
+        return [tr(reason, names=self._names) for reason in found]
 
     def food(self, food: Food) -> FoodOut:
         columns = {
             name: getattr(food, name) for name in FoodOut.model_fields if hasattr(food, name)
         }
         return FoodOut(
-            **columns,
+            **columns | {"name": food_name(food)},
             per_100g=nutrition.per_100g(food.nutrients, self.show_energy),
-            blocked_by=self.exclusions.food(food),
+            blocked_by=self.reasons(self.exclusions.food(food)),
         )
 
     def recipe_summary(self, recipe: Recipe) -> RecipeSummary:
         if recipe.id not in self._summaries:
             self._summaries[recipe.id] = RecipeSummary(
                 id=recipe.id,
-                title=recipe.title,
+                title=recipe_title(recipe),
                 title_it=recipe.title_it,
                 slots=recipe.slots,
                 total_minutes=total_minutes(recipe),
@@ -116,22 +123,23 @@ class View:
                 source=recipe.source,
                 nutrition=nutrition.of_ingredients(recipe.ingredients, self.show_energy),
                 favorite=recipe.id in self.favorites,
-                blocked_by=self.exclusions.recipe(recipe),
+                blocked_by=self.reasons(self.exclusions.recipe(recipe)),
             )
         return self._summaries[recipe.id]
 
     def recipe(self, recipe: Recipe) -> RecipeOut:
+        text = recipe_text(recipe)
         return RecipeOut(
             **self.recipe_summary(recipe).model_dump(),
             prep_minutes=recipe.prep_minutes,
             cook_minutes=recipe.cook_minutes,
-            steps=recipe.steps,
+            steps=text["steps"],
             ingredients=[ingredient(item) for item in recipe.ingredients],
             source_url=recipe.source_url,
-            make_ahead=recipe.make_ahead,
+            make_ahead=text["make_ahead"],
             fridge_days=recipe.fridge_days,
             freezable=recipe.freezable,
-            fresh_note=recipe.fresh_note,
+            fresh_note=text["fresh_note"],
             substitutes=self.substitutes(recipe.ingredients),
         )
 
@@ -148,8 +156,8 @@ class View:
                 options = [food for food in groups.get(group, []) if food.id != item.food_id]
                 if options:
                     found[str(item.id)] = [
-                        Substitute(food_id=food.id, name=food.name)
-                        for food in options[:MAX_SUBSTITUTES]
+                        Substitute(food_id=food.id, name=food_name(food))
+                        for food in by_shown_name(options[:MAX_SUBSTITUTES], food_name)
                     ]
                     break
         return found
@@ -202,7 +210,7 @@ class View:
                 if meal.recipe is None:
                     empty[meal.slot].append(f"{day.day:%A}")
                 elif not timing.fits(meal.recipe, day.day, plan.week_start, ctx.profile):
-                    slow.append(f"{meal.recipe.title} ({day.day:%A})")
+                    slow.append(f"{recipe_title(meal.recipe)} ({tr(f'{day.day:%A}')})")
         for slot, names in empty.items():
             notes.append(
                 f"No recipe we have fits your food rules for {SLOT_NAMES[slot]} on "

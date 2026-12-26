@@ -14,6 +14,9 @@ import { SetForm } from "./set-form";
 import { SetList } from "./set-list";
 import { nextOpenIndex, nextSetNumber } from "./set-logic";
 import { useWakeLock } from "./use-wake-lock";
+import { trainingText } from "../messages";
+
+const t = trainingText.workout;
 
 /** The workout in progress. Built for one thumb: one exercise, two numbers, one button. */
 export function WorkoutSession({ workout }: { workout: Workout }) {
@@ -27,7 +30,7 @@ export function WorkoutSession({ workout }: { workout: Workout }) {
   const top = useRef<HTMLDivElement>(null);
 
   const entry = workout.exercises[index];
-  if (!entry) return <p>This workout has no exercises.</p>;
+  if (!entry) return <p>{t.noExercises}</p>;
 
   const openSet = nextSetNumber(entry);
   const formSet = editing ?? openSet;
@@ -55,7 +58,7 @@ export function WorkoutSession({ workout }: { workout: Workout }) {
           <SessionClock startedAt={workout.started_at} />
         </div>
         <Button variant="outline" onClick={() => setFinishing(true)}>
-          Finish
+          {t.finish}
         </Button>
       </div>
       <ExerciseNav exercises={workout.exercises} current={index} onSelect={select} />
@@ -71,11 +74,11 @@ export function WorkoutSession({ workout }: { workout: Workout }) {
         />
       ) : next && nextIndex !== null ? (
         <Button className="h-14 w-full text-lg" onClick={() => select(nextIndex)}>
-          Next: {next.exercise.name}
+          {t.nextExercise(next.exercise.name)}
         </Button>
       ) : (
         <Button className="h-14 w-full text-lg" onClick={() => setFinishing(true)}>
-          All sets done. Finish workout
+          {t.allDone}
         </Button>
       )}
 

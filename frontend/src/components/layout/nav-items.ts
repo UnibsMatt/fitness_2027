@@ -2,6 +2,7 @@ import {
   BookOpen, CalendarDays, ClipboardCheck, CookingPot, Disc3, Dumbbell, LineChart, Settings, ShoppingBasket, Sun, User, UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
+import { navText as t } from "@/components/messages";
 
 export interface NavItem {
   to: string;
@@ -11,45 +12,45 @@ export interface NavItem {
 
 export const RAIL_GROUPS: { label: string; items: NavItem[] }[] = [
   {
-    label: "Plan",
+    label: t.plan,
     items: [
-      { to: "/", label: "Today", icon: Sun },
-      { to: "/challenge", label: "Challenge", icon: Disc3 },
-      { to: "/training", label: "Training", icon: CalendarDays },
-      { to: "/progress", label: "Progress", icon: LineChart },
+      { to: "/", label: t.today, icon: Sun },
+      { to: "/challenge", label: t.challenge, icon: Disc3 },
+      { to: "/training", label: t.training, icon: CalendarDays },
+      { to: "/progress", label: t.progress, icon: LineChart },
     ],
   },
   {
-    label: "Food",
+    label: t.food,
     items: [
-      { to: "/nutrition", label: "Meals", icon: UtensilsCrossed },
-      { to: "/recipes", label: "Recipes", icon: BookOpen },
-      { to: "/prep", label: "Sunday prep", icon: CookingPot },
-      { to: "/shopping", label: "Shopping", icon: ShoppingBasket },
+      { to: "/nutrition", label: t.meals, icon: UtensilsCrossed },
+      { to: "/recipes", label: t.recipes, icon: BookOpen },
+      { to: "/prep", label: t.prep, icon: CookingPot },
+      { to: "/shopping", label: t.shopping, icon: ShoppingBasket },
     ],
   },
   {
-    label: "You",
+    label: t.you,
     items: [
-      { to: "/profile", label: "Profile", icon: User },
-      { to: "/settings", label: "Settings", icon: Settings },
+      { to: "/profile", label: t.profile, icon: User },
+      { to: "/settings", label: t.settings, icon: Settings },
     ],
   },
 ];
 
 export const TAB_ITEMS: NavItem[] = [
-  { to: "/", label: "Today", icon: Sun },
-  { to: "/training", label: "Training", icon: Dumbbell },
-  { to: "/nutrition", label: "Food", icon: UtensilsCrossed },
-  { to: "/progress", label: "Progress", icon: LineChart },
+  { to: "/", label: t.today, icon: Sun },
+  { to: "/training", label: t.training, icon: Dumbbell },
+  { to: "/nutrition", label: t.food, icon: UtensilsCrossed },
+  { to: "/progress", label: t.progress, icon: LineChart },
 ];
 
 export const MORE_ITEMS: NavItem[] = [
-  { to: "/challenge", label: "Challenge", icon: Disc3 },
-  { to: "/recipes", label: "Recipes", icon: BookOpen },
-  { to: "/prep", label: "Sunday prep", icon: CookingPot },
-  { to: "/shopping", label: "Shopping", icon: ShoppingBasket },
-  { to: "/review", label: "Weekly review", icon: ClipboardCheck },
-  { to: "/profile", label: "Profile", icon: User },
-  { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/challenge", label: t.challenge, icon: Disc3 },
+  { to: "/recipes", label: t.recipes, icon: BookOpen },
+  { to: "/prep", label: t.prep, icon: CookingPot },
+  { to: "/shopping", label: t.shopping, icon: ShoppingBasket },
+  { to: "/review", label: t.review, icon: ClipboardCheck },
+  { to: "/profile", label: t.profile, icon: User },
+  { to: "/settings", label: t.settings, icon: Settings },
 ];

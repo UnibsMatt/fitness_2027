@@ -1,16 +1,18 @@
 import { ChartFrame, phaseColor } from "@/components/charts/chart";
 import type { FinalReport } from "@/types/api";
+import { progressText } from "../messages";
 
-const score = (value: number | null) => (value === null ? "Not logged" : `${Number(value.toFixed(1))} of 5`);
+const t = progressText.report;
+const score = (value: number | null) => (value === null ? t.notLogged : t.score(value));
 
 /** Five months, five bars. Every value is printed, so it reads on paper too. */
 export function ReportMonths({ phases }: { phases: FinalReport["phases"] }) {
   return (
     <ChartFrame
-      title="Month by month"
-      description="Workouts done out of those planned."
+      title={t.months}
+      description={t.monthsNote}
       table={{
-        columns: ["Month", "Done", "Planned", "Average recovery"],
+        columns: [t.month, t.done, t.planned, t.avgRecovery],
         rows: phases.map((phase) => [
           `${phase.number}, ${phase.name}`,
           phase.completed,
@@ -24,10 +26,10 @@ export function ReportMonths({ phases }: { phases: FinalReport["phases"] }) {
           <li key={phase.number}>
             <div className="flex flex-wrap justify-between gap-x-4">
               <span className="font-semibold">
-                Month {phase.number}, {phase.name}
+                {t.monthName(phase.number, phase.name)}
               </span>
               <span className="tabular-nums">
-                {phase.completed} of {phase.planned}
+                {t.outOf(phase.completed, phase.planned)}
               </span>
             </div>
             <div aria-hidden className="mt-1.5 h-2 overflow-hidden rounded-full bg-raised [print-color-adjust:exact]">
@@ -40,7 +42,7 @@ export function ReportMonths({ phases }: { phases: FinalReport["phases"] }) {
               />
             </div>
             {phase.avg_recovery !== null && (
-              <p className="mt-1 text-sm text-muted-foreground">Average recovery {score(phase.avg_recovery)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t.avgRecoveryOf(score(phase.avg_recovery))}</p>
             )}
           </li>
         ))}

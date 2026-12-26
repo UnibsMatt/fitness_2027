@@ -1,0 +1,70 @@
+import { messages } from "@/i18n";
+
+export const prepText = messages(
+  {
+    stages: {
+      wash: "Wash and chop",
+      long_cook: "Slow cooking",
+      batch_cook: "Batch cooking",
+      assemble: "Put together",
+      store: "Store",
+    },
+    daily: {
+      ready: "Ready, just serve",
+      finish: "Finish on the day",
+      fresh: "Make it fresh",
+      title: "Through the week",
+      today: (date: string) => `${date}, today`,
+    },
+    fresh: { title: "Keep fresh for the day", body: "Leave these whole until the day you use them.", tips: "Storing it safely" },
+    timeline: { store: "Store:", title: "In this order", start: "I start at", sideBySide: "side by side" },
+    page: {
+      tasksDone: (done: number, total: number) => `${done} of ${total} tasks done`,
+      allDone: "All done. Enjoy the week.",
+      about: (time: string) => `About ${time} in the kitchen`,
+      nothingTitle: "Nothing to cook ahead",
+      nothingBody: "Every meal this week is quick enough to make on the day.",
+      title: "Sunday prep",
+      description: "One session, and most of the week's cooking is behind you.",
+      noneTitle: "No meals to prepare yet",
+      noneBody: "Plan this week's meals first. The prep list is made from them.",
+      goToMeals: "Go to meals",
+    },
+    toasts: { tickFailed: "That tick was not saved. Try again." },
+  },
+  {
+    stages: {
+      wash: "Lavare e tagliare",
+      long_cook: "Cottura lenta",
+      batch_cook: "Cottura in quantità",
+      assemble: "Comporre",
+      store: "Conservare",
+    },
+    daily: {
+      ready: "Pronto, solo da servire",
+      finish: "Da completare il giorno stesso",
+      fresh: "Da preparare al momento",
+      title: "Durante la settimana",
+      today: (date) => `${date}, oggi`,
+    },
+    fresh: {
+      title: "Da tenere freschi fino al giorno",
+      body: "Lasciali interi fino al giorno in cui li usi.",
+      tips: "Conservare in sicurezza",
+    },
+    timeline: { store: "Conservazione:", title: "In quest'ordine", start: "Inizio alle", sideBySide: "in parallelo" },
+    page: {
+      tasksDone: (done, total) => `${done} di ${total} attività ${total === 1 ? "completata" : "completate"}`,
+      allDone: "Tutto fatto. Buona settimana.",
+      about: (time) => `Circa ${time} in cucina`,
+      nothingTitle: "Niente da cucinare in anticipo",
+      nothingBody: "Tutti i pasti di questa settimana si preparano in fretta il giorno stesso.",
+      title: "Preparazione della domenica",
+      description: "Una sola sessione, e gran parte della cucina della settimana è fatta.",
+      noneTitle: "Ancora nessun pasto da preparare",
+      noneBody: "Prima pianifica i pasti di questa settimana. La lista di preparazione nasce da quelli.",
+      goToMeals: "Vai ai pasti",
+    },
+    toasts: { tickFailed: "La spunta non è stata salvata. Riprova." },
+  },
+);

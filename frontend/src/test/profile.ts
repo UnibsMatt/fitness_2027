@@ -12,7 +12,7 @@ export const adultProfile: Profile = {
   equipment: ["dumbbells", "bench"],
   days_per_week: 3,
   training_weekdays: [0, 2, 4],
-  session_minutes: 60,
+  session_minutes: 90,
   needs_professional_review: false,
   guardian_confirmed: false,
   diet: "omnivore",

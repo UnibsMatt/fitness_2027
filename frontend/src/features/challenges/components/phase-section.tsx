@@ -2,6 +2,9 @@ import { ChevronDown } from "lucide-react";
 
 import type { ChallengeWeek, Phase } from "@/types/api";
 import { WeekRow } from "./week-row";
+import { challengeText } from "../messages";
+
+const t = challengeText.phase;
 
 /** One month: what it is for, its goals, and its weeks. The month under way starts unfolded. */
 export function PhaseSection({ phase, weeks }: { phase: Phase; weeks: ChallengeWeek[] }) {
@@ -19,7 +22,7 @@ export function PhaseSection({ phase, weeks }: { phase: Phase; weeks: ChallengeW
         </span>
         <div className="min-w-0">
           <h3 id={`phase-${phase.number}`} className="text-xl">
-            Month {phase.number}: {phase.name}
+            {t.title(phase.number, phase.name)}
           </h3>
           <p className="mt-2 text-muted-foreground">{phase.summary}</p>
           <ul className="mt-3 list-disc space-y-1 pl-5">
@@ -32,10 +35,8 @@ export function PhaseSection({ phase, weeks }: { phase: Phase; weeks: ChallengeW
       <details open={weeks.some((week) => week.status === "current")} className="group border-t">
         <summary className="flex min-h-12 list-none items-center justify-between gap-3 px-4 py-2 hover:bg-raised [&::-webkit-details-marker]:hidden">
           <span>
-            Weeks {weeks[0]?.number} to {weeks.at(-1)?.number}
-            <span className="text-muted-foreground tabular-nums">
-              , {completed} of {planned} workouts done
-            </span>
+            {t.weeks(weeks[0]?.number, weeks.at(-1)?.number)}
+            <span className="text-muted-foreground tabular-nums">{t.done(completed, planned)}</span>
           </span>
           <ChevronDown aria-hidden className="size-5 shrink-0 transition-transform duration-150 group-open:rotate-180" />
         </summary>

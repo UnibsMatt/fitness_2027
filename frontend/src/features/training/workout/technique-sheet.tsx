@@ -1,6 +1,7 @@
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import type { Exercise } from "@/types/api";
 import { TechniqueNotes } from "../exercises/technique-notes";
+import { trainingText } from "../messages";
 
 interface TechniqueSheetProps {
   exercise: Exercise;
@@ -18,9 +19,7 @@ export function TechniqueSheet({ exercise, open, onClose }: TechniqueSheetProps)
         </SheetHeader>
         <div className="space-y-4">
           <TechniqueNotes exercise={exercise} />
-          <p className="text-muted-foreground">
-            If something hurts, stop this movement. You can swap it or leave it out today.
-          </p>
+          <p className="text-muted-foreground">{trainingText.pain.technique}</p>
         </div>
       </SheetContent>
     </Sheet>

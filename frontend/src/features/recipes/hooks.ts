@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { errorText } from "@/features/nutrition/error-text";
 
 import * as recipesApi from "./api";
+import { recipesText } from "./messages";
 
 export const useRecipes = (filters: recipesApi.RecipeFilters, enabled = true) =>
   useQuery({
@@ -24,7 +25,7 @@ export function useFavorite() {
       Promise.all(
         ["recipes", "recipe", "meal", "meal-plan"].map((key) => client.invalidateQueries({ queryKey: [key] })),
       ),
-    onError: (error) => toast.error(errorText(error, "Your favourites were not updated. Try again.")),
+    onError: (error) => toast.error(errorText(error, recipesText.toasts.favoriteFailed)),
   });
 }
 
@@ -41,9 +42,9 @@ export function useSaveDiscovered() {
   return useMutation({
     mutationFn: recipesApi.saveDiscovered,
     onSuccess: async (recipe) => {
-      toast.success(`${recipe.title} is in your recipes`);
+      toast.success(recipesText.toasts.saved(recipe.title));
       await client.invalidateQueries({ queryKey: ["recipes"] });
     },
-    onError: (error) => toast.error(errorText(error, "The recipe could not be saved. Try again.")),
+    onError: (error) => toast.error(errorText(error, recipesText.toasts.saveFailed)),
   });
 }

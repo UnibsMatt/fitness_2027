@@ -10,7 +10,10 @@ import { useChangeRecipe, useMealPlan } from "@/features/nutrition/hooks";
 import type { Recipe, Slot } from "@/types/api";
 import { addDays, formatDate, mondayOf, SLOT_LABELS, todayIso } from "@/utils/format";
 
+import { recipesText } from "../messages";
 import { planSlots } from "../recipe-options";
+
+const text = recipesText.addToPlan;
 
 interface PickProps<T extends string> {
   id: string;
@@ -46,7 +49,7 @@ function upcomingDays() {
   const end = addDays(mondayOf(today), 13);
   const days: { value: string; label: string }[] = [];
   for (let date = today; date <= end; date = addDays(date, 1)) {
-    days.push({ value: date, label: date === today ? "Today" : formatDate(date, "long") });
+    days.push({ value: date, label: date === today ? text.today : formatDate(date, "long") });
   }
   return days;
 }
@@ -63,10 +66,10 @@ export function AddToPlanForm({ recipe, onDone }: { recipe: Recipe; onDone: () =
 
   return (
     <div className="grid gap-5">
-      <Pick id="plan-day" label="Day" value={date} options={days} onChange={setDate} />
+      <Pick id="plan-day" label={text.day} value={date} options={days} onChange={setDate} />
       <Pick
         id="plan-slot"
-        label="Meal"
+        label={text.meal}
         value={slot}
         options={slots.map((value) => ({ value, label: SLOT_LABELS[value] }))}
         onChange={setSlot}
@@ -77,25 +80,25 @@ export function AddToPlanForm({ recipe, onDone }: { recipe: Recipe; onDone: () =
         <ErrorState error={plan.error} onRetry={() => void plan.refetch()} />
       ) : !meal ? (
         <p>
-          That week has no meals planned yet.{" "}
+          {text.noPlan}{" "}
           <Link className="inline-flex min-h-11 items-center underline underline-offset-4" to={`/nutrition?week=${week}`}>
-            Plan it first
+            {text.planFirst}
           </Link>
         </p>
       ) : (
         <>
           <p className="text-muted-foreground" aria-live="polite">
             {meal.completed
-              ? "That meal is already done. Pick another."
+              ? text.alreadyDone
               : meal.recipe
-                ? `Replaces ${meal.recipe.title}.`
-                : "That meal is still empty."}
+                ? text.replaces(meal.recipe.title)
+                : text.empty}
           </p>
           <Button
             disabled={meal.completed || change.isPending}
             onClick={() => change.mutate({ mealId: meal.id, recipeId: recipe.id }, { onSuccess: onDone })}
           >
-            {change.isPending ? "Adding…" : "Add this recipe"}
+            {change.isPending ? text.adding : text.add}
           </Button>
         </>
       )}
