@@ -18,7 +18,7 @@ export function SaveFoodButton({ source, id, name }: { source: "usda" | "product
   return (
     <Button
       variant="outline"
-      className="h-11"
+     
       aria-label={`Save ${name}`}
       disabled={save.isPending}
       onClick={() => save.mutate(id)}

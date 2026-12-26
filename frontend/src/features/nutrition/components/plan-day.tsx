@@ -17,7 +17,7 @@ function MealRow({ meal }: { meal: Meal }) {
     <div className="flex items-center gap-2 py-3">
       <Link
         to={`/nutrition/meals/${meal.id}`}
-        className="flex min-w-0 flex-1 items-center gap-4 rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex min-w-0 flex-1 items-center gap-4 rounded-control"
       >
         <RecipeImage recipe={meal.recipe} className="size-18 shrink-0 rounded-full object-cover" />
         <span className="min-w-0">

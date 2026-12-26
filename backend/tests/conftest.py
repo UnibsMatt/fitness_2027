@@ -11,8 +11,8 @@ ADMIN_URL = make_url(
         "TEST_DATABASE_URL", "postgresql+psycopg://postgres:test@127.0.0.1:55432/postgres"
     )
 ).update_query_dict({"connect_timeout": "3"})
-# One database per pytest-xdist worker.
-TEST_DB = f"fiveplate_test_{os.environ.get('PYTEST_XDIST_WORKER', 'main')}"
+# One database per process, so parallel workers and parallel runs never share one.
+TEST_DB = f"fiveplate_test_{os.environ.get('PYTEST_XDIST_WORKER', 'main')}_{os.getpid()}"
 os.environ |= {
     "DATABASE_URL": ADMIN_URL.set(database=TEST_DB).render_as_string(hide_password=False),
     "JWT_SECRET": "test-secret-test-secret-test-secret-00",

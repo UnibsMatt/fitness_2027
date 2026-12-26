@@ -18,7 +18,7 @@ const KINDS = [
 
 function KindChoice(props: { allergen: Allergen; kind: Rule["kind"]; onChange: (kind: Rule["kind"]) => void }) {
   return (
-    <fieldset className="flex rounded-[10px] border border-border p-0.5">
+    <fieldset className="flex rounded-control border border-border p-0.5">
       <legend className="sr-only">{ALLERGEN_LABELS[props.allergen]}: allergy or intolerance</legend>
       {KINDS.map(({ value, label }) => (
         <label

@@ -34,7 +34,7 @@ export function GramsField({ name, grams, disabled, onCommit }: GramsFieldProps)
         inputMode="numeric"
         min={MIN}
         max={MAX}
-        className="h-11 w-20 text-right tabular-nums"
+        className="w-20 text-right tabular-nums"
         aria-label={`${name}, grams`}
         value={draft}
         disabled={disabled}

@@ -56,7 +56,9 @@ def main(dataset: Path) -> None:
     text = json.dumps(output, indent=1, ensure_ascii=False)
     (SEED / "usda_values.json").write_text(text + "\n", encoding="utf-8")
     for key, item in output.items():
-        print(f"{key:18}{item['per_100g']['energy_kcal'] or 0:>6.0f} kcal  {item['description'][:80]}")
+        print(
+            f"{key:18}{item['per_100g']['energy_kcal'] or 0:>6.0f} kcal  {item['description'][:80]}"
+        )
 
 
 if __name__ == "__main__":

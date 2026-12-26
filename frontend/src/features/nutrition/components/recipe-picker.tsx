@@ -27,7 +27,7 @@ function Options(props: { recipes: RecipeSummary[]; disabled: boolean; onPick: (
             type="button"
             disabled={props.disabled}
             onClick={() => props.onPick(recipe.id)}
-            className="flex min-h-18 w-full items-center gap-4 rounded-[10px] py-2 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+            className="flex min-h-18 w-full items-center gap-4 rounded-control py-2 text-left hover:bg-raised disabled:opacity-60"
           >
             <RecipeImage recipe={recipe} className="size-14 shrink-0 rounded-full object-cover" />
             <span>
@@ -54,7 +54,7 @@ export function RecipePicker({ meal }: { meal: Meal }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="h-11">
+        <Button variant="outline">
           {meal.recipe ? "Change recipe" : "Pick a recipe"}
         </Button>
       </DialogTrigger>
@@ -67,8 +67,8 @@ export function RecipePicker({ meal }: { meal: Meal }) {
           <Shuffle aria-hidden /> {change.isPending ? "Changing…" : "Surprise me"}
         </Button>
         <Input
-          type="search"
-          className="h-11 shrink-0"
+          type="search" maxLength={60}
+          className="shrink-0"
           aria-label="Search suitable recipes"
           placeholder="Search recipes"
           value={text}

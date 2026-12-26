@@ -14,7 +14,7 @@ function MealCell({ meal }: { meal: Meal }) {
   return (
     <Link
       to={`/nutrition/meals/${meal.id}`}
-      className="flex h-full flex-col items-center gap-2 rounded-[10px] px-1.5 py-3 text-center text-sm leading-snug outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+      className="flex h-full flex-col items-center gap-2 rounded-control px-1.5 py-3 text-center text-sm leading-snug transition-colors hover:bg-raised"
     >
       <span className="relative">
         {meal.recipe ? (

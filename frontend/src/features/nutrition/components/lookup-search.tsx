@@ -25,13 +25,13 @@ export function LookupSearch({ label, placeholder, onSearch }: LookupSearchProps
       <div className="mt-2 flex gap-2">
         <Input
           id={id}
-          type="search"
-          className="h-11"
+          type="search" maxLength={60}
+         
           placeholder={placeholder}
           value={text}
           onChange={(event) => setText(event.target.value)}
         />
-        <Button type="submit" className="h-11">
+        <Button type="submit">
           <Search aria-hidden /> Search
         </Button>
       </div>

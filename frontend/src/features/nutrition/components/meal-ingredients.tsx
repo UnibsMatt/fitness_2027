@@ -49,7 +49,7 @@ export function MealIngredients({ meal }: { meal: MealDetail }) {
         Ingredients
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Change an amount or swap an ingredient. Swaps already follow your rules, and the shopping list follows.
+        For one person. Change an amount or swap an ingredient: every swap offered follows your rules, and your shopping list updates for everyone you cook for.
       </p>
       <ul className="mt-3 divide-y divide-border" aria-busy={change.isPending}>
         {meal.ingredients.map((ingredient) => {

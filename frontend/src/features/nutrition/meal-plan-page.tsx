@@ -1,10 +1,11 @@
 import { useSearchParams } from "react-router";
 
-import { EmptyState, ErrorState, Page, PageSkeleton } from "@/components/layout/page";
+import { EmptyState, ErrorState, Page } from "@/components/layout/page";
 import { Button } from "@/components/ui/button";
 import type { MealPlan } from "@/types/api";
 import { addDays, mondayOf, todayIso } from "@/utils/format";
 
+import { ListSkeleton } from "./components/list-skeleton";
 import { PlanDay } from "./components/plan-day";
 import { PlanLinks } from "./components/plan-links";
 import { PlanWeek } from "./components/plan-week";
@@ -29,7 +30,7 @@ function Plan({ plan }: { plan: MealPlan }) {
   return (
     <>
       {plan.notes.length > 0 && (
-        <section aria-label="Notes about this plan" className="rounded-[14px] border border-border bg-card p-4">
+        <section aria-label="Notes about this plan" className="rounded-card border border-border bg-card p-4">
           <ul className="grid max-w-[70ch] gap-2">
             {plan.notes.map((note) => (
               <li key={note}>{note}</li>
@@ -56,7 +57,7 @@ function NoPlan({ week }: { week: string }) {
       title="This week has no meals yet"
       body="We'll fill five meals a day with recipes that follow your rules, time and budget. You can change any of them."
       action={
-        <Button size="lg" className="h-12" disabled={create.isPending} onClick={() => create.mutate(false)}>
+        <Button size="lg" disabled={create.isPending} onClick={() => create.mutate(false)}>
           {create.isPending ? "Planning…" : "Plan this week"}
         </Button>
       }
@@ -77,7 +78,7 @@ export function MealPlanPage() {
       <div className="grid gap-6">
         <WeekNav week={week} onChange={setWeek} />
         {plan.isPending ? (
-          <PageSkeleton />
+          <ListSkeleton />
         ) : plan.isError ? (
           <ErrorState error={plan.error} onRetry={() => void plan.refetch()} />
         ) : plan.data ? (

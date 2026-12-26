@@ -20,7 +20,7 @@ export function RegenerateDialog({ week }: { week: string }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="h-11">
+        <Button variant="outline">
           Plan again
         </Button>
       </DialogTrigger>
@@ -34,12 +34,12 @@ export function RegenerateDialog({ week }: { week: string }) {
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline" className="h-11">
+            <Button variant="outline">
               Keep this plan
             </Button>
           </DialogClose>
           <Button
-            className="h-11"
+           
             disabled={create.isPending}
             onClick={() => create.mutate(true, { onSuccess: () => setOpen(false) })}
           >

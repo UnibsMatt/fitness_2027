@@ -42,7 +42,7 @@ export function LookupResults<T>({ query, asked, source, intro, children }: Look
       <div role="alert" className="py-8">
         <p className="text-lg font-semibold">{title}</p>
         <p className="mt-1 mb-4 text-muted-foreground">{body}</p>
-        <Button variant="outline" className="h-11" disabled={query.isFetching} onClick={() => void query.refetch()}>
+        <Button variant="outline" disabled={query.isFetching} onClick={() => void query.refetch()}>
           Try again
         </Button>
       </div>

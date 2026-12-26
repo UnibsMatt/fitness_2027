@@ -32,7 +32,7 @@ export function UnwantedFoods({ foods, draft, onChange, onDraftChange }: Unwante
         <div className="mt-2 flex gap-2">
           <Input
             id="unwanted-food"
-            className="h-11"
+           
             placeholder="For example, mushrooms"
             maxLength={60}
             value={draft}
@@ -43,7 +43,7 @@ export function UnwantedFoods({ foods, draft, onChange, onDraftChange }: Unwante
               add();
             }}
           />
-          <Button type="button" variant="secondary" className="h-11" disabled={draft.trim() === ""} onClick={add}>
+          <Button type="button" variant="secondary" disabled={draft.trim() === ""} onClick={add}>
             Add
           </Button>
         </div>
@@ -51,13 +51,13 @@ export function UnwantedFoods({ foods, draft, onChange, onDraftChange }: Unwante
       {foods.length > 0 ? (
         <ul aria-label="Foods you leave out" className="flex flex-wrap gap-2">
           {foods.map((food) => (
-            <li key={food} className="flex items-center rounded-full bg-muted pl-4 font-medium">
+            <li key={food} className="flex items-center rounded-full bg-raised pl-4 font-medium">
               {food}
               <button
                 type="button"
                 aria-label={`Remove ${food}`}
                 onClick={() => onChange(foods.filter((entry) => entry !== food))}
-                className="grid size-11 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="grid size-11 place-items-center rounded-full"
               >
                 <X aria-hidden className="size-4" />
               </button>
@@ -77,7 +77,7 @@ export function UnwantedFoods({ foods, draft, onChange, onDraftChange }: Unwante
                 type="button"
                 aria-label={`Leave out ${name}`}
                 onClick={() => onChange(addFood(foods, name))}
-                className="flex min-h-11 items-center gap-1.5 rounded-full border border-border px-4 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-h-11 items-center gap-1.5 rounded-full border border-border px-4 hover:bg-raised"
               >
                 <Plus aria-hidden className="size-4" /> {name}
               </button>

@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { ExerciseRow } from "./exercises/exercise-row";
 import { PATTERN_LABELS, patternLabel } from "./exercises/labels";
 import { useDebounced } from "./exercises/use-debounced";
+import { groupBy } from "./group-by";
 import { useExercises } from "./hooks";
 
 const ALL = "all";
@@ -89,7 +90,7 @@ function Results({ query, onClear }: { query: ReturnType<typeof useExercises>; o
       />
     );
   }
-  const groups = Map.groupBy(query.data, (exercise) => exercise.pattern);
+  const groups = groupBy(query.data, (exercise) => exercise.pattern);
   return (
     <div className="space-y-6" aria-busy={query.isPlaceholderData}>
       <p role="status" className="text-sm text-muted-foreground">

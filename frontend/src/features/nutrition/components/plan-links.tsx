@@ -16,7 +16,7 @@ export function PlanLinks({ week }: { week: string }) {
           <li key={link.to} className="border-b border-border">
             <Link
               to={link.to}
-              className="flex min-h-16 items-center justify-between gap-4 py-3 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex min-h-16 items-center justify-between gap-4 py-3 hover:underline"
             >
               <span>
                 <span className="block font-semibold">{link.title}</span>

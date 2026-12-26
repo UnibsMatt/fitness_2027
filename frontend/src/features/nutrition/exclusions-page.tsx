@@ -1,6 +1,7 @@
-import { ErrorState, Page, PageSkeleton } from "@/components/layout/page";
+import { ErrorState, Page } from "@/components/layout/page";
 
 import { ExclusionsForm } from "./components/exclusions-form";
+import { ListSkeleton } from "./components/list-skeleton";
 import { useExclusions } from "./hooks";
 
 export function ExclusionsPage() {
@@ -11,7 +12,7 @@ export function ExclusionsPage() {
       description="Both lists are strict. Nothing on them appears in your meals, and hidden ingredients count: leave out fish and anchovy paste goes too."
     >
       {rules.isPending ? (
-        <PageSkeleton />
+        <ListSkeleton />
       ) : rules.isError ? (
         <ErrorState error={rules.error} onRetry={() => void rules.refetch()} />
       ) : (

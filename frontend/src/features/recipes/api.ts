@@ -14,7 +14,7 @@ export interface RecipeFilters {
 export interface DiscoveredRecipe {
   external_id: string;
   title: string;
-  image_url: string;
+  image_url: string | null;
   saved_recipe_id: string | null;
 }
 

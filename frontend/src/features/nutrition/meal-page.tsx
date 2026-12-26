@@ -1,4 +1,4 @@
-import { ArrowLeft, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Link, useParams } from "react-router";
 
 import { EmptyState, ErrorState, Page, PageSkeleton } from "@/components/layout/page";
@@ -10,6 +10,7 @@ import { RecipeSteps } from "@/features/recipes/components/recipe-steps";
 import type { MealDetail } from "@/types/api";
 import { formatDate, mondayOf, SLOT_LABELS } from "@/utils/format";
 
+import { BackLink } from "./components/back-link";
 import { MealIngredients } from "./components/meal-ingredients";
 import { NutritionPanel } from "./components/nutrition-panel";
 import { RecipePicker } from "./components/recipe-picker";
@@ -20,7 +21,7 @@ function DoneButton({ meal }: { meal: MealDetail }) {
   const complete = useCompleteMeal();
   return (
     <Button
-      className="h-11"
+     
       variant={meal.completed ? "secondary" : "default"}
       aria-pressed={meal.completed}
       onClick={() => complete.mutate({ id: meal.id, completed: !meal.completed })}
@@ -39,12 +40,12 @@ function MealContent({ meal }: { meal: MealDetail }) {
         title="No safe recipe for this meal"
         body="Nothing in the catalogue fits your rules here. Pick a recipe yourself, find a new one under Recipes, or review your rules."
         action={
-          <div className="flex flex-wrap justify-center gap-2">
+          <>
             <RecipePicker meal={meal} />
-            <Button asChild variant="ghost" className="h-11">
+            <Button asChild variant="ghost">
               <Link to="/nutrition/exclusions">Review your rules</Link>
             </Button>
-          </div>
+          </>
         }
       />
     );
@@ -83,16 +84,12 @@ export function MealPage() {
   }
   const { slot, date, recipe } = meal.data;
   return (
-    <>
-      <Link
-        to={`/nutrition?week=${mondayOf(date)}&day=${date}`}
-        className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft aria-hidden className="size-4" /> Meals
-      </Link>
-      <Page title={recipe?.title ?? SLOT_LABELS[slot]} description={`${SLOT_LABELS[slot]}, ${formatDate(date, "long")}`}>
-        <MealContent meal={meal.data} />
-      </Page>
-    </>
+    <Page
+      title={recipe?.title ?? SLOT_LABELS[slot]}
+      description={`${SLOT_LABELS[slot]}, ${formatDate(date, "long")}`}
+      actions={<BackLink to={`/nutrition?week=${mondayOf(date)}&day=${date}`} label="Meals" />}
+    >
+      <MealContent meal={meal.data} />
+    </Page>
   );
 }

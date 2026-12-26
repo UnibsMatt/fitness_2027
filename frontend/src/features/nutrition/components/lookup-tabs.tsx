@@ -21,8 +21,8 @@ export function CatalogueTab() {
         <Label htmlFor="catalogue-search">Food name, in English or Italian</Label>
         <Input
           id="catalogue-search"
-          type="search"
-          className="mt-2 h-11"
+          type="search" maxLength={60}
+          className="mt-2"
           placeholder="Chickpeas"
           value={text}
           onChange={(event) => setText(event.target.value)}
@@ -69,11 +69,12 @@ export function ProductsTab() {
             verified={product.allergens_verified}
             nutrients={product.per_100g}
             blockedBy={product.blocked_by}
+            ingredients={product.ingredients_text}
             picture={
               product.image_url ? (
                 <img src={product.image_url} alt="" loading="lazy" className="size-12 shrink-0 rounded-lg bg-white object-contain" />
               ) : (
-                <FoodDot color="var(--muted)" />
+                <FoodDot color="var(--raised)" />
               )
             }
             action={
@@ -110,7 +111,7 @@ export function UsdaTab() {
             verified={false}
             nutrients={food.per_100g}
             blockedBy={[]}
-            picture={<FoodDot color="var(--muted)" />}
+            picture={<FoodDot color="var(--raised)" />}
             action={<SaveFoodButton source="usda" id={food.external_id} name={food.name} />}
           />
         )}

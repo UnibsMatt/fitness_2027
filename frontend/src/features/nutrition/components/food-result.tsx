@@ -30,6 +30,8 @@ interface FoodResultProps {
   verified: boolean;
   nutrients: Nutrients;
   blockedBy: string[];
+  /** The pack's own ingredient list, when the source has it. */
+  ingredients?: string | null;
   picture: ReactNode;
   action?: ReactNode;
 }
@@ -50,6 +52,12 @@ export function FoodResult(props: FoodResultProps) {
             <Ban aria-hidden className="mt-0.5 size-4 shrink-0" />
             <span>Not for you: {props.blockedBy.join(", ")}</span>
           </p>
+        )}
+        {props.ingredients && (
+          <details className="text-sm">
+            <summary className="py-3 underline underline-offset-4">Ingredients on the pack</summary>
+            <p className="max-w-[65ch] break-words text-muted-foreground">{props.ingredients}</p>
+          </details>
         )}
       </div>
       {props.action}

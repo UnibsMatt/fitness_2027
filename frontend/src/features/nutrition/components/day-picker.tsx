@@ -24,12 +24,12 @@ export function DayPicker({ days, selected, onSelect }: DayPickerProps) {
             aria-current={day.date === today ? "date" : undefined}
             aria-label={`${formatDate(day.date, "long")}${day.is_training_day ? ", training day" : ""}`}
             onClick={() => onSelect(day.date)}
-            className="flex min-h-20 flex-col items-center gap-1 rounded-[10px] pt-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex min-h-20 flex-col items-center gap-1 rounded-control pt-1 text-sm"
           >
             <span className="text-muted-foreground">{formatDate(day.date, "weekday").slice(0, 3)}</span>
             <span
               className={cn(
-                "grid size-10 place-items-center rounded-full border-2 border-border font-semibold tabular-nums transition-colors motion-reduce:transition-none",
+                "grid size-10 place-items-center rounded-full border-2 border-border font-semibold tabular-nums transition-colors",
                 day.date === today && "border-foreground",
                 active && "border-primary bg-primary text-primary-foreground",
               )}

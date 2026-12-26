@@ -9,7 +9,7 @@ export function EmptySlot({ meal }: { meal: Meal }) {
     <div className="flex gap-4 py-4">
       <span aria-hidden className="size-18 shrink-0 rounded-full border-2 border-dashed border-border" />
       <div>
-        <h3 className="text-sm text-muted-foreground">{SLOT_LABELS[meal.slot]}</h3>
+        <p className="text-sm text-muted-foreground">{SLOT_LABELS[meal.slot]}</p>
         <p className="font-semibold">No safe recipe for this meal</p>
         <p className="text-sm text-muted-foreground">Nothing here fits your rules, so we left it empty rather than guess.</p>
         <p className="flex flex-wrap gap-x-5">
