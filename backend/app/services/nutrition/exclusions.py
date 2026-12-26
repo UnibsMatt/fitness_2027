@@ -141,7 +141,8 @@ class Exclusions:
         self.terms = [
             self._term(term.strip(), phrase) for term in rules.terms for phrase in split_term(term)
         ]
-        self._seen: dict[str, tuple[str, ...]] = {}
+        # Holds each food as well, so an id is never reused by another object.
+        self._seen: dict[int, tuple[FoodLike, tuple[str, ...]]] = {}
 
     def _term(self, label: str, phrase: Words) -> Term:
         groups = tuple(g for g in GROUPS if any(same(phrase, words(name)) for name in g.names))
@@ -232,10 +233,9 @@ class Exclusions:
 
     def food(self, food: FoodLike) -> list[str]:
         """Why this user cannot have the food; empty means it is allowed."""
-        key = food.key
-        if key not in self._seen:
-            self._seen[key] = tuple(self._judge(self._facts(food)))
-        return list(self._seen[key])
+        if id(food) not in self._seen:
+            self._seen[id(food)] = (food, tuple(self._judge(self._facts(food))))
+        return list(self._seen[id(food)][1])
 
     def text(self, label: str) -> list[str]:
         """The same question for an ingredient that matched no known food."""

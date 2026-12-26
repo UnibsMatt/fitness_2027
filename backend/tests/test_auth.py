@@ -120,7 +120,8 @@ def test_login_is_rate_limited(new_client, monkeypatch):
 
 
 PROTECTED = [
-    "/users/me", "/profile", "/challenges/current", "/training/calendar?start=2027-01-01&end=2027-01-02",
+    "/users/me", "/profile", "/challenges/current",
+    "/training/calendar?start=2027-01-01&end=2027-01-02",
     "/exercises", "/meal-plans?week=2027-01-04", "/recipes", "/nutrition/foods",
     "/shopping?week=2027-01-04", "/progress/dashboard", "/progress/overview", "/reviews",
     "/notifications",

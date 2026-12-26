@@ -53,10 +53,12 @@ export const weightStep = (exercise: Exercise) =>
 
 export const amountStep = (exercise: Exercise) => (exercise.unit === "seconds" ? 5 : 1);
 
-/** "8-12 reps", "30 seconds" */
+/** "8-12 reps", "30 seconds", "5-8 minutes" */
 export function targetText({ target_min, target_max, exercise }: WorkoutExercise): string {
-  const range = target_min === target_max ? `${target_min}` : `${target_min}\u2013${target_max}`;
-  return `${range} ${exercise.unit}`;
+  const inMinutes = exercise.unit === "seconds" && target_min >= 120;
+  const [low, high] = inMinutes ? [target_min / 60, target_max / 60] : [target_min, target_max];
+  const range = low === high ? `${low}` : `${low}\u2013${high}`;
+  return `${range} ${inMinutes ? "minutes" : exercise.unit}`;
 }
 
 /** "10 × 20 kg", "12 reps", "30 s" */

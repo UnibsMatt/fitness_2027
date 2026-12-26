@@ -78,7 +78,7 @@ function Calendar({ challenge, workouts }: { challenge: Challenge; workouts: Wor
       }
     >
       <div data-phase={week.phase} className="grid gap-6 lg:grid-cols-[1fr_18rem]">
-        <Tabs value={view} onValueChange={(next) => show(next, week.number)} className="min-w-0 gap-4">
+        <Tabs value={view} onValueChange={(next) => show(next, week.number)} className="grid min-w-0 content-start gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <TabsList aria-label="Calendar view">
               <TabsTrigger value="month">Month</TabsTrigger>

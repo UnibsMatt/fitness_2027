@@ -50,7 +50,7 @@ export function ShoppingChecklist({ list, week }: { list: ShoppingList; week: st
         <ProgressDisc value={toBuy.length ? done / toBuy.length : 0} label={`${done} of ${toBuy.length} items ticked`} size={88}>
           <span className="display text-xl tabular-nums">{left}</span>
         </ProgressDisc>
-        <p className="flex-1 text-lg font-semibold" aria-live="polite">
+        <p className="min-w-44 flex-1 text-lg font-semibold" aria-live="polite">
           {toBuy.length === 0 ? "Nothing to buy" : left === 0 ? "All in the basket" : `${left} of ${toBuy.length} left to find`}
         </p>
         <Label className="flex min-h-11 items-center gap-3">

@@ -24,7 +24,6 @@ export function PhaseNav({ challenge, weeks, unit, onStep, canGoBack, canGoForwa
       <Button
         variant="outline"
         size="icon"
-       
         disabled={!canGoBack}
         onClick={() => onStep(-1)}
         aria-label={`Previous ${unit}`}
@@ -47,7 +46,6 @@ export function PhaseNav({ challenge, weeks, unit, onStep, canGoBack, canGoForwa
       <Button
         variant="outline"
         size="icon"
-       
         disabled={!canGoForward}
         onClick={() => onStep(1)}
         aria-label={`Next ${unit}`}

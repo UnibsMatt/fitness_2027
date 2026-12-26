@@ -197,6 +197,7 @@ def test_users_cannot_reach_each_others_data(make_user, db):
     workout = challenge.weeks[0].workouts[0]
     item = workout.exercises[0]
     meal = plan["days"][0]["meals"][0]
+    part = meal["ingredients"][0]
     stranger, _ = make_user()
     attempts = [
         ("GET", f"/workouts/{workout.id}", None),
@@ -205,9 +206,9 @@ def test_users_cannot_reach_each_others_data(make_user, db):
         ("GET", f"/meal-plans/meals/{meal['id']}", None),
         ("PATCH", f"/meal-plans/meals/{meal['id']}", {"completed": True}),
         ("PUT", f"/meal-plans/meals/{meal['id']}/recipe", {"recipe_id": None}),
-        ("PUT", f"/meal-plans/meals/{meal['id']}/ingredients/{meal['ingredients'][0]['id']}", {"grams": 5}),
+        ("PUT", f"/meal-plans/meals/{meal['id']}/ingredients/{part['id']}", {"grams": 5}),
         ("PATCH", f"/shopping/items/{shopping['items'][0]['id']}", {"checked": True}),
-        ("POST", f"/shopping/{shopping['id']}/items", {"name": "Bread", "category": "grains", "note": ""}),
+        ("POST", f"/shopping/{shopping['id']}/items", {"name": "Bread", "category": "grains"}),
         ("POST", f"/notifications/{note}/read", None),
     ]  # fmt: skip
     for method, path, body in attempts:

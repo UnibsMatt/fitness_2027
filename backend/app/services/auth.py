@@ -67,7 +67,7 @@ def open_session(db: Session, user_id: uuid.UUID) -> IssuedTokens:
 
 
 def renew_session(db: Session, refresh: str) -> IssuedTokens:
-    """Keeps the refresh token for the life of the session, so parallel tabs can't log each other out."""
+    """Keeps the refresh token for the session, so parallel tabs can't log each other out."""
     session = db.scalar(
         select(RefreshSession).where(RefreshSession.token_hash == hash_token(refresh))
     )

@@ -1,4 +1,4 @@
-"""What the user's age and health answers allow. Every feature asks here instead of deciding alone."""
+"""What the user's age and health answers allow. Every feature asks here, never alone."""
 
 from dataclasses import dataclass
 from datetime import date

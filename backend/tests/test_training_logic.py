@@ -8,7 +8,7 @@ from app.seed.loader import parse_exercises
 from app.services.challenge.phases import is_deload, phase_of
 from app.services.safety import policy_for
 from app.services.training.prescription import DEMAND, lighter_phase, prescribe
-from app.services.training.selection import candidates
+from app.services.training.selection import ALL_EQUIPMENT, candidates
 from app.services.training.splits import SPLITS
 from app.services.training.suggestions import suggest
 
@@ -50,7 +50,7 @@ def test_minors_get_moderate_reps_sets_and_beginner_exercises():
     for phase in range(1, 6):
         target = prescribe("squat", "reps", 90, phase=phase, experience="advanced", policy=policy)
         assert target.sets <= 3 and target.minimum >= 8 and target.maximum > target.minimum
-    everything = frozenset("dumbbells barbell rack bench kettlebell machines cables bands".split())
+    everything = ALL_EQUIPMENT
     assert all(e.level == 1 for e in candidates(LIBRARY, "squat", everything, policy))
 
 
