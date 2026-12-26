@@ -1,0 +1,320 @@
+# key | title | italian title | slots | prep min | cook min | cost 1-3 | tags
+# i: food_key grams (one serving) · s: steps · p: make-ahead task | active min | fridge days | freezable | what stays fresh
+
+## porridge_apple | Cinnamon apple porridge | Porridge mela e cannella | breakfast | 5 | 8 | 1 | carb_rich
+i: oats 60, milk 250, apple 150, walnuts 12, cinnamon 1, honey 8
+s: Simmer the oats in the milk for 6-8 minutes, stirring. / Dice the apple and stir half through with the cinnamon. / Top with the rest of the apple, the walnuts and honey.
+
+## overnight_oats | Overnight oats with berries | Avena notturna ai frutti di bosco | breakfast | 8 | 0 | 2 | carb_rich
+i: oats 60, greek_yogurt 125, milk 120, blueberries 80, chia 10, honey 10
+s: Stir the oats, yogurt, milk and chia together in a jar. / Chill for at least 6 hours. / Add the berries and honey just before eating.
+p: Fill the overnight-oat jars | 6 | 3 | n | Add berries and honey on the day
+
+## ricotta_toast | Ricotta, pear and walnut toast | Pane con ricotta, pere e noci | breakfast | 8 | 0 | 2 |
+i: bread_wholemeal 80, ricotta 100, pear 120, walnuts 10, honey 8
+s: Toast the bread. / Spread with ricotta and lay sliced pear on top. / Finish with chopped walnuts and honey.
+
+## yogurt_bowl | Greek yogurt, oats and fruit bowl | Yogurt greco con avena e frutta | breakfast | 5 | 0 | 2 | protein_rich
+i: greek_yogurt 200, oats 45, banana 118, strawberries 80, almonds 12
+s: Spoon the yogurt into a bowl. / Add the oats and sliced fruit. / Scatter over the chopped almonds.
+
+## egg_toast | Soft eggs on wholemeal toast | Uova morbide e pane integrale | breakfast | 5 | 7 | 1 | protein_rich
+i: egg 100, bread_wholemeal 80, tomato 120, olive_oil 5, orange 131
+s: Boil the eggs for 6-7 minutes until the whites are set, then cool and peel. / Toast the bread and top with sliced tomato and oil. / Halve the eggs on top; serve with the orange.
+
+## banana_pancakes | Oat and banana pancakes | Pancake avena e banana | breakfast | 8 | 10 | 1 | carb_rich
+i: oats 60, egg 100, banana 118, milk 50, blueberries 50, olive_oil 4
+s: Blend the oats, eggs, banana and milk to a batter. / Cook small pancakes in a lightly oiled pan, 2 minutes each side, until set through. / Top with blueberries.
+p: Cook and stack the pancakes | 15 | 2 | y | Berries on the day
+
+## bread_jam_kefir | Bread, jam and kefir | Pane, confettura e kefir | breakfast | 5 | 0 | 1 | carb_rich
+i: bread 80, jam 25, kefir 250, kiwi 138
+s: Toast the bread if you like. / Spread with the preserve. / Serve with a glass of kefir and the kiwi.
+
+## muesli_soy | Seed muesli with soy yogurt | Muesli di semi e yogurt di soia | breakfast | 5 | 0 | 2 | carb_rich
+i: oats 60, soy_yogurt 200, apple 120, pumpkin_seeds 15, raisins 15
+s: Mix the oats, seeds and raisins. / Grate the apple over. / Serve with the soy yogurt.
+p: Mix the dry muesli base for the week | 5 | 7 | n | Apple and yogurt on the day
+
+## rice_porridge | Creamy rice porridge with peach | Crema di riso e pesche | breakfast | 5 | 25 | 1 | carb_rich
+i: rice 60, soy_milk 300, peach 150, maple_syrup 12, sunflower_seeds 12, cinnamon 1
+s: Simmer the rice gently in the soy drink with cinnamon for 25 minutes, adding water if it thickens too much. / Dice the peach and stir half through. / Top with the rest, the seeds and the syrup.
+p: Cook a pan of rice porridge and chill it within an hour | 8 | 1 | n | Fruit and seeds on the day
+
+## buckwheat_bowl | Buckwheat and banana bowl | Grano saraceno e banana | breakfast | 5 | 12 | 2 | carb_rich
+i: buckwheat 65, banana 118, raspberries 60, pumpkin_seeds 15, maple_syrup 10
+s: Simmer the buckwheat in water for 12 minutes, then drain. / Mash half the banana through it with the syrup. / Top with sliced banana, raspberries and seeds.
+p: Cook the buckwheat | 4 | 3 | n | Fruit and seeds on the day
+
+## polenta_breakfast | Soft polenta with figs and seeds | Polenta dolce con fichi | breakfast | 5 | 15 | 1 | carb_rich
+i: polenta 65, figs_dried 35, sunflower_seeds 15, orange 131, maple_syrup 10
+s: Whisk the polenta into 300 ml simmering water and cook gently for 15 minutes. / Stir in the syrup and chopped figs. / Serve with orange segments and the seeds.
+
+## avocado_toast | Avocado and tomato toast | Pane con avocado e pomodoro | breakfast | 7 | 0 | 2 |
+i: bread_wholemeal 80, avocado 80, tomato 100, lemon 5, pumpkin_seeds 10, orange 131
+s: Toast the bread. / Mash the avocado with lemon and spread it. / Top with tomato and seeds; serve the orange alongside.
+
+## tofu_scramble | Golden tofu scramble with potatoes | Tofu strapazzato con patate | breakfast | 8 | 15 | 2 | protein_rich
+i: tofu 150, potato 200, spinach 50, olive_oil 10, turmeric 1, tomato 80
+s: Dice the potatoes small and pan-fry in the oil for 12 minutes until tender. / Crumble in the tofu and turmeric and cook for 3 minutes. / Wilt in the spinach and serve with tomato.
+p: Boil the potatoes | 4 | 2 | n | Scramble on the day
+
+## gf_ricotta_cakes | Rice cakes with ricotta and berries | Gallette, ricotta e lamponi | breakfast | 5 | 0 | 2 |
+i: rice_cakes 36, ricotta 125, raspberries 100, honey 10, banana 118
+s: Spread the rice cakes with ricotta. / Top with raspberries and honey. / Eat the banana alongside.
+
+## yogurt_honey_nuts | Yogurt with honey and hazelnuts | Yogurt, miele e nocciole | snack | 3 | 0 | 1 | protein_rich
+i: greek_yogurt 170, honey 8, hazelnuts 10
+s: Spoon the yogurt into a bowl. / Top with the honey and chopped hazelnuts.
+
+## apple_peanut | Apple with peanut butter | Mela e burro di arachidi | snack | 3 | 0 | 1 |
+i: apple 182, peanut_butter 18
+s: Slice the apple into wedges. / Dip into the peanut butter.
+
+## fruit_almonds | Pear and almonds | Pera e mandorle | snack | 2 | 0 | 1 |
+i: pear 178, almonds 16
+s: Wash the pear. / Eat with the almonds.
+
+## banana_seeds | Banana and pumpkin seeds | Banana e semi di zucca | snack | 2 | 0 | 1 | carb_rich
+i: banana 118, pumpkin_seeds 18
+s: Peel the banana. / Eat with the seeds.
+
+## hummus_carrots | Hummus with carrots and bread | Hummus, carote e pane | snack | 5 | 0 | 1 |
+i: hummus 45, carrot 100, bread_wholemeal 25
+s: Cut the carrots into sticks. / Serve with the hummus and toasted bread.
+p: Cut the carrot sticks and store them in cold water | 4 | 3 | n |
+
+## parmesan_grapes | Parmigiano and grapes | Parmigiano e uva | snack | 2 | 0 | 2 |
+i: parmesan 25, grapes 130
+s: Break the Parmigiano into shards. / Serve with the washed grapes.
+
+## bruschetta | Tomato bruschetta | Bruschetta al pomodoro | snack | 7 | 0 | 1 |
+i: bread 50, tomato 100, olive_oil 6, basil 3, garlic 1
+s: Toast the bread and rub with garlic. / Top with diced tomato, basil and oil.
+
+## rice_cakes_ricotta | Rice cakes with ricotta and peach | Gallette con ricotta e pesca | snack | 4 | 0 | 1 |
+i: rice_cakes 18, ricotta 70, peach 100
+s: Spread the rice cakes with ricotta. / Top with sliced peach.
+
+## dates_walnuts | Dates and walnuts | Datteri e noci | snack | 2 | 0 | 2 | carb_rich
+i: dates 40, walnuts 12
+s: Stone the dates. / Tuck a walnut into each.
+
+## kefir_banana | Banana kefir smoothie | Frullato kefir e banana | snack | 4 | 0 | 1 | carb_rich
+i: kefir 220, banana 100, cinnamon 1
+s: Blend everything until smooth. / Drink straight away.
+
+## soy_yogurt_berries | Soy yogurt with berries and seeds | Yogurt di soia, frutti di bosco e semi | snack | 3 | 0 | 2 |
+i: soy_yogurt 170, strawberries 100, sunflower_seeds 10
+s: Spoon the yogurt into a bowl. / Top with the berries and seeds.
+
+## boiled_egg_fennel | Boiled egg, fennel and bread | Uovo sodo, finocchio e pane | snack | 4 | 9 | 1 | protein_rich
+i: egg 50, fennel 120, bread_wholemeal 35
+s: Boil the egg for 9 minutes, cool and peel. / Serve with sliced fennel and bread.
+p: Hard-boil the eggs, leave in their shells and chill | 2 | 5 | n |
+
+## orange_chocolate | Orange and dark chocolate | Arancia e cioccolato fondente | snack | 2 | 0 | 1 |
+i: orange 200, dark_chocolate 18
+s: Peel and segment the orange. / Enjoy with the chocolate.
+
+## roasted_chickpeas | Paprika roasted chickpeas and mandarin | Ceci croccanti e mandarino | snack | 5 | 30 | 1 |
+i: chickpeas 80, olive_oil 4, paprika 1, mandarin 88
+s: Dry the chickpeas well and toss with the oil and paprika. / Roast at 200 °C for 30 minutes until crisp. / Serve with the mandarin.
+p: Roast a tray of chickpeas | 4 | 3 | n |
+
+## kiwi_seeds | Kiwi with sunflower seeds | Kiwi e semi di girasole | snack | 3 | 0 | 1 |
+i: kiwi 138, sunflower_seeds 18
+s: Peel and slice the kiwi. / Scatter over the seeds.
+
+## avocado_rice_cakes | Avocado rice cakes | Gallette con avocado | snack | 4 | 0 | 2 |
+i: rice_cakes 18, avocado 70, lemon 5, tomato 60
+s: Mash the avocado with the lemon. / Spread on the rice cakes and top with tomato.
+
+## polenta_bites | Polenta bites with olives | Bocconcini di polenta e olive | snack | 6 | 20 | 1 | carb_rich
+i: polenta 35, olives 25, olive_oil 4, rosemary 1, tomato 80
+s: Cook the polenta in 150 ml water for 15 minutes and spread it out to set. / Cut into cubes and crisp in a hot pan with oil and rosemary. / Serve with olives and tomato.
+p: Cook and set the polenta slab | 6 | 3 | y | Crisp on the day
+
+## apricots_seeds | Apricots and pumpkin seeds | Albicocche secche e semi | snack | 1 | 0 | 1 | carb_rich
+i: apricots_dried 40, pumpkin_seeds 17
+s: Mix together in a small tub.
+p: Fill snack tubs | 3 | 7 | n |
+
+## pasta_pomodoro_ricotta | Rigatoni with tomato, basil and ricotta | Rigatoni pomodoro, basilico e ricotta | lunch,dinner | 8 | 18 | 1 | carb_rich
+i: pasta 90, tomato_passata 180, ricotta 90, olive_oil 10, garlic 3, basil 5, zucchini 150, parmesan 10
+s: Soften the garlic and diced courgette in the oil. / Add the tomato and simmer for 12 minutes. / Boil the pasta until al dente and toss through. / Finish with ricotta, basil and Parmigiano.
+p: Simmer a pot of tomato and courgette sauce | 10 | 3 | y | Boil pasta and add cheese on the day
+
+## pasta_e_ceci | Pasta and chickpea stew | Pasta e ceci | lunch,dinner | 10 | 25 | 1 | carb_rich,legume
+i: pasta 70, chickpeas 170, tomato_passata 100, carrot 60, onion 50, garlic 3, rosemary 2, olive_oil 13, spinach 60
+s: Soften the onion, carrot, garlic and rosemary in the oil. / Add the chickpeas, tomato and 400 ml water; simmer for 15 minutes. / Mash a few chickpeas to thicken, then cook the pasta in the pot. / Wilt in the spinach.
+p: Cook the chickpea base without the pasta | 12 | 3 | y | Cook the pasta on the day
+
+## chicken_farro | Lemon chicken with farro and courgettes | Pollo al limone con farro e zucchine | lunch,dinner | 12 | 25 | 2 | protein_rich,carb_rich
+i: chicken 150, farro 80, zucchini 200, olive_oil 14, lemon 15, parsley 5, garlic 3
+s: Boil the farro for 20-25 minutes until tender, then drain. / Sear the sliced chicken in half the oil until cooked through (74 °C inside). / Sauté the courgettes and garlic. / Combine with lemon, parsley and the rest of the oil.
+p: Batch-cook the farro and chicken | 15 | 3 | y | Dress with lemon and parsley on the day
+
+## chicken_rice | Chicken, brown rice and broccoli | Pollo, riso integrale e broccoli | lunch,dinner | 10 | 30 | 2 | protein_rich,carb_rich
+i: chicken 150, rice_brown 80, broccoli 200, olive_oil 14, lemon 10, sesame 5
+s: Simmer the rice for 25-30 minutes. / Pan-cook the chicken until 74 °C inside. / Steam the broccoli for 5 minutes. / Slice the chicken and dress everything with oil, lemon and sesame.
+p: Batch-cook the rice and chicken; cool the rice within an hour | 14 | 1 | y | Steam the broccoli on the day
+
+## turkey_polenta | Turkey with mushrooms and polenta | Tacchino ai funghi con polenta | dinner,lunch | 10 | 25 | 2 | protein_rich
+i: turkey 160, polenta 75, mushrooms 180, olive_oil 14, garlic 3, parsley 5, parmesan 10
+s: Whisk the polenta into 350 ml simmering water and stir for 20 minutes. / Brown the turkey strips in half the oil until cooked through. / Fry the mushrooms and garlic until golden. / Serve over polenta with parsley and Parmigiano.
+
+## salmon_potatoes | Baked salmon, potatoes and fennel | Salmone al forno con patate e finocchi | dinner,lunch | 12 | 30 | 3 | protein_rich,fish
+i: salmon 140, potato 280, fennel 150, olive_oil 10, lemon 10, parsley 5
+s: Slice the potatoes and fennel thinly, toss with oil and roast at 200 °C for 20 minutes. / Lay the salmon on top and roast for 10-12 minutes more. / Finish with lemon and parsley.
+
+## cod_puttanesca | Cod with tomato, olives and capers | Merluzzo alla mediterranea | dinner,lunch | 8 | 20 | 2 | protein_rich,fish
+i: cod 180, tomato_passata 180, olives 30, capers 8, garlic 3, olive_oil 12, bread 90, green_beans 150
+s: Warm the garlic in the oil, then add tomato, olives and capers for 8 minutes. / Nestle in the cod, cover and cook for 8 minutes until it flakes. / Steam the green beans. / Serve with bread for the sauce.
+
+## tuna_bean_salad | Tuna and cannellini salad | Insalata di tonno e cannellini | lunch,dinner | 10 | 0 | 1 | protein_rich,fish,legume
+i: tuna 110, white_beans 170, tomato 150, onion 30, romaine 60, olive_oil 14, wine_vinegar 8, bread_wholemeal 60
+s: Rinse the beans and slice the onion finely. / Toss everything with oil and vinegar. / Serve with the bread.
+
+## pasta_tuna | Spaghetti with tuna, capers and lemon | Spaghetti tonno, capperi e limone | lunch,dinner | 6 | 11 | 1 | carb_rich,fish
+i: pasta 90, tuna 100, capers 8, lemon 10, olive_oil 13, parsley 5, tomato 150, rocket 40
+s: Boil the pasta until al dente. / Warm the tuna, capers and tomatoes in the oil. / Toss together with lemon, parsley and rocket.
+
+## beef_tagliata | Beef tagliata with rocket and potatoes | Tagliata di manzo, rucola e patate | dinner,lunch | 10 | 30 | 3 | protein_rich
+i: beef 160, potato 300, rocket 60, tomato 100, parmesan 15, olive_oil 14, balsamic 8, rosemary 2
+s: Roast the diced potatoes with rosemary and half the oil at 210 °C for 30 minutes. / Sear the beef to your liking, rest for 5 minutes and slice. / Serve over rocket and tomato with Parmigiano and balsamic.
+
+## ragu_pasta | Tagliatelle with quick beef ragù | Tagliatelle al ragù veloce | lunch,dinner | 12 | 35 | 2 | carb_rich,protein_rich
+i: pasta 85, beef_mince 100, tomato_passata 150, carrot 50, celery 30, onion 40, olive_oil 9, parmesan 10, romaine 80
+s: Soften the carrot, celery and onion in the oil. / Brown the beef thoroughly, add the tomato and simmer for 25 minutes. / Toss with the boiled pasta and Parmigiano. / Serve the salad alongside.
+p: Simmer a batch of ragù | 15 | 3 | y | Boil the pasta on the day
+
+## lentil_soup | Lentil and farro soup | Zuppa di lenticchie e farro | dinner,lunch | 12 | 35 | 1 | legume
+i: lentils 70, farro 45, carrot 80, celery 40, onion 50, tomato_passata 100, olive_oil 14, rosemary 1, kale 60
+s: Soften the vegetables in half the oil. / Add the lentils, farro, tomato, rosemary and 700 ml water; simmer for 30 minutes. / Stir in the shredded kale for 5 minutes. / Finish with the remaining oil.
+p: Cook the whole soup in one pot | 12 | 3 | y |
+
+## minestrone_rice | Minestrone with rice and beans | Minestrone di riso e fagioli | dinner,lunch | 15 | 35 | 1 | legume
+i: rice 55, white_beans 150, zucchini 100, carrot 70, celery 40, onion 40, cabbage 80, tomato_passata 80, olive_oil 14, parmesan 12
+s: Soften the onion, carrot and celery in half the oil. / Add the other vegetables, tomato and 600 ml water; simmer for 20 minutes. / Add the rice and beans and cook for 15 minutes. / Finish with oil and Parmigiano.
+p: Cook the minestrone base without the rice | 15 | 3 | y | Cook the rice on the day
+
+## risotto_mushroom | Mushroom risotto | Risotto ai funghi | dinner,lunch | 10 | 25 | 2 | carb_rich
+i: rice 90, mushrooms 200, onion 40, parmesan 25, olive_oil 12, parsley 5, peas 80
+s: Fry the mushrooms until golden and set aside. / Soften the onion, toast the rice, then add hot water a ladle at a time for 18 minutes. / Stir in the peas for the last 5 minutes. / Finish with mushrooms, Parmigiano and parsley.
+
+## risotto_butternut | Butternut and rosemary risotto | Risotto alla zucca | dinner,lunch | 12 | 28 | 1 | carb_rich
+i: rice 90, butternut 220, onion 40, parmesan 30, olive_oil 12, rosemary 1, spinach 60
+s: Dice the squash small and soften with the onion in the oil. / Add the rice and toast for a minute. / Add hot water gradually for 18 minutes, stirring. / Fold in the spinach, Parmigiano and rosemary.
+p: Dice the butternut squash | 8 | 3 | y | Cook the risotto on the day
+
+## caprese_couscous | Caprese couscous | Cous cous alla caprese | lunch | 12 | 5 | 1 |
+i: couscous 85, mozzarella 70, tomato 200, basil 6, olive_oil 9, cucumber 80
+s: Cover the couscous with 110 ml boiling water, rest for 5 minutes and fluff. / Dice the mozzarella, tomato and cucumber. / Fold together with basil and oil.
+p: Soak and fluff the couscous | 5 | 2 | n | Add tomato, cheese and basil on the day
+
+## chickpea_couscous | Spiced chickpea couscous | Cous cous di ceci e verdure | lunch,dinner | 12 | 15 | 1 | legume
+i: couscous 75, chickpeas 150, zucchini 120, red_pepper 100, olive_oil 14, cumin 1, paprika 1, lemon 10, mint 3
+s: Sauté the vegetables in the oil with the spices for 10 minutes. / Add the chickpeas to warm through. / Soak the couscous in 100 ml boiling water for 5 minutes. / Combine with lemon and mint.
+p: Sauté the vegetables and chickpeas | 10 | 3 | y | Soak the couscous on the day
+
+## frittata_veg | Courgette frittata with bread and salad | Frittata di zucchine | dinner,lunch | 10 | 15 | 1 | protein_rich
+i: egg 150, zucchini 200, onion 30, parmesan 10, olive_oil 10, bread 80, romaine 80
+s: Soften the courgette and onion in the oil. / Pour in the beaten eggs and Parmigiano and cook gently until set through. / Serve with the bread and salad.
+p: Bake the frittata and chill in portions | 10 | 2 | n | Dress the salad on the day
+
+## parmigiana_light | Baked aubergine parmigiana | Parmigiana al forno | dinner,lunch | 15 | 40 | 2 |
+i: aubergine 300, tomato_passata 200, mozzarella 80, parmesan 15, olive_oil 10, basil 5, bread 80
+s: Slice the aubergine, brush with oil and bake at 200 °C for 20 minutes. / Layer with tomato, mozzarella, Parmigiano and basil. / Bake for 20 minutes until bubbling. / Rest, then serve with bread.
+p: Assemble and bake the parmigiana | 15 | 3 | y |
+
+## pork_apple | Pork tenderloin, sweet potato and cabbage | Filetto di maiale, patata dolce e verza | dinner,lunch | 12 | 30 | 2 | protein_rich
+i: pork 160, sweet_potato 300, cabbage 150, apple 90, olive_oil 14, mustard 6
+s: Roast the diced sweet potato at 200 °C for 25 minutes. / Sear the pork, then roast for 12-15 minutes to at least 63 °C and rest it. / Sauté the cabbage and apple in the oil. / Slice and serve with the mustard.
+
+## prawn_linguine | Linguine with prawns and tomato | Linguine ai gamberi | dinner,lunch | 10 | 14 | 3 | carb_rich,fish
+i: pasta 90, prawns 160, tomato 200, garlic 3, chili 2, olive_oil 14, parsley 5
+s: Boil the pasta until al dente. / Cook the garlic, chilli and tomatoes in the oil for 6 minutes. / Add the prawns for 3 minutes until pink and opaque. / Toss with the pasta and parsley.
+
+## sardine_pasta | Pasta with sardines, fennel and raisins | Pasta con le sarde | dinner,lunch | 10 | 20 | 1 | carb_rich,fish
+i: pasta 85, sardines 70, fennel 150, onion 40, raisins 12, pine_nuts 8, olive_oil 6
+s: Soften the sliced fennel and onion in the oil for 12 minutes. / Add the raisins, pine nuts and sardines, breaking them up. / Toss with the boiled pasta and a little cooking water.
+
+## sea_bass_veg | Sea bass with roasted vegetables | Branzino con verdure al forno | dinner,lunch | 12 | 30 | 3 | protein_rich,fish
+i: sea_bass 170, potato 300, zucchini 120, red_pepper 100, olive_oil 16, lemon 10, oregano 1
+s: Roast the chopped vegetables with the oil and oregano at 200 °C for 20 minutes. / Add the fish and roast for 10 minutes until it flakes. / Finish with lemon.
+
+## tofu_rice | Sesame tofu with rice and broccoli | Tofu al sesamo con riso e broccoli | dinner,lunch | 10 | 20 | 2 | protein_rich,carb_rich
+i: tofu 170, rice 80, broccoli 180, tamari 12, sesame 8, olive_oil 10, ginger 4, carrot 60
+s: Simmer the rice. / Press and cube the tofu, then fry in the oil until golden. / Add the broccoli, carrot and ginger with a splash of water for 5 minutes. / Stir in the tamari and sesame.
+
+## tempeh_quinoa | Tempeh and quinoa bowl | Bowl di quinoa e tempeh | lunch,dinner | 10 | 18 | 3 | protein_rich
+i: tempeh 120, quinoa 75, spinach 80, carrot 80, avocado 50, lemon 10, olive_oil 8
+s: Rinse and simmer the quinoa for 15 minutes. / Pan-fry the sliced tempeh in the oil until golden. / Serve with spinach, grated carrot and avocado, dressed with lemon.
+p: Cook the quinoa and fry the tempeh | 10 | 3 | y | Slice the avocado on the day
+
+## quinoa_lentil | Quinoa, lentil and roast pepper salad | Quinoa, lenticchie e peperoni | lunch,dinner | 12 | 25 | 2 | legume
+i: quinoa 65, lentils 55, red_pepper 150, tomato 100, parsley 5, olive_oil 15, lemon 12
+s: Simmer the lentils for 22 minutes and the quinoa for 15 minutes; drain. / Roast or pan-char the pepper. / Combine with tomato, parsley, oil and lemon.
+p: Cook the quinoa and lentils, roast the peppers | 10 | 3 | y | Dress with lemon and herbs on the day
+
+## bean_chili_rice | Bean chilli with rice | Riso e fagioli rossi piccanti | dinner,lunch | 10 | 25 | 1 | legume,carb_rich
+i: kidney_beans 170, rice 75, tomato_passata 180, red_pepper 100, onion 50, olive_oil 13, cumin 1, paprika 1
+s: Soften the onion and pepper in the oil with the spices. / Add the tomato and beans and simmer for 15 minutes. / Serve over the boiled rice.
+p: Simmer the bean chilli | 10 | 3 | y | Cook the rice on the day
+
+## polenta_beans | Polenta with beans and kale | Polenta, fagioli e cavolo nero | dinner,lunch | 10 | 25 | 1 | legume
+i: polenta 80, white_beans 180, kale 100, garlic 3, tomato_passata 100, olive_oil 15, rosemary 1
+s: Whisk the polenta into 380 ml simmering water and stir for 20 minutes. / Soften the garlic and rosemary in the oil, add the kale, tomato and beans, and cook for 12 minutes. / Spoon over the polenta.
+p: Cook the beans and kale | 8 | 3 | y | Make the polenta on the day
+
+## gf_pasta_pesto | Corn fusilli with courgette and peas | Fusilli di mais, zucchine e piselli | lunch,dinner | 8 | 12 | 2 | carb_rich
+i: pasta_gf 90, zucchini 180, peas 120, olive_oil 15, basil 6, garlic 2, pumpkin_seeds 10
+s: Boil the pasta, adding the peas for the last 3 minutes. / Sauté the courgette and garlic in half the oil. / Blend the basil, seeds and remaining oil with a little pasta water. / Toss together.
+
+## lentil_ragu_gf | Lentil ragù with corn pasta | Ragù di lenticchie | dinner,lunch | 10 | 30 | 1 | legume,carb_rich
+i: pasta_gf 75, lentils 55, tomato_passata 180, carrot 60, onion 40, olive_oil 13, oregano 1, spinach 60
+s: Soften the carrot and onion in the oil. / Add the lentils, tomato, oregano and 250 ml water; simmer for 25 minutes until tender. / Wilt in the spinach. / Toss with the boiled pasta.
+p: Simmer the lentil ragù | 10 | 3 | y | Boil the pasta on the day
+
+## potato_chickpea_traybake | Potato, chickpea and pepper traybake | Teglia di patate, ceci e peperoni | dinner,lunch | 10 | 35 | 1 | legume
+i: potato 320, chickpeas 170, red_pepper 120, onion 50, olive_oil 16, paprika 1, rosemary 2, rocket 40
+s: Toss the diced potatoes, pepper and onion with the oil, paprika and rosemary. / Roast at 210 °C for 20 minutes. / Add the chickpeas and roast for 15 minutes more. / Serve with rocket.
+p: Roast the whole tray | 10 | 3 | n | Add the rocket on the day
+
+## chicken_potato_tray | Rosemary chicken and potato traybake | Pollo e patate al rosmarino | dinner,lunch | 10 | 35 | 2 | protein_rich
+i: chicken 170, potato 320, carrot 100, green_beans 100, olive_oil 16, rosemary 2, garlic 3
+s: Toss the potatoes and carrots with oil, garlic and rosemary and roast at 200 °C for 15 minutes. / Add the chicken and roast for 18-20 minutes to 74 °C inside. / Steam the beans and serve.
+
+## barley_salad | Barley, feta and pepper salad | Insalata d'orzo, feta e peperoni | lunch | 12 | 30 | 2 |
+i: barley 80, feta 60, red_pepper 120, cucumber 100, olives 20, olive_oil 9, mint 3, chickpeas 60
+s: Simmer the barley for 30 minutes, then drain and cool. / Dice the vegetables and crumble the feta. / Combine with the chickpeas, olives, mint and oil.
+p: Cook the barley | 4 | 3 | y | Add vegetables, feta and mint on the day
+
+## turkey_piadina | Turkey, avocado and salad sandwich | Panino integrale con tacchino | lunch | 10 | 8 | 2 | protein_rich
+i: bread_wholemeal 120, turkey 120, avocado 60, tomato 100, romaine 40, olive_oil 5, mustard 5
+s: Pan-cook the thin turkey slices in the oil until cooked through. / Mash the avocado onto the bread with the mustard. / Fill with turkey, tomato and lettuce.
+p: Cook and slice the turkey | 8 | 3 | y | Assemble on the day
+
+## egg_potato_salad | Egg, potato and green bean salad | Insalata di patate, uova e fagiolini | lunch,dinner | 10 | 20 | 1 |
+i: egg 100, potato 300, green_beans 150, olives 25, tomato 100, olive_oil 14, wine_vinegar 8
+s: Boil the potatoes for 15 minutes, adding the beans for the last 5. / Hard-boil the eggs for 9 minutes. / Toss the vegetables with oil and vinegar and top with the eggs.
+p: Boil the potatoes, beans and eggs | 8 | 2 | n | Dress on the day
+
+## fish_cous | Squid and pea stew | Calamari e piselli in umido | dinner,lunch | 10 | 30 | 2 | fish,protein_rich
+i: squid 180, peas 150, tomato_passata 150, onion 40, olive_oil 13, bread 80, parsley 5
+s: Soften the onion in the oil. / Add the squid and tomato and simmer gently for 25 minutes until tender. / Add the peas for the last 6 minutes. / Serve with parsley and bread.
+p: Cook the stew | 10 | 2 | y |
+
+## cauli_curry | Cauliflower and chickpea coconut curry | Curry di cavolfiore e ceci | dinner,lunch | 10 | 22 | 2 | legume
+i: cauliflower 200, chickpeas 130, coconut_milk 70, rice 70, tomato_passata 100, onion 40, ginger 4, turmeric 1, cumin 1, olive_oil 6
+s: Soften the onion and ginger in the oil with the spices. / Add the cauliflower, tomato, coconut milk and 100 ml water; simmer for 15 minutes. / Add the chickpeas. / Serve with boiled rice.
+p: Cook the curry | 10 | 3 | y | Cook the rice on the day
+
+## ricotta_spinach_pasta | Wholewheat pasta with spinach and ricotta | Pasta integrale ricotta e spinaci | lunch,dinner | 6 | 14 | 1 | carb_rich
+i: pasta_wholewheat 90, spinach 150, ricotta 120, parmesan 12, olive_oil 9, walnuts 8, lemon 5
+s: Boil the pasta until al dente. / Wilt the spinach in the oil. / Loosen the ricotta with pasta water and lemon. / Toss together and finish with walnuts and Parmigiano.
+
+## cabbage_buckwheat | Buckwheat with cabbage, potato and cheese | Grano saraceno alla valtellinese | dinner | 12 | 25 | 1 |
+i: buckwheat 70, cabbage 180, potato 150, mozzarella 50, parmesan 15, garlic 3, olive_oil 9
+s: Boil the potatoes and buckwheat for 12 minutes, adding the cabbage for the last 5; drain. / Warm the garlic in the oil. / Fold everything together with the cheeses until melted.

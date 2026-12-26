@@ -1,0 +1,8 @@
+*
+!pyproject.toml
+!docker-entrypoint.sh
+!alembic.ini
+!migrations
+!app
+**/__pycache__
+**/*.pyc

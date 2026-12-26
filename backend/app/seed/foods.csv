@@ -1,0 +1,139 @@
+key|name|name_it|category|fdc_id|allergens|tags|contains|sub_group|color|unit|aliases
+pasta|Durum wheat pasta|Pasta di semola|grains|168927|gluten|wheat;pasta||pasta|#e8c874||spaghetti;penne;fusilli;rigatoni;linguine;tagliatelle;farfalle;macaroni;penne rigate;fettuccine
+pasta_wholewheat|Wholewheat pasta|Pasta integrale|grains|@pasta whole-wheat dry|gluten|wheat;pasta||pasta|#b98a55||whole wheat pasta;wholemeal pasta
+pasta_gf|Gluten-free corn pasta|Pasta di mais senza glutine|grains|168899||pasta;corn;maize|sweetcorn|pasta|#f0c84a||corn pasta
+rice|Carnaroli-style rice|Riso|grains|169760||rice||grain|#f2ecdb||arborio rice;risotto rice;white rice;carnaroli
+rice_brown|Brown rice|Riso integrale|grains|169703||rice||grain|#c9a877||
+barley|Pearl barley|Orzo perlato|grains|170284|gluten|barley||grain|#d6bd8f||
+farro|Farro (spelt)|Farro|grains|169745|gluten|wheat;spelt||grain|#b7905c||spelt
+oats|Rolled oats|Fiocchi d'avena|grains|@cereals oats regular quick not fortified dry|gluten|oats||cereal|#dcc7a0||porridge oats;oatmeal
+polenta|Polenta cornmeal|Farina di mais per polenta|grains|169697||corn;maize|sweetcorn|grain|#f1c232||cornmeal
+couscous|Couscous|Cous cous|grains|169699|gluten|wheat||grain|#e9cf8e||
+quinoa|Quinoa|Quinoa|grains|168874||quinoa||grain|#e2d3ae||
+buckwheat|Buckwheat groats|Grano saraceno|grains|170685||buckwheat||grain|#a97f56||
+bread_wholemeal|Wholemeal bread|Pane integrale|grains|172688|gluten|wheat;bread||bread|#a8713f|slice:40|whole wheat bread;wholemeal bread;brown bread
+bread|Rustic Italian bread|Pane casereccio|grains|174913|gluten|wheat;bread||bread|#d9a765|slice:40|italian bread;ciabatta;crusty bread
+bread_gf|Gluten-free bread|Pane senza glutine|grains|174101|eggs|bread|egg|bread|#dfc08c|slice:35|
+rice_cakes|Brown rice cakes|Gallette di riso|grains|@snacks rice cakes brown rice plain|sesame|rice||bread|#e4d4b2|cake:9|
+flour|Plain wheat flour|Farina 00|grains|169761|gluten|wheat||flour|#f4eee0||all purpose flour;plain flour;all-purpose flour
+potato|Potatoes|Patate|vegetables|170026||potato;nightshade||starchy_veg|#e3c878|medium potato:170|potato;new potatoes;baby potatoes
+sweet_potato|Sweet potato|Patata dolce|vegetables|168482||||starchy_veg|#e0763a||sweet potatoes
+chicken|Chicken breast|Petto di pollo|protein|171077||meat;poultry;chicken||lean_meat|#e6b98f||chicken breast;chicken breasts;chicken
+turkey|Turkey breast|Fesa di tacchino|protein|171098||meat;poultry;turkey||lean_meat|#dfae8b||turkey breast
+beef_mince|Lean beef mince|Macinato magro di manzo|protein|171790||meat;red_meat;beef||red_meat|#8d4a35||lean minced beef;minced beef;ground beef;beef mince
+beef|Beef sirloin, lean|Controfiletto di manzo|protein|171804||meat;red_meat;beef||red_meat|#9b4a3a||sirloin steak;beef;beef fillet
+pork|Pork tenderloin|Filetto di maiale|protein|168249||meat;red_meat;pork||red_meat|#d99a84||pork fillet;pork
+egg|Eggs|Uova|protein|171287|eggs|egg||egg|#f3b63f|egg:50|egg;eggs;egg yolks
+salmon|Salmon fillet|Filetto di salmone|protein|175167|fish|fish;oily_fish;salmon||oily_fish|#ee8a63||salmon
+cod|Cod fillet|Filetto di merluzzo|protein|171955|fish|fish;white_fish||white_fish|#f1ebe0||white fish;white fish fillets;merluzzo
+sea_bass|Sea bass fillet|Filetto di branzino|protein|175142|fish|fish;white_fish||white_fish|#e4dcd0||seabass;branzino
+tuna|Tuna in water, drained|Tonno al naturale|protein|173709|fish|fish;tuna||canned_fish|#d8a58c||canned tuna;tuna fish
+sardines|Sardines, drained|Sardine sgocciolate|protein|175139|fish|fish;oily_fish||canned_fish|#8fa0a8||
+anchovy|Anchovy fillets|Filetti di acciuga|protein|174183|fish|fish;oily_fish||canned_fish|#7f5b49|fillet:4|anchovies;anchovy fillet
+prawns|Prawns|Gamberi|protein|174210|crustaceans|fish;shellfish;seafood;shrimp||shellfish|#f09a76||shrimp;king prawns;raw king prawns
+squid|Squid|Calamari|protein|174223|molluscs|fish;shellfish;seafood||shellfish|#ecd9d5||calamari
+tofu|Firm tofu|Tofu compatto|protein|172475|soy|soy;soya||plant_protein|#f3ead2||
+tempeh|Tempeh|Tempeh|protein|174272|soy|soy;soya||plant_protein|#cbb083||
+edamame|Edamame beans|Edamame|vegetables|168410|soy|soy;soya;legumes;beans||legume|#7fb24f||
+greek_yogurt|Greek yogurt|Yogurt greco|dairy|170903|milk|dairy;yogurt||yogurt|#f7f4ec||yoghurt;yogurt;natural yoghurt
+soy_yogurt|Plain soy yogurt|Yogurt di soia bianco|dairy|175227|soy|soy;soya||yogurt|#f3ecd9||
+milk|Semi-skimmed milk|Latte parzialmente scremato|dairy|171267|milk|dairy;milk||milk|#fbf9f3||milk;semi-skimmed milk
+soy_milk|Unsweetened soy drink|Bevanda di soia|dairy|175215|soy|soy;soya||milk|#efe6cf||soya milk
+almond_milk|Unsweetened almond drink|Bevanda di mandorla|dairy|174832|nuts|nuts;almond|almonds|milk|#efe5d6||almond milk
+kefir|Plain kefir|Kefir bianco|dairy|170904|milk|dairy;kefir||yogurt|#f6f2e8||
+parmesan|Parmigiano Reggiano|Parmigiano Reggiano|dairy|170848|milk|dairy;cheese;animal_rennet||hard_cheese|#efcf7a||parmesan;parmesan cheese;parmigiano-reggiano;parmigiano;grana padano;pecorino
+mozzarella|Mozzarella|Mozzarella|dairy|170845|milk|dairy;cheese||soft_cheese|#faf6ea||mozzarella balls
+ricotta|Ricotta|Ricotta|dairy|171248|milk|dairy;cheese||soft_cheese|#f8f3e6||
+feta|Feta|Feta|dairy|173420|milk|dairy;cheese||soft_cheese|#f7f3e9||
+cottage_cheese|Cottage cheese|Fiocchi di latte|dairy|172182|milk|dairy;cheese||soft_cheese|#f7f2e4||
+chickpeas|Chickpeas, cooked|Ceci in scatola|other|173801||legumes;beans||legume|#dcb36c||chick peas;canned chickpeas;garbanzo beans
+lentils|Dried lentils|Lenticchie secche|other|172420||legumes||legume|#7d5f3c||green lentils;brown lentils;puy lentils
+white_beans|Cannellini beans, canned|Fagioli cannellini|other|175204||legumes;beans||legume|#efe3c8||cannellini beans;white beans
+kidney_beans|Red kidney beans, drained|Fagioli rossi|other|174285||legumes;beans||legume|#8e2f2b||kidney beans;borlotti beans
+peas|Peas|Piselli|vegetables|170016||legumes||legume|#76a83e||peas;frozen peas
+hummus|Hummus|Hummus di ceci|other|174289|sesame|legumes|chickpeas;tahini;garlic;lemon;olive_oil|spread|#dec08f||
+tomato|Tomatoes|Pomodori|vegetables|170457||tomato;nightshade||salad_veg|#d8402f|medium tomato:120|cherry tomatoes;plum tomatoes;tomato;vine tomatoes
+tomato_passata|Crushed tomatoes|Polpa di pomodoro|other|170501||tomato;nightshade||tomato_sauce|#c4321f||chopped tomatoes;passata;tinned tomatoes;canned tomatoes
+tomato_paste|Tomato paste|Concentrato di pomodoro|other|170459||tomato;nightshade||tomato_sauce|#a92717||tomato puree
+zucchini|Courgettes|Zucchine|vegetables|169291||||soft_veg|#6f9a45||courgette;zucchini;courgettes
+aubergine|Aubergine|Melanzane|vegetables|169228||nightshade||soft_veg|#4b2f4f||eggplant;egg plants
+red_pepper|Red pepper|Peperoni rossi|vegetables|170108||nightshade;peppers||soft_veg|#c9301f||red peppers;bell pepper;red pepper
+spinach|Spinach|Spinaci|vegetables|168462||leafy||leafy_veg|#3f7a35||baby spinach
+broccoli|Broccoli|Broccoli|vegetables|170379||brassica||brassica|#4d8a3a||
+cauliflower|Cauliflower|Cavolfiore|vegetables|169986||brassica||brassica|#efe8d3||
+carrot|Carrots|Carote|vegetables|170393||||root_veg|#e67a2a|carrot:61|carrots;carrot
+celery|Celery|Sedano|vegetables|169988|celery|||aromatic|#a9c56c||
+onion|Onions|Cipolle|vegetables|170000||onion;allium||aromatic|#e8d3b8|onion:110|onion;red onions;red onion;onions
+garlic|Garlic|Aglio|vegetables|169230||allium||aromatic|#f0e8d4|clove:3|garlic clove;garlic cloves;minced garlic
+leek|Leeks|Porri|vegetables|169246||allium||aromatic|#b4cf87||leek
+romaine|Romaine lettuce|Lattuga romana|vegetables|169247||leafy||leafy_veg|#8bb84f||lettuce
+rocket|Rocket|Rucola|vegetables|169387||leafy||leafy_veg|#5a8d35||arugula
+cucumber|Cucumber|Cetrioli|vegetables|168409||||salad_veg|#8fbf6b||
+mushrooms|Mushrooms|Funghi champignon|vegetables|169251||mushroom||soft_veg|#c9b39a||mushroom;chestnut mushroom;chestnut mushrooms
+kale|Cavolo nero (kale)|Cavolo nero|vegetables|168421||leafy;brassica||leafy_veg|#2f5b3a||
+fennel|Fennel|Finocchio|vegetables|169385||||salad_veg|#e3ebcf||
+green_beans|Green beans|Fagiolini|vegetables|169961||beans||soft_veg|#6a9a3c||
+cabbage|Savoy cabbage|Verza|vegetables|170388||leafy;brassica||brassica|#9bbd6a||
+asparagus|Asparagus|Asparagi|vegetables|168389||||soft_veg|#7fa14a||
+butternut|Butternut squash|Zucca|vegetables|169295||||starchy_veg|#e8953a||squash;pumpkin
+beetroot|Beetroot|Barbabietola|vegetables|169145||||root_veg|#7f1f46||
+radicchio|Radicchio|Radicchio|vegetables|168564||leafy||leafy_veg|#7b2340||
+olives|Black olives|Olive nere|other|169094||||condiment|#3d3436||black olives
+capers|Capers|Capperi|other|172238||||condiment|#7d8b4a||
+avocado|Avocado|Avocado|fruit|171705||||avocado|#9fbf5a||
+banana|Banana|Banane|fruit|173944||||fruit|#f2d35b|banana:118|bananas
+apple|Apple|Mele|fruit|171688||||fruit|#c9443b|apple:182|apples
+orange|Orange|Arance|fruit|169097||citrus||fruit|#f08c2a|orange:131|
+strawberries|Strawberries|Fragole|fruit|167762||berries||berry|#d6303b||
+blueberries|Blueberries|Mirtilli|fruit|171711||berries||berry|#4a5a94||
+pear|Pear|Pere|fruit|169118||||fruit|#c9c25a|pear:178|pears
+peach|Peach|Pesche|fruit|169928||||fruit|#f2a35e|peach:150|peaches
+kiwi|Kiwi|Kiwi|fruit|168153||||fruit|#93ac3d|kiwi:69|
+grapes|Grapes|Uva|fruit|174683||||fruit|#7d3a5c||
+lemon|Lemon juice|Succo di limone|fruit|167747||citrus||citrus|#f4dc4e||lemon juice;lemon;lemons
+raspberries|Raspberries|Lamponi|fruit|167755||berries||berry|#c72f57||
+mandarin|Mandarins|Mandarini|fruit|169105||citrus||fruit|#ef8a24|mandarin:88|
+figs_dried|Dried figs|Fichi secchi|fruit|174665|sulphites|dried_fruit||dried_fruit|#8c5a3a||
+dates|Dates|Datteri|fruit|168191||dried_fruit||dried_fruit|#6d3b22|date:24|
+raisins|Raisins|Uvetta|fruit|@raisins dark seedless|sulphites|dried_fruit|grapes|dried_fruit|#5b3227||sultanas
+apricots_dried|Dried apricots|Albicocche secche|fruit|173941|sulphites|dried_fruit||dried_fruit|#e08a35||
+almonds|Almonds|Mandorle|other|170567|nuts|nuts;almond||nuts|#b9794a||
+walnuts|Walnuts|Noci|other|170187|nuts|nuts;walnut||nuts|#a87b4e||
+hazelnuts|Hazelnuts|Nocciole|other|170581|nuts|nuts;hazelnut||nuts|#a4693a||
+pine_nuts|Pine nuts|Pinoli|other|170591|nuts|nuts;seeds||nuts|#ead7a9||
+pistachios|Pistachios|Pistacchi|other|170184|nuts|nuts;pistachio||nuts|#9fae55||
+peanut_butter|Peanut butter|Burro di arachidi|other|172470|peanuts|peanut;legumes|peanuts|spread|#b77a3d||
+almond_butter|Almond butter|Crema di mandorle|other|168588|nuts|nuts;almond|almonds|spread|#a9764a||
+pumpkin_seeds|Pumpkin seeds|Semi di zucca|other|170556||seeds||seeds|#6f8a4a||
+sunflower_seeds|Sunflower seeds|Semi di girasole|other|170562||seeds||seeds|#a39a86||
+chia|Chia seeds|Semi di chia|other|170554||seeds||seeds|#5d5753||
+flaxseed|Ground flaxseed|Semi di lino|other|169414||seeds||seeds|#8a5a34||
+sesame|Sesame seeds|Semi di sesamo|other|170150|sesame|seeds||seeds|#e6d6ad||
+tahini|Tahini|Tahina|other|168604|sesame|seeds|sesame|spread|#d0b27c||
+olive_oil|Extra virgin olive oil|Olio extravergine d'oliva|other|171413|||olives|oil|#b7a52b|tbsp:13.5|olive oil;extra virgin olive oil
+honey|Honey|Miele|other|169640||honey||sweetener|#e0a030||
+maple_syrup|Maple syrup|Sciroppo d'acero|other|169661||||sweetener|#a85c20||
+jam|Fruit preserve|Confettura di frutta|other|169641|sulphites||strawberries|sweetener|#a92a3c||jam
+dark_chocolate|Dark chocolate 70%+|Cioccolato fondente|other|170273|milk;soy;nuts|chocolate;dairy|cocoa|chocolate|#3f2418||
+cocoa|Unsweetened cocoa|Cacao amaro|other|169593||chocolate||chocolate|#4a2a1c||cocoa powder
+balsamic|Balsamic vinegar|Aceto balsamico|other|172241|sulphites|vinegar|grapes|vinegar|#3a1d1a||balsamic vinegar
+wine_vinegar|Red wine vinegar|Aceto di vino rosso|other|172240|sulphites|vinegar|grapes|vinegar|#7d2b32||red wine vinegar
+mustard|Mustard|Senape|other|172234|mustard|mustard||condiment|#d9a526||dijon mustard
+tamari|Tamari soy sauce|Salsa tamari|other|174278|soy|soy;soya||condiment|#3b2318||
+soy_sauce|Soy sauce|Salsa di soia|other|174277|soy;gluten|soy;soya;wheat||condiment|#33201a||
+stock|Vegetable stock|Brodo vegetale|other|171583|celery;gluten;soy|celery|celery;carrot;onion;tomato|stock|#d9a950||vegetable stock;vegetable broth
+basil|Fresh basil|Basilico|vegetables|172232||herbs||herb|#3f8a3c||basil;basil leaves
+parsley|Fresh parsley|Prezzemolo|vegetables|170416||herbs||herb|#4a8f3f||parsley
+rosemary|Fresh rosemary|Rosmarino|vegetables|173473||herbs||herb|#5b7a5a||rosemary
+mint|Fresh mint|Menta|vegetables|173475||herbs||herb|#58a368||mint
+oregano|Dried oregano|Origano|other|171328||herbs||spice|#7a8450||oregano;italian seasoning
+cinnamon|Cinnamon|Cannella|other|171320||||spice|#9a5a2c||
+black_pepper|Black pepper|Pepe nero|other|170931||||spice|#3b3733||pepper
+paprika|Sweet paprika|Paprika dolce|other|171329||nightshade;peppers||spice|#b7391f||
+cumin|Cumin|Cumino|other|170923||||spice|#9b7440||
+turmeric|Turmeric|Curcuma|other|172231||||spice|#dc9a1c||
+chili|Fresh chilli|Peperoncino|vegetables|170106||nightshade;peppers||spice|#c4281c||red chilli;red chilli flakes;chilli
+ginger|Fresh ginger|Zenzero|vegetables|169231||||spice|#d8b777||ginger
+salt|Salt|Sale|other|173468||||salt|#eeeeee||salt;sea salt;kosher salt
+coconut_milk|Coconut milk, canned|Latte di cocco|other|170173||coconut||cream|#f7f4ee||coconut milk
+sweetcorn|Sweetcorn|Mais dolce|vegetables|@corn sweet yellow frozen kernels cut off cob unprepared||corn;maize||soft_veg|#f2c53d||corn

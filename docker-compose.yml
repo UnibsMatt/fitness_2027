@@ -1,0 +1,78 @@
+name: fiveplate
+
+x-service: &service
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  postgres:
+    <<: *service
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: fiveplate
+      POSTGRES_DB: fiveplate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      # Over TCP, because the temporary server used for first-time setup only listens on the socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "fiveplate", "-d", "fiveplate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 1s
+
+  backend:
+    <<: *service
+    build: ./backend
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg://fiveplate:${POSTGRES_PASSWORD}@postgres:5432/fiveplate
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (see .env.example)}
+      APP_URL: ${APP_URL:-http://localhost:${HTTP_PORT:-8080}}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-15}
+      REFRESH_TOKEN_DAYS: ${REFRESH_TOKEN_DAYS:-30}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      BACKGROUND_SYNC: ${BACKGROUND_SYNC:-true}
+      USDA_API_KEY: ${USDA_API_KEY:-}
+      THEMEALDB_API_KEY: ${THEMEALDB_API_KEY:-1}
+      EXTERNAL_USER_AGENT: ${EXTERNAL_USER_AGENT:-FiveplateFitness/1.0}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    networks: [database, web]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  frontend:
+    <<: *service
+    build: ./frontend
+    networks: [web]
+
+  nginx:
+    <<: *service
+    build: ./nginx
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    networks: [web]
+    depends_on:
+      backend: { condition: service_healthy }
+      frontend: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+
+networks:
+  # No route to the internet or the host. The backend is also on `web` because it calls the food APIs.
+  database:
+    internal: true
+  web:

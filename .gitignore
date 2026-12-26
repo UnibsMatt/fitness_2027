@@ -1,0 +1,30 @@
+# Secrets and backups
+.env
+.env.*
+!.env.example
+backups/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Node
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+frontend/.foundation-ready
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

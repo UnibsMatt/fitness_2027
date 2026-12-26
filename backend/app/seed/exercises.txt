@@ -1,0 +1,242 @@
+# key | name | pattern | muscles | equipment (all required; a/b = either) | level 1-3 | load kind | unit | rest s
+# d: description · t: technique steps · c: caution
+goblet_squat | Goblet squat | squat | quads, glutes, core | dumbbells/kettlebell | 1 | dumbbell | reps | 90
+d: A squat with one weight held at the chest, which keeps the torso upright and teaches good depth.
+t: Hold the weight close to your chest. / Sit down between your hips with heels flat. / Stand up by pushing the floor away.
+c: Stop at the depth where your heels stay down and your back stays neutral.
+back_squat | Barbell back squat | squat | quads, glutes, back | barbell+rack | 2 | barbell | reps | 150
+d: The classic barbell squat for whole-leg strength.
+t: Set the bar across your upper back and brace. / Break at hips and knees together. / Drive up with knees tracking over your toes.
+c: Set the safety bars at the bottom of your range every time.
+leg_press | Leg press | squat | quads, glutes | machines | 1 | machine | reps | 120
+d: A supported leg push that lets you train hard without balancing a bar.
+t: Place your feet hip-width on the platform. / Lower until your hips are about to lift. / Press through the whole foot without locking your knees hard.
+c: Keep your lower back on the pad throughout.
+bodyweight_squat | Tempo bodyweight squat | squat | quads, glutes | none | 1 | bodyweight | reps | 60
+d: A slow squat that builds control and confidence.
+t: Take three seconds to lower. / Pause for one second. / Stand tall and squeeze your glutes.
+c: Hold a door frame for balance if you need to.
+box_squat | Dumbbell box squat | squat | quads, glutes | dumbbells+bench | 1 | dumbbell | reps | 90
+d: Squatting to a bench gives you a consistent depth target.
+t: Hold dumbbells at your sides. / Sit back until you lightly touch the bench. / Stand without rocking.
+c: Touch the bench, do not drop onto it.
+split_squat | Dumbbell split squat | lunge | quads, glutes | dumbbells | 1 | dumbbell | reps | 75
+d: A static lunge that trains each leg on its own.
+t: Take a long stance and stay on the ball of the back foot. / Lower straight down. / Push up through the front heel.
+c: Shorten the range if the front knee is uncomfortable.
+reverse_lunge | Reverse lunge | lunge | quads, glutes, balance | none | 1 | bodyweight | reps | 60
+d: Stepping backwards is gentler on the knees than lunging forwards.
+t: Step back and lower under control. / Keep most weight on the front foot. / Push back to standing.
+c: Hold on to something steady until balance improves.
+step_up | Dumbbell step-up | lunge | quads, glutes | dumbbells+bench | 1 | dumbbell | reps | 75
+d: Climbing onto a stable box, one leg at a time.
+t: Put the whole foot on the bench. / Lean slightly forward and stand up. / Lower slowly.
+c: Check the bench cannot slide.
+bulgarian_split | Bulgarian split squat | lunge | quads, glutes | dumbbells+bench | 2 | dumbbell | reps | 90
+d: A split squat with the rear foot raised for more range.
+t: Rest your back foot on the bench. / Lower the back knee towards the floor. / Drive up through the front foot.
+c: Learn it without weight first.
+romanian_deadlift | Romanian deadlift | hinge | hamstrings, glutes, back | barbell | 2 | barbell | reps | 120
+d: A hip hinge that strengthens the back of the legs.
+t: Unlock your knees and push your hips back. / Keep the bar against your thighs. / Stand up when you feel a hamstring stretch.
+c: Your back position should not change during the set.
+db_rdl | Dumbbell Romanian deadlift | hinge | hamstrings, glutes | dumbbells | 1 | dumbbell | reps | 90
+d: The hinge pattern with dumbbells, easy to learn and load.
+t: Hold the dumbbells in front of your thighs. / Push your hips back with soft knees. / Squeeze your glutes to stand.
+c: Stop lowering when your back starts to round.
+kb_deadlift | Kettlebell deadlift | hinge | glutes, hamstrings, back | kettlebell | 1 | dumbbell | reps | 90
+d: A deadlift from the floor with the weight between your feet.
+t: Stand over the kettlebell. / Hinge, grip and take the slack out. / Stand tall without leaning back.
+c: Raise the weight on a step if you cannot reach it with a flat back.
+glute_bridge | Glute bridge | hinge | glutes, hamstrings | none | 1 | bodyweight | reps | 60
+d: A floor-based hip extension.
+t: Lie down with knees bent. / Push through your heels to lift the hips. / Hold for two seconds at the top.
+c: Finish with your glutes, not your lower back.
+hip_thrust | Barbell hip thrust | hinge | glutes | barbell+bench | 2 | barbell | reps | 120
+d: A loaded hip extension with the shoulders on a bench.
+t: Set your shoulder blades on the bench and pad the bar. / Drive your hips up until level. / Lower under control.
+c: Keep your ribs down at the top.
+leg_curl | Seated leg curl | knee_flexion | hamstrings | machines | 1 | machine | reps | 75
+d: Isolates the hamstrings.
+t: Line up your knee with the pivot. / Curl smoothly. / Return over three seconds.
+c: Use a range that is comfortable for your knees.
+band_leg_curl | Band leg curl | knee_flexion | hamstrings | bands | 1 | band | reps | 60
+d: A hamstring curl against a resistance band.
+t: Anchor the band low and loop it around your ankles. / Curl your heels towards you. / Return slowly.
+c: Check the band for wear before each session.
+slider_curl | Towel slide leg curl | knee_flexion | hamstrings, glutes | none | 2 | bodyweight | reps | 75
+d: A floor hamstring curl using a towel on a smooth surface.
+t: Bridge up with heels on the towel. / Slide your feet away slowly. / Pull them back with your hips high.
+c: Only slide out as far as you can control.
+calf_raise | Standing calf raise | calves | calves | none | 1 | bodyweight | reps | 45
+d: Builds the calves and ankle stability.
+t: Stand on the edge of a step. / Rise onto your toes. / Lower for three seconds.
+c: Hold a rail for balance.
+bench_press | Barbell bench press | push_h | chest, shoulders, triceps | barbell+bench+rack | 2 | barbell | reps | 150
+d: The barbell press for upper-body strength.
+t: Set your shoulder blades back and down. / Lower to mid-chest. / Press up over your shoulders.
+c: Use a spotter or safety arms.
+db_bench | Dumbbell bench press | push_h | chest, shoulders, triceps | dumbbells+bench | 1 | dumbbell | reps | 90
+d: A chest press where each arm works on its own.
+t: Start with dumbbells over your shoulders. / Lower with elbows at about 45 degrees. / Press up without clashing them.
+c: Ask for help getting heavier dumbbells into place.
+push_up | Push-up | push_h | chest, triceps, core | none | 1 | bodyweight | reps | 60
+d: A full-body press you can scale anywhere.
+t: Make a straight line from head to heels. / Lower your chest between your hands. / Push the floor away.
+c: Raise your hands on a bench if your hips sag.
+chest_press_machine | Machine chest press | push_h | chest, triceps | machines | 1 | machine | reps | 90
+d: A guided press that is easy to set up.
+t: Set the handles at mid-chest height. / Press without shrugging. / Return slowly.
+c: Adjust the seat before adding load.
+floor_press | Dumbbell floor press | push_h | chest, triceps | dumbbells | 1 | dumbbell | reps | 90
+d: A shoulder-friendly press lying on the floor.
+t: Lie down with knees bent. / Lower until your upper arms touch the floor. / Pause, then press.
+c: Let your arms settle on the floor gently.
+band_chest_press | Band chest press | push_h | chest, triceps | bands | 1 | band | reps | 60
+d: A standing press against a band.
+t: Anchor the band behind you at chest height. / Press forward with ribs down. / Return slowly.
+c: Make sure the anchor is secure.
+db_shoulder_press | Dumbbell shoulder press | push_v | shoulders, triceps | dumbbells | 1 | dumbbell | reps | 90
+d: Overhead pressing with a natural arm path.
+t: Start at shoulder height. / Press up and slightly in. / Lower to your ears.
+c: Do not arch your lower back to finish a rep.
+landmine_press | Half-kneeling barbell press | push_v | shoulders, core | barbell | 2 | barbell | reps | 90
+d: An angled press that is kinder to stiff shoulders.
+t: Wedge one end of the bar in a corner. / Kneel on one knee. / Press up and forward.
+c: Protect the wall and secure the bar end.
+shoulder_machine | Machine shoulder press | push_v | shoulders, triceps | machines | 1 | machine | reps | 90
+d: A guided overhead press.
+t: Set the handles at ear height. / Press without locking hard. / Lower under control.
+c: Keep your back against the pad.
+pike_push_up | Pike push-up | push_v | shoulders, triceps | none | 2 | bodyweight | reps | 75
+d: A bodyweight shoulder press.
+t: Lift your hips into an upside-down V. / Lower your head towards your hands. / Push back up.
+c: Bend your knees if your hamstrings are tight.
+band_overhead | Band overhead press | push_v | shoulders | bands | 1 | band | reps | 60
+d: Overhead pressing with a band under your feet.
+t: Stand on the band. / Press overhead with ribs down. / Lower slowly.
+c: Check the band is centred under your feet.
+wall_press | Incline wall press-up | push_v | shoulders, chest | none | 1 | bodyweight | reps | 60
+d: An easier press for building shoulder control.
+t: Place your hands on a wall slightly above shoulder height. / Lower your forehead to the wall. / Press away.
+c: Step closer to make it easier.
+cable_row | Seated cable row | pull_h | back, biceps | cables/machines | 1 | machine | reps | 90
+d: A horizontal pull for the mid-back.
+t: Sit tall. / Pull to your lower ribs. / Let your shoulder blades reach forward.
+c: Avoid swinging your torso.
+db_row | One-arm dumbbell row | pull_h | back, biceps | dumbbells | 1 | dumbbell | reps | 75
+d: A supported row, one side at a time.
+t: Support yourself with a hand on a stable surface. / Pull your elbow to your hip. / Lower to a full stretch.
+c: Keep your hips level.
+barbell_row | Barbell row | pull_h | back, biceps, hamstrings | barbell | 2 | barbell | reps | 120
+d: A free-standing row for a strong back.
+t: Hinge to about 45 degrees. / Pull the bar to your navel. / Lower without standing up.
+c: End the set when your back position changes.
+band_row | Band row | pull_h | back, biceps | bands | 1 | band | reps | 60
+d: A row you can do anywhere with an anchor.
+t: Anchor the band at chest height. / Pull elbows back. / Pause, then return.
+c: Check the anchor before each set.
+towel_row | Prone back row | pull_h | back, rear shoulders | none | 1 | bodyweight | reps | 60
+d: A floor row that needs no equipment.
+t: Lie face down with arms ahead. / Lift your chest slightly and pull elbows to your ribs. / Reach forward again.
+c: Lift only as high as is comfortable for your back.
+lat_pulldown | Lat pulldown | pull_v | back, biceps | cables/machines | 1 | machine | reps | 90
+d: A vertical pull that builds towards pull-ups.
+t: Grip just outside your shoulders. / Pull the bar to your upper chest. / Control it back up.
+c: Never pull behind the neck.
+pull_up | Pull-up | pull_v | back, biceps, core | pullup_bar | 3 | bodyweight | reps | 120
+d: The bodyweight vertical pull.
+t: Start from a controlled hang. / Pull your chest towards the bar. / Lower all the way.
+c: Stop a rep or two before failure.
+assisted_pull_up | Band-assisted pull-up | pull_v | back, biceps | pullup_bar+bands | 1 | bodyweight | reps | 90
+d: A pull-up with a band taking some of your weight.
+t: Loop the band over the bar and put a knee in it. / Pull up. / Lower for three seconds.
+c: Step out of the band carefully.
+band_pulldown | Band pulldown | pull_v | back | bands | 1 | band | reps | 60
+d: A vertical pull with a band anchored overhead.
+t: Kneel under the anchor. / Pull elbows to your sides. / Return slowly.
+c: Protect your eyes: check the band first.
+db_pullover | Dumbbell pullover | pull_v | back, chest | dumbbells | 2 | dumbbell | reps | 75
+d: A lying pull that trains the lats without a bar.
+t: Lie down with one dumbbell over your chest. / Lower it behind your head with soft elbows. / Pull it back over.
+c: Use a light weight and secure the plates.
+prone_y | Prone Y raise | pull_v | upper back, shoulders | none | 1 | bodyweight | reps | 45
+d: Trains the muscles that control your shoulder blades.
+t: Lie face down with arms in a Y. / Lift your thumbs to the ceiling. / Lower slowly.
+c: Keep your neck long.
+db_curl | Dumbbell curl | arms | biceps | dumbbells | 1 | dumbbell | reps | 60
+d: Direct biceps work.
+t: Stand tall with elbows by your sides. / Curl without swinging. / Lower for three seconds.
+c: Reduce the load if you need momentum.
+triceps_pushdown | Cable triceps pushdown | arms | triceps | cables | 1 | machine | reps | 60
+d: Direct triceps work.
+t: Pin your elbows to your sides. / Straighten your arms. / Return to 90 degrees.
+c: Keep your wrists straight.
+band_curl | Band curl | arms | biceps | bands | 1 | band | reps | 45
+d: Biceps work with a band.
+t: Stand on the band. / Curl up. / Lower slowly.
+c: Keep tension on the band throughout.
+close_push_up | Close-grip push-up | arms | triceps, chest | none | 1 | bodyweight | reps | 60
+d: A push-up that shifts work to the triceps.
+t: Place hands just inside shoulder width. / Lower with elbows close. / Press up.
+c: Do it from your knees or a bench to scale it.
+lateral_raise | Dumbbell lateral raise | shoulders_iso | shoulders | dumbbells | 1 | dumbbell | reps | 60
+d: Builds the sides of the shoulders.
+t: Lead with your elbows. / Stop at shoulder height. / Lower slowly.
+c: Stay light and controlled.
+face_pull | Cable face pull | shoulders_iso | rear shoulders, upper back | cables | 1 | machine | reps | 60
+d: Balances out pressing work.
+t: Set the cable at face height. / Pull towards your forehead. / Rotate your hands back.
+c: Keep your ribs down.
+band_pull_apart | Band pull-apart | shoulders_iso | rear shoulders, upper back | bands | 1 | band | reps | 45
+d: A simple shoulder-health exercise.
+t: Hold the band at chest height. / Pull it apart. / Return with control.
+c: Keep your shoulders down.
+wall_slide | Wall slide | shoulders_iso | shoulders, upper back | none | 1 | bodyweight | reps | 45
+d: Teaches the shoulder blades to move well.
+t: Put your back and forearms on a wall. / Slide your arms up. / Slide down with ribs in.
+c: Stay in a pain-free range.
+plank | Front plank | core | core | none | 1 | bodyweight | seconds | 45
+d: An anti-extension hold for the trunk.
+t: Set elbows under shoulders. / Tuck your hips slightly. / Breathe steadily.
+c: Stop when your hips drop.
+side_plank | Side plank | core | obliques | none | 1 | bodyweight | seconds | 45
+d: A hold for the side of the trunk.
+t: Stack your feet or bend your knees. / Lift your hips. / Keep a straight line.
+c: Bend your knees to make it easier.
+dead_bug | Dead bug | core | core | none | 1 | bodyweight | reps | 45
+d: Trains the trunk to stay still while the limbs move.
+t: Press your lower back to the floor. / Reach the opposite arm and leg away. / Return and switch.
+c: Shorten the reach if your back lifts.
+bird_dog | Bird dog | core | core, glutes, back | none | 1 | bodyweight | reps | 45
+d: A gentle stability exercise on hands and knees.
+t: Reach one arm and the opposite leg. / Hold for two seconds. / Switch without shifting.
+c: Keep your hips level.
+pallof_press | Pallof press | core | core, obliques | cables/bands | 1 | band | reps | 45
+d: Resisting rotation against a cable or band.
+t: Stand side-on to the anchor. / Press your hands straight out. / Hold, then return.
+c: Use less resistance if you twist.
+farmer_carry | Farmer's carry | core | grip, core, upper back | dumbbells/kettlebell | 1 | dumbbell | seconds | 75
+d: Walking tall with weights at your sides.
+t: Stand tall with shoulders down. / Take short, quick steps. / Put the weights down with a flat back.
+c: Clear your path first.
+hip_flexor_stretch | Half-kneeling hip stretch | mobility | hip flexors | none | 1 | bodyweight | seconds | 20
+d: Opens the front of the hips after sitting or squatting.
+t: Kneel on one knee. / Tuck your hips under. / Shift forward gently.
+c: Cushion your knee.
+thoracic_rotation | Open-book rotation | mobility | upper back | none | 1 | bodyweight | reps | 20
+d: Restores rotation through the upper back.
+t: Lie on your side with knees bent. / Open your top arm across. / Follow it with your eyes.
+c: Move only as far as is comfortable.
+ankle_rocks | Ankle rocks | mobility | ankles, calves | none | 1 | bodyweight | reps | 20
+d: Improves the ankle range you need for squats.
+t: Kneel with one foot ahead. / Drive your knee over your toes. / Keep your heel down.
+c: Ease off if you feel pinching.
+childs_pose | Child's pose breathing | mobility | back, hips | none | 1 | bodyweight | seconds | 20
+d: A calm position to finish a session.
+t: Sit back on your heels. / Reach your arms ahead. / Breathe slowly into your back.
+c: Put a cushion under your hips if your knees complain.
+bike_easy | Easy steady cardio | conditioning | heart, legs | none | 1 | bodyweight | seconds | 60
+d: Walking, cycling or rowing at a pace where you can still talk.
+t: Start slowly. / Settle at a pace where you can speak in full sentences. / Ease down for the last minute.
+c: Slow down if you cannot talk comfortably.

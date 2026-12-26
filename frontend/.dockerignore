@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.vite
+.foundation-ready
+*.tsbuildinfo
+*.log
+.env*
+Dockerfile
+.dockerignore
