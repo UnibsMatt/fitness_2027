@@ -84,7 +84,7 @@ def estimated_seconds(target: Target, unit: str) -> int:
 def cardio_reserve(session_minutes: int, *, endurance: bool) -> int:
     """Seconds of cardio every session keeps free, however demanding the lifting gets."""
     minutes = 15 if session_minutes >= 90 else 10 if session_minutes >= 60 else 5
-    return (minutes + (session_minutes // 10 if endurance else 0)) * 60
+    return (minutes + (session_minutes // 15 if endurance else 0)) * 60
 
 
 @dataclass

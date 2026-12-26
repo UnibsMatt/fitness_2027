@@ -5,12 +5,12 @@ from datetime import timedelta
 import pytest
 
 from app.models import RecoveryLog, Workout
-from app.schemas.training import ReviewInput, SetInput, WorkoutLogIO
+from app.schemas.training import ReplaceExerciseInput, ReviewInput, SetInput, WorkoutLogIO
 from app.services.challenge import plans, reviews
 from app.services.challenge.sync import sync_user
 from app.services.progress import dashboard, overview, report
 from app.services.training import workouts
-from tests.conftest import birthday
+from tests.conftest import PROFILE, birthday
 
 
 def at(ctx, day):
@@ -35,11 +35,18 @@ def train(db, ctx, workout: Workout, *, effort=3, pain=False, weight=20.0):
     db.commit()
 
 
+def lifting_sets(workout: Workout) -> int:
+    easy = ("mobility", "conditioning")
+    return sum(e.target_sets for e in workout.exercises if e.exercise.pattern not in easy)
+
+
 @pytest.mark.parametrize("days", [3, 4, 5])
-@pytest.mark.parametrize("minutes", [30, 60, 90])
-def test_calendar_covers_twenty_weeks(make_user, db, days, minutes):
+@pytest.mark.parametrize("access, minutes", [("home", 30), ("home", 60), ("full_gym", 90)])
+def test_calendar_covers_twenty_weeks(make_user, db, days, access, minutes):
     weekdays = [0, 1, 3, 4, 5][:days]
-    client, ctx = make_user(days_per_week=days, training_weekdays=weekdays, session_minutes=minutes)
+    client, ctx = make_user(
+        days_per_week=days, training_weekdays=weekdays, session_minutes=minutes, gym_access=access
+    )
     challenge = start(client, ctx, db)
     assert len(challenge.weeks) == 20
     for week in challenge.weeks:
@@ -47,11 +54,10 @@ def test_calendar_covers_twenty_weeks(make_user, db, days, minutes):
         for workout in week.workouts:
             keys = [e.exercise.key for e in workout.exercises]
             assert len(keys) >= 2 and len(keys) == len(set(keys))
-            assert workouts.summary(workout, ctx.today).estimated_minutes <= minutes + 3
+            assert minutes <= workouts.summary(workout, ctx.today).estimated_minutes <= minutes + 3
+            assert {"abs", "conditioning"} <= {e.exercise.pattern for e in workout.exercises}
     normal, deload = challenge.weeks[2], challenge.weeks[3]
-    sets = [
-        sum(e.target_sets for w in week.workouts for e in w.exercises) for week in (normal, deload)
-    ]
+    sets = [sum(map(lifting_sets, week.workouts)) for week in (normal, deload)]
     assert deload.is_deload and sets[1] <= sets[0]
     again = client.post("/api/challenges", json={"start": "this_week"})
     assert again.status_code == 409
@@ -76,26 +82,25 @@ def test_good_week_adds_load_and_poor_recovery_eases_off(make_user, db):
     ]
     assert loaded and all(e.suggested_weight_kg > 20 for e in loaded)
 
-    before = sum(e.target_sets for e in second.exercises)
+    before = lifting_sets(second)
     tired = reviews.submit(db, sunday, 1, good.model_copy(update={"recovery": 1}))
     assert tired.review.decision == "recover" and tired.next_week.adaptation == "recover"
     db.expire_all()
-    assert sum(e.target_sets for e in second.exercises) < before
+    assert lifting_sets(second) < before
+    # Fewer sets, but still a full session: easy movement fills the time.
+    assert workouts.summary(second, ctx.today).estimated_minutes >= 90
 
 
 def test_missed_weeks_never_make_the_plan_harder(make_user, db):
     client, ctx = make_user(experience="intermediate")
     challenge = start(client, ctx, db)
-    first = [
-        (e.target_sets, e.target_max) for w in challenge.weeks[0].workouts for e in w.exercises
-    ]
+    first = [lifting_sets(w) for w in challenge.weeks[0].workouts]
     later = at(ctx, challenge.weeks[14].starts_on + timedelta(days=1))
     sync_user(db, later)
     assert all(w.review and not w.review.submitted_by_user for w in challenge.weeks[:14])
     assert {w.review.decision for w in challenge.weeks[:14]} == {"hold"}
     assert challenge.weeks[14].prescription_phase == 1
-    sets = [e.target_sets for w in challenge.weeks[14].workouts for e in w.exercises]
-    assert max(sets) <= max(s for s, _ in first)
+    assert max(lifting_sets(w) for w in challenge.weeks[14].workouts) <= max(first)
 
 
 def test_challenge_finishes_with_a_report(make_user, db):
@@ -225,3 +230,67 @@ def test_minor_dashboard_hides_energy(make_user, db):
     assert screen.nutrition.energy_kcal is None
     assert all(m.nutrition.energy_kcal is None for m in screen.meals)
     assert screen.workout.notices
+
+
+def test_old_plans_are_rebuilt_once_and_history_stays(make_user, db):
+    client, ctx = make_user()
+    challenge = start(client, ctx, db)
+    first, second, third = challenge.weeks[0].workouts
+    train(db, ctx, first)
+    done = [(e.exercise_id, e.target_sets, e.target_max, len(e.sets)) for e in first.exercises]
+    day = at(ctx, second.scheduled_on)
+    workouts.start(db, day, second.id)
+    moved = third.scheduled_on + timedelta(days=1)
+    workouts.reschedule(db, day, third.id, moved)
+    # What a plan from before the 90-minute rule looks like.
+    challenge.plans[-1].rules_version = 1
+    ctx.profile.session_minutes = 45
+    db.commit()
+
+    kept = {first.id, second.id}
+    sync_user(db, day)
+    db.expire_all()
+    week = challenge.weeks[0].workouts
+    assert kept <= {w.id for w in week} and third.id not in {w.id for w in week}
+    assert [
+        (e.exercise_id, e.target_sets, e.target_max, len(e.sets)) for e in first.exercises
+    ] == done
+    assert sorted(w.scheduled_on for w in week)[-1] == moved and len(week) == 3
+    assert ctx.profile.session_minutes == 90
+    planned = [w for week in challenge.weeks for w in week.workouts if w.status == "planned"]
+    assert len(planned) == 58
+    assert all(workouts.summary(w, ctx.today).estimated_minutes >= 90 for w in planned)
+
+    versions = len(challenge.plans)
+    sync_user(db, day)
+    assert len(challenge.plans) == versions
+
+
+def test_swapping_cardio_keeps_the_session_length(make_user, db):
+    client, ctx = make_user()
+    workout = start(client, ctx, db).weeks[0].workouts[0]
+    cardio = next(e for e in workout.exercises if e.exercise.pattern == "conditioning")
+    before = cardio.target_max
+    options = client.get(f"/api/workouts/{workout.id}/exercises/{cardio.id}/alternatives").json()
+    assert len(options) >= 3 and all(o["pattern"] == "conditioning" for o in options)
+    swap = ReplaceExerciseInput(exercise_id=options[0]["id"], apply_to="this")
+    workouts.replace_exercise(db, ctx, workout.id, cardio.id, swap)
+    assert cardio.target_max == before
+    assert workouts.summary(workout, ctx.today).estimated_minutes >= 90
+
+
+def test_session_length_follows_place_age_and_health(make_user):
+    client, ctx = make_user()
+
+    def save(**changes):
+        response = client.put("/api/profile", json=PROFILE | changes)
+        return response.status_code
+
+    assert save(session_minutes=60) == 400
+    assert save(session_minutes=120) == 200
+    assert save(session_minutes=60, gym_access="home") == 200
+    assert save(session_minutes=60, needs_professional_review=True) == 200
+    assert save(session_minutes=60, date_of_birth=birthday(70)) == 200
+    assert save(session_minutes=105, date_of_birth=birthday(70)) == 400
+    teen = {"date_of_birth": birthday(15), "guardian_confirmed": True}
+    assert save(session_minutes=45, **teen) == 200

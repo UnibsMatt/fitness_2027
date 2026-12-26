@@ -1,15 +1,26 @@
 import itertools
+from collections import Counter
 from datetime import date
+from types import SimpleNamespace
 
 import pytest
 
 from app.models import Exercise, UserProfile, WorkoutSet
 from app.seed.loader import parse_exercises
 from app.services.challenge.phases import is_deload, phase_of
+from app.services.challenge.plans import _patterns_that_fit
 from app.services.safety import policy_for
-from app.services.training.prescription import DEMAND, lighter_phase, prescribe
-from app.services.training.selection import ALL_EQUIPMENT, candidates
-from app.services.training.splits import SPLITS
+from app.services.training.prescription import (
+    DEMAND,
+    WARM_UP_MINUTES,
+    SessionItem,
+    balance,
+    estimated_seconds,
+    lighter_phase,
+    prescribe,
+)
+from app.services.training.selection import ALL_EQUIPMENT, candidates, choose
+from app.services.training.splits import SESSION_ORDER, SPLITS, prioritised_patterns
 from app.services.training.suggestions import suggest
 
 TODAY = date(2027, 1, 4)
@@ -58,7 +69,19 @@ def test_minors_get_moderate_reps_sets_and_beginner_exercises():
 @pytest.mark.parametrize("gear", [(), ("dumbbells",), ("bands",), ("machines", "cables")])
 def test_main_patterns_always_have_an_exercise(age, gear):
     policy = policy_for(profile(age=age, experience="beginner"), TODAY)
-    for pattern in ("squat", "hinge", "lunge", "push_h", "push_v", "pull_h", "pull_v", "core"):
+    for pattern in (
+        "squat",
+        "hinge",
+        "lunge",
+        "push_h",
+        "push_v",
+        "pull_h",
+        "pull_v",
+        "core",
+        "abs",
+        "conditioning",
+        "mobility",
+    ):
         options = candidates(LIBRARY, pattern, frozenset(gear), policy)
         assert options, pattern
         for need in itertools.chain.from_iterable(e.equipment for e in options):
@@ -94,3 +117,36 @@ def test_load_goes_up_only_when_earned_and_allowed():
     for change in ({"decision": "recover"}, {"is_deload": True}, {"had_pain": True}):
         assert advice(full, **change).weight_kg == 10.5
     assert advice(full, is_minor=True).weight_kg == 12
+
+
+@pytest.mark.parametrize("experience", ["beginner", "intermediate", "advanced"])
+@pytest.mark.parametrize("goals", [["build_strength"], ["endurance"], ["mobility", "build_muscle"]])
+@pytest.mark.parametrize("days", [3, 4, 5])
+def test_gym_sessions_last_ninety_minutes_in_every_week(experience, goals, days):
+    person = profile(experience=experience)
+    person.session_minutes, person.gym_access, person.equipment = 90, "full_gym", []
+    ctx = SimpleNamespace(profile=person, policy=policy_for(person, TODAY))
+    pools = {p: candidates(LIBRARY, p, ALL_EQUIPMENT, ctx.policy) for p in SESSION_ORDER}
+    weeks = itertools.product(range(1, 6), (False, True), (False, True))
+    for phase, deload, recover in weeks:
+        seen = Counter()
+        for template in SPLITS[days][1]:
+            patterns = _patterns_that_fit(
+                ctx, prioritised_patterns(template, goals), pools, endurance="endurance" in goals
+            )
+            items, used = [], set()
+            for pattern in patterns:
+                exercise = choose(pools[pattern], occurrence=seen[pattern], phase=phase, used=used)
+                seen[pattern] += 1
+                used.add(exercise.key)
+                target = prescribe(
+                    pattern, exercise.unit, exercise.rest_seconds, phase=phase,
+                    experience=experience, policy=ctx.policy, deload=deload, recover=recover,
+                )  # fmt: skip
+                items.append(SessionItem(pattern, exercise.unit, target))
+            balance(items, 90, ctx.policy.maximum_cardio_seconds)
+            seconds = sum(estimated_seconds(i.target, i.unit) for i in items)
+            assert 90 <= WARM_UP_MINUTES + seconds / 60 < 93, (phase, deload, recover, patterns)
+            assert {"abs", "conditioning", "mobility"} <= set(patterns)
+            cardio = next(i.target.maximum for i in items if i.pattern == "conditioning")
+            assert 15 * 60 <= cardio <= 60 * 60

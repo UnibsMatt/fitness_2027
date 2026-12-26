@@ -1,0 +1,646 @@
+{
+  "porridge_apple": {
+    "steps": [
+      "Cuoci i fiocchi d'avena nel latte a fuoco dolce per 6-8 minuti, mescolando.",
+      "Taglia la mela a dadini e incorporane metà con la cannella.",
+      "Completa con il resto della mela, le noci e il miele."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "overnight_oats": {
+    "steps": [
+      "Mescola in un barattolo i fiocchi d'avena, lo yogurt, il latte e i semi di chia.",
+      "Lascia in frigorifero per almeno 6 ore.",
+      "Aggiungi i frutti di bosco e il miele appena prima di mangiare."
+    ],
+    "make_ahead": "Riempi i barattoli di avena notturna",
+    "fresh_note": "Aggiungi frutti di bosco e miele il giorno stesso"
+  },
+  "ricotta_toast": {
+    "steps": [
+      "Tosta il pane.",
+      "Spalma la ricotta e disponi sopra la pera a fettine.",
+      "Completa con le noci tritate e il miele."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "yogurt_bowl": {
+    "steps": [
+      "Versa lo yogurt in una ciotola.",
+      "Aggiungi i fiocchi d'avena e la frutta a fette.",
+      "Cospargi con le mandorle tritate."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "egg_toast": {
+    "steps": [
+      "Fai bollire le uova per 6-7 minuti finché l'albume è sodo, poi raffreddale e sgusciale.",
+      "Tosta il pane e coprilo con il pomodoro a fette e l'olio.",
+      "Taglia le uova a metà e mettile sopra; servi con l'arancia."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "banana_pancakes": {
+    "steps": [
+      "Frulla i fiocchi d'avena, le uova, la banana e il latte fino a ottenere una pastella.",
+      "Cuoci dei piccoli pancake in una padella leggermente unta, 2 minuti per lato, finché sono cotti anche al centro.",
+      "Completa con i mirtilli."
+    ],
+    "make_ahead": "Cuoci i pancake e impilali",
+    "fresh_note": "Aggiungi i frutti di bosco il giorno stesso"
+  },
+  "bread_jam_kefir": {
+    "steps": [
+      "Se ti va, tosta il pane.",
+      "Spalma la confettura.",
+      "Servi con un bicchiere di kefir e il kiwi."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "muesli_soy": {
+    "steps": [
+      "Mescola i fiocchi d'avena, i semi e l'uvetta.",
+      "Grattugia sopra la mela.",
+      "Servi con lo yogurt di soia."
+    ],
+    "make_ahead": "Mescola la base secca del muesli per la settimana",
+    "fresh_note": "Aggiungi mela e yogurt il giorno stesso"
+  },
+  "rice_porridge": {
+    "steps": [
+      "Cuoci il riso a fuoco dolce nella bevanda di soia con la cannella per 25 minuti, aggiungendo acqua se si addensa troppo.",
+      "Taglia la pesca a dadini e incorporane metà.",
+      "Completa con il resto, i semi e lo sciroppo."
+    ],
+    "make_ahead": "Cuoci una pentola di crema di riso e mettila in frigo entro un'ora",
+    "fresh_note": "Aggiungi frutta e semi il giorno stesso"
+  },
+  "buckwheat_bowl": {
+    "steps": [
+      "Cuoci il grano saraceno in acqua per 12 minuti, poi scolalo.",
+      "Schiaccia metà banana e incorporala con lo sciroppo.",
+      "Completa con la banana a fette, i lamponi e i semi."
+    ],
+    "make_ahead": "Cuoci il grano saraceno",
+    "fresh_note": "Aggiungi frutta e semi il giorno stesso"
+  },
+  "polenta_breakfast": {
+    "steps": [
+      "Versa la farina per polenta in 300 ml di acqua che sobbolle, mescolando con la frusta, e cuoci a fuoco dolce per 15 minuti.",
+      "Incorpora lo sciroppo e i fichi tritati.",
+      "Servi con gli spicchi d'arancia e i semi."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "avocado_toast": {
+    "steps": [
+      "Tosta il pane.",
+      "Schiaccia l'avocado con il limone e spalmalo.",
+      "Completa con il pomodoro e i semi; servi con l'arancia a parte."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "tofu_scramble": {
+    "steps": [
+      "Taglia le patate a dadini piccoli e rosolale in padella con l'olio per 12 minuti, finché sono tenere.",
+      "Sbriciola dentro il tofu, aggiungi la curcuma e cuoci per 3 minuti.",
+      "Fai appassire gli spinaci nella padella e servi con il pomodoro."
+    ],
+    "make_ahead": "Lessa le patate",
+    "fresh_note": "Strapazza il tofu il giorno stesso"
+  },
+  "gf_ricotta_cakes": {
+    "steps": [
+      "Spalma la ricotta sulle gallette di riso.",
+      "Completa con i lamponi e il miele.",
+      "Mangia la banana a parte."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "yogurt_honey_nuts": {
+    "steps": [
+      "Versa lo yogurt in una ciotola.",
+      "Completa con il miele e le nocciole tritate."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "apple_peanut": {
+    "steps": [
+      "Taglia la mela a spicchi.",
+      "Intingili nel burro di arachidi."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "fruit_almonds": {
+    "steps": [
+      "Lava la pera.",
+      "Mangiala con le mandorle."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "banana_seeds": {
+    "steps": [
+      "Sbuccia la banana.",
+      "Mangiala con i semi."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "hummus_carrots": {
+    "steps": [
+      "Taglia le carote a bastoncini.",
+      "Servi con l'hummus e il pane tostato."
+    ],
+    "make_ahead": "Taglia le carote a bastoncini e conservale in acqua fredda",
+    "fresh_note": null
+  },
+  "parmesan_grapes": {
+    "steps": [
+      "Spezza il Parmigiano a scaglie.",
+      "Servi con l'uva lavata."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "bruschetta": {
+    "steps": [
+      "Tosta il pane e strofinalo con l'aglio.",
+      "Completa con il pomodoro a dadini, il basilico e l'olio."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "rice_cakes_ricotta": {
+    "steps": [
+      "Spalma la ricotta sulle gallette di riso.",
+      "Completa con la pesca a fette."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "dates_walnuts": {
+    "steps": [
+      "Snocciola i datteri.",
+      "Infila una noce in ognuno."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "kefir_banana": {
+    "steps": [
+      "Frulla tutto fino a ottenere un composto liscio.",
+      "Bevi subito."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "soy_yogurt_berries": {
+    "steps": [
+      "Versa lo yogurt in una ciotola.",
+      "Completa con le fragole e i semi."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "boiled_egg_fennel": {
+    "steps": [
+      "Fai bollire l'uovo per 9 minuti, raffreddalo e sguscialo.",
+      "Servi con il finocchio a fette e il pane."
+    ],
+    "make_ahead": "Rassoda le uova, lasciale nel guscio e mettile in frigo",
+    "fresh_note": null
+  },
+  "orange_chocolate": {
+    "steps": [
+      "Sbuccia l'arancia e dividila a spicchi.",
+      "Gustala con il cioccolato."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "roasted_chickpeas": {
+    "steps": [
+      "Asciuga bene i ceci e condiscili con l'olio e la paprika.",
+      "Cuocili in forno a 200 °C per 30 minuti, finché sono croccanti.",
+      "Servi con il mandarino."
+    ],
+    "make_ahead": "Cuoci in forno una teglia di ceci",
+    "fresh_note": null
+  },
+  "kiwi_seeds": {
+    "steps": [
+      "Sbuccia il kiwi e taglialo a fette.",
+      "Cospargi con i semi."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "avocado_rice_cakes": {
+    "steps": [
+      "Schiaccia l'avocado con il limone.",
+      "Spalmalo sulle gallette di riso e completa con il pomodoro."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "polenta_bites": {
+    "steps": [
+      "Cuoci la farina per polenta in 150 ml di acqua per 15 minuti e stendila per farla rassodare.",
+      "Tagliala a cubetti e rendili croccanti in una padella calda con olio e rosmarino.",
+      "Servi con le olive e il pomodoro."
+    ],
+    "make_ahead": "Cuoci la polenta e falla rassodare",
+    "fresh_note": "Rendila croccante il giorno stesso"
+  },
+  "apricots_seeds": {
+    "steps": [
+      "Mescola tutto in un piccolo contenitore."
+    ],
+    "make_ahead": "Riempi i contenitori degli spuntini",
+    "fresh_note": null
+  },
+  "pasta_pomodoro_ricotta": {
+    "steps": [
+      "Fai ammorbidire nell'olio l'aglio e le zucchine a dadini.",
+      "Aggiungi il pomodoro e fai sobbollire per 12 minuti.",
+      "Lessa la pasta al dente e saltala nel sugo.",
+      "Completa con la ricotta, il basilico e il Parmigiano."
+    ],
+    "make_ahead": "Cuoci una pentola di sugo di pomodoro e zucchine",
+    "fresh_note": "Lessa la pasta e aggiungi il formaggio il giorno stesso"
+  },
+  "pasta_e_ceci": {
+    "steps": [
+      "Fai ammorbidire nell'olio la cipolla, la carota, l'aglio e il rosmarino.",
+      "Aggiungi i ceci, il pomodoro e 400 ml di acqua; fai sobbollire per 15 minuti.",
+      "Schiaccia qualche cece per addensare, poi cuoci la pasta nella pentola.",
+      "Fai appassire dentro gli spinaci."
+    ],
+    "make_ahead": "Cuoci la base di ceci senza la pasta",
+    "fresh_note": "Cuoci la pasta il giorno stesso"
+  },
+  "chicken_farro": {
+    "steps": [
+      "Lessa il farro per 20-25 minuti finché è tenero, poi scolalo.",
+      "Rosola il pollo a fette in metà dell'olio finché è ben cotto (74 °C all'interno).",
+      "Salta le zucchine con l'aglio.",
+      "Unisci tutto con il limone, il prezzemolo e il resto dell'olio."
+    ],
+    "make_ahead": "Cuoci in anticipo una buona quantità di farro e pollo",
+    "fresh_note": "Condisci con limone e prezzemolo il giorno stesso"
+  },
+  "chicken_rice": {
+    "steps": [
+      "Cuoci il riso a fuoco dolce per 25-30 minuti.",
+      "Cuoci il pollo in padella fino a 74 °C all'interno.",
+      "Cuoci i broccoli al vapore per 5 minuti.",
+      "Affetta il pollo e condisci tutto con olio, limone e semi di sesamo."
+    ],
+    "make_ahead": "Cuoci in anticipo riso e pollo; raffredda il riso entro un'ora",
+    "fresh_note": "Cuoci i broccoli al vapore il giorno stesso"
+  },
+  "turkey_polenta": {
+    "steps": [
+      "Versa la farina per polenta in 350 ml di acqua che sobbolle, mescolando con la frusta, e mescola per 20 minuti.",
+      "Rosola le striscioline di tacchino in metà dell'olio finché sono ben cotte.",
+      "Cuoci in padella i funghi e l'aglio finché sono dorati.",
+      "Servi sulla polenta con prezzemolo e Parmigiano."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "salmon_potatoes": {
+    "steps": [
+      "Taglia a fettine sottili le patate e i finocchi, condiscili con l'olio e cuocili in forno a 200 °C per 20 minuti.",
+      "Adagia sopra il salmone e cuoci in forno per altri 10-12 minuti.",
+      "Completa con limone e prezzemolo."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "cod_puttanesca": {
+    "steps": [
+      "Scalda l'aglio nell'olio, poi aggiungi il pomodoro, le olive e i capperi e cuoci per 8 minuti.",
+      "Adagia il merluzzo nel sugo, copri e cuoci per 8 minuti finché si sfalda.",
+      "Cuoci i fagiolini al vapore.",
+      "Servi con il pane per il sugo."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "tuna_bean_salad": {
+    "steps": [
+      "Sciacqua i fagioli e affetta finemente la cipolla.",
+      "Condisci tutto con olio e aceto.",
+      "Servi con il pane."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "pasta_tuna": {
+    "steps": [
+      "Lessa la pasta al dente.",
+      "Scalda nell'olio il tonno, i capperi e i pomodori.",
+      "Salta tutto insieme con limone, prezzemolo e rucola."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "beef_tagliata": {
+    "steps": [
+      "Cuoci in forno le patate a dadini con il rosmarino e metà dell'olio a 210 °C per 30 minuti.",
+      "Scotta il manzo secondo il grado di cottura che preferisci, lascialo riposare 5 minuti e affettalo.",
+      "Servi su rucola e pomodoro con Parmigiano e aceto balsamico."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "ragu_pasta": {
+    "steps": [
+      "Fai ammorbidire nell'olio la carota, il sedano e la cipolla.",
+      "Rosola bene il macinato finché è cotto a fondo, aggiungi il pomodoro e fai sobbollire per 25 minuti.",
+      "Condisci la pasta lessata con il ragù e il Parmigiano.",
+      "Servi l'insalata a parte."
+    ],
+    "make_ahead": "Cuoci una buona quantità di ragù",
+    "fresh_note": "Lessa la pasta il giorno stesso"
+  },
+  "lentil_soup": {
+    "steps": [
+      "Fai ammorbidire le verdure in metà dell'olio.",
+      "Aggiungi le lenticchie, il farro, il pomodoro, il rosmarino e 700 ml di acqua; fai sobbollire per 30 minuti.",
+      "Unisci il cavolo nero a striscioline e cuoci per 5 minuti.",
+      "Completa con l'olio rimasto."
+    ],
+    "make_ahead": "Cuoci tutta la zuppa in una sola pentola",
+    "fresh_note": null
+  },
+  "minestrone_rice": {
+    "steps": [
+      "Fai ammorbidire in metà dell'olio la cipolla, la carota e il sedano.",
+      "Aggiungi le altre verdure, il pomodoro e 600 ml di acqua; fai sobbollire per 20 minuti.",
+      "Aggiungi il riso e i fagioli e cuoci per 15 minuti.",
+      "Completa con olio e Parmigiano."
+    ],
+    "make_ahead": "Cuoci la base del minestrone senza il riso",
+    "fresh_note": "Cuoci il riso il giorno stesso"
+  },
+  "risotto_mushroom": {
+    "steps": [
+      "Cuoci in padella i funghi finché sono dorati e tienili da parte.",
+      "Fai ammorbidire la cipolla, tosta il riso, poi aggiungi acqua calda un mestolo alla volta per 18 minuti.",
+      "Unisci i piselli negli ultimi 5 minuti.",
+      "Completa con i funghi, il Parmigiano e il prezzemolo."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "risotto_butternut": {
+    "steps": [
+      "Taglia la zucca a dadini piccoli e falla ammorbidire nell'olio con la cipolla.",
+      "Aggiungi il riso e tostalo per un minuto.",
+      "Aggiungi acqua calda poco alla volta per 18 minuti, mescolando.",
+      "Incorpora gli spinaci, il Parmigiano e il rosmarino."
+    ],
+    "make_ahead": "Taglia la zucca a dadini",
+    "fresh_note": "Cuoci il risotto il giorno stesso"
+  },
+  "caprese_couscous": {
+    "steps": [
+      "Copri il cous cous con 110 ml di acqua bollente, lascialo riposare 5 minuti e sgranalo.",
+      "Taglia a dadini la mozzarella, il pomodoro e il cetriolo.",
+      "Unisci tutto con basilico e olio."
+    ],
+    "make_ahead": "Ammolla il cous cous e sgranalo",
+    "fresh_note": "Aggiungi pomodoro, mozzarella e basilico il giorno stesso"
+  },
+  "chickpea_couscous": {
+    "steps": [
+      "Salta le verdure nell'olio con le spezie per 10 minuti.",
+      "Aggiungi i ceci e falli scaldare.",
+      "Ammolla il cous cous in 100 ml di acqua bollente per 5 minuti.",
+      "Unisci tutto con limone e menta."
+    ],
+    "make_ahead": "Salta le verdure e i ceci",
+    "fresh_note": "Ammolla il cous cous il giorno stesso"
+  },
+  "frittata_veg": {
+    "steps": [
+      "Fai ammorbidire nell'olio le zucchine e la cipolla.",
+      "Versa le uova sbattute con il Parmigiano e cuoci a fuoco dolce finché la frittata è ben rappresa anche al centro.",
+      "Servi con il pane e l'insalata."
+    ],
+    "make_ahead": "Cuoci la frittata in forno e mettila in frigo a porzioni",
+    "fresh_note": "Condisci l'insalata il giorno stesso"
+  },
+  "parmigiana_light": {
+    "steps": [
+      "Affetta le melanzane, spennellale con l'olio e cuocile in forno a 200 °C per 20 minuti.",
+      "Alterna a strati con pomodoro, mozzarella, Parmigiano e basilico.",
+      "Cuoci in forno per 20 minuti, finché sobbolle.",
+      "Lascia riposare, poi servi con il pane."
+    ],
+    "make_ahead": "Componi e cuoci la parmigiana",
+    "fresh_note": null
+  },
+  "pork_apple": {
+    "steps": [
+      "Cuoci in forno la patata dolce a dadini a 200 °C per 25 minuti.",
+      "Rosola il maiale, poi cuocilo in forno per 12-15 minuti fino ad almeno 63 °C e lascialo riposare.",
+      "Salta la verza e la mela nell'olio.",
+      "Affetta e servi con la senape."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "prawn_linguine": {
+    "steps": [
+      "Lessa la pasta al dente.",
+      "Cuoci nell'olio l'aglio, il peperoncino e i pomodori per 6 minuti.",
+      "Aggiungi i gamberi e cuoci per 3 minuti, finché sono rosa e opachi.",
+      "Salta con la pasta e il prezzemolo."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "sardine_pasta": {
+    "steps": [
+      "Fai ammorbidire nell'olio il finocchio a fette e la cipolla per 12 minuti.",
+      "Aggiungi l'uvetta, i pinoli e le sardine, spezzettandole.",
+      "Salta con la pasta lessata e un po' di acqua di cottura."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "sea_bass_veg": {
+    "steps": [
+      "Cuoci in forno le verdure a pezzi con l'olio e l'origano a 200 °C per 20 minuti.",
+      "Aggiungi il pesce e cuoci in forno per 10 minuti, finché si sfalda.",
+      "Completa con il limone."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "tofu_rice": {
+    "steps": [
+      "Cuoci il riso a fuoco dolce.",
+      "Pressa il tofu, taglialo a cubetti e rosolalo nell'olio finché è dorato.",
+      "Aggiungi i broccoli, la carota e lo zenzero con un goccio d'acqua e cuoci per 5 minuti.",
+      "Incorpora la salsa tamari e i semi di sesamo."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "tempeh_quinoa": {
+    "steps": [
+      "Sciacqua la quinoa e cuocila a fuoco dolce per 15 minuti.",
+      "Rosola in padella il tempeh a fette nell'olio finché è dorato.",
+      "Servi con spinaci, carota grattugiata e avocado, conditi con il limone."
+    ],
+    "make_ahead": "Cuoci la quinoa e rosola il tempeh",
+    "fresh_note": "Affetta l'avocado il giorno stesso"
+  },
+  "quinoa_lentil": {
+    "steps": [
+      "Lessa le lenticchie per 22 minuti e la quinoa per 15 minuti; scola.",
+      "Arrostisci il peperone in forno o in padella.",
+      "Unisci con pomodoro, prezzemolo, olio e limone."
+    ],
+    "make_ahead": "Cuoci quinoa e lenticchie, arrostisci i peperoni",
+    "fresh_note": "Condisci con limone ed erbe aromatiche il giorno stesso"
+  },
+  "bean_chili_rice": {
+    "steps": [
+      "Fai ammorbidire nell'olio la cipolla e il peperone con le spezie.",
+      "Aggiungi il pomodoro e i fagioli e fai sobbollire per 15 minuti.",
+      "Servi sul riso lessato."
+    ],
+    "make_ahead": "Cuoci i fagioli piccanti",
+    "fresh_note": "Cuoci il riso il giorno stesso"
+  },
+  "polenta_beans": {
+    "steps": [
+      "Versa la farina per polenta in 380 ml di acqua che sobbolle, mescolando con la frusta, e mescola per 20 minuti.",
+      "Fai ammorbidire nell'olio l'aglio e il rosmarino, aggiungi il cavolo nero, il pomodoro e i fagioli e cuoci per 12 minuti.",
+      "Distribuisci sulla polenta."
+    ],
+    "make_ahead": "Cuoci i fagioli e il cavolo nero",
+    "fresh_note": "Prepara la polenta il giorno stesso"
+  },
+  "gf_pasta_pesto": {
+    "steps": [
+      "Lessa la pasta, aggiungendo i piselli negli ultimi 3 minuti.",
+      "Salta le zucchine e l'aglio in metà dell'olio.",
+      "Frulla il basilico, i semi e l'olio rimasto con un po' di acqua di cottura.",
+      "Salta tutto insieme."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "lentil_ragu_gf": {
+    "steps": [
+      "Fai ammorbidire nell'olio la carota e la cipolla.",
+      "Aggiungi le lenticchie, il pomodoro, l'origano e 250 ml di acqua; fai sobbollire per 25 minuti, finché sono tenere.",
+      "Fai appassire dentro gli spinaci.",
+      "Condisci la pasta lessata."
+    ],
+    "make_ahead": "Cuoci il ragù di lenticchie",
+    "fresh_note": "Lessa la pasta il giorno stesso"
+  },
+  "potato_chickpea_traybake": {
+    "steps": [
+      "Condisci le patate, il peperone e la cipolla a dadini con l'olio, la paprika e il rosmarino.",
+      "Cuoci in forno a 210 °C per 20 minuti.",
+      "Aggiungi i ceci e cuoci in forno per altri 15 minuti.",
+      "Servi con la rucola."
+    ],
+    "make_ahead": "Cuoci in forno tutta la teglia",
+    "fresh_note": "Aggiungi la rucola il giorno stesso"
+  },
+  "chicken_potato_tray": {
+    "steps": [
+      "Condisci le patate e le carote con olio, aglio e rosmarino e cuocile in forno a 200 °C per 15 minuti.",
+      "Aggiungi il pollo e cuoci in forno per 18-20 minuti, fino a 74 °C all'interno.",
+      "Cuoci i fagiolini al vapore e servi."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "barley_salad": {
+    "steps": [
+      "Lessa l'orzo per 30 minuti, poi scolalo e fallo raffreddare.",
+      "Taglia le verdure a dadini e sbriciola la feta.",
+      "Unisci con i ceci, le olive, la menta e l'olio."
+    ],
+    "make_ahead": "Cuoci l'orzo",
+    "fresh_note": "Aggiungi verdure, feta e menta il giorno stesso"
+  },
+  "turkey_piadina": {
+    "steps": [
+      "Cuoci in padella con l'olio le fettine sottili di tacchino finché sono ben cotte.",
+      "Schiaccia l'avocado sul pane con la senape.",
+      "Farcisci con tacchino, pomodoro e lattuga."
+    ],
+    "make_ahead": "Cuoci e affetta il tacchino",
+    "fresh_note": "Componi il panino il giorno stesso"
+  },
+  "egg_potato_salad": {
+    "steps": [
+      "Lessa le patate per 15 minuti, aggiungendo i fagiolini negli ultimi 5.",
+      "Rassoda le uova per 9 minuti.",
+      "Condisci le verdure con olio e aceto e completa con le uova."
+    ],
+    "make_ahead": "Lessa patate, fagiolini e uova",
+    "fresh_note": "Condisci il giorno stesso"
+  },
+  "fish_cous": {
+    "steps": [
+      "Fai ammorbidire la cipolla nell'olio.",
+      "Aggiungi i calamari e il pomodoro e fai sobbollire dolcemente per 25 minuti, finché sono teneri.",
+      "Aggiungi i piselli negli ultimi 6 minuti.",
+      "Servi con prezzemolo e pane."
+    ],
+    "make_ahead": "Cuoci lo stufato",
+    "fresh_note": null
+  },
+  "cauli_curry": {
+    "steps": [
+      "Fai ammorbidire nell'olio la cipolla e lo zenzero con le spezie.",
+      "Aggiungi il cavolfiore, il pomodoro, il latte di cocco e 100 ml di acqua; fai sobbollire per 15 minuti.",
+      "Aggiungi i ceci.",
+      "Servi con il riso lessato."
+    ],
+    "make_ahead": "Cuoci il curry",
+    "fresh_note": "Cuoci il riso il giorno stesso"
+  },
+  "ricotta_spinach_pasta": {
+    "steps": [
+      "Lessa la pasta al dente.",
+      "Fai appassire gli spinaci nell'olio.",
+      "Stempera la ricotta con acqua di cottura e limone.",
+      "Salta tutto insieme e completa con noci e Parmigiano."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  },
+  "cabbage_buckwheat": {
+    "steps": [
+      "Lessa le patate e il grano saraceno per 12 minuti, aggiungendo la verza negli ultimi 5; scola.",
+      "Scalda l'aglio nell'olio.",
+      "Amalgama tutto con i formaggi finché si sciolgono."
+    ],
+    "make_ahead": null,
+    "fresh_note": null
+  }
+}

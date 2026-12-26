@@ -1,0 +1,772 @@
+{
+  "goblet_squat": {
+    "name": "Goblet squat",
+    "description": "Uno squat con un solo peso al petto: ti aiuta a tenere il busto eretto e a imparare la giusta profondità.",
+    "technique": [
+      "Tieni il peso vicino al petto.",
+      "Scendi con il bacino tra i talloni, tenendoli ben a terra.",
+      "Risali spingendo il pavimento lontano da te."
+    ],
+    "caution": "Fermati alla profondità in cui i talloni restano a terra e la schiena resta neutra."
+  },
+  "back_squat": {
+    "name": "Squat con bilanciere",
+    "description": "Il classico squat con bilanciere per la forza di tutta la gamba.",
+    "technique": [
+      "Appoggia il bilanciere sulla parte alta della schiena e contrai il core.",
+      "Piega anche e ginocchia insieme.",
+      "Risali con le ginocchia in linea con le punte dei piedi."
+    ],
+    "caution": "Regola ogni volta le barre di sicurezza al punto più basso del tuo movimento."
+  },
+  "leg_press": {
+    "name": "Leg press",
+    "description": "Una spinta di gambe con la schiena sostenuta: ti alleni forte senza dover bilanciare un bilanciere.",
+    "technique": [
+      "Metti i piedi sulla pedana alla larghezza delle anche.",
+      "Scendi finché il bacino sta per staccarsi.",
+      "Spingi con tutto il piede senza bloccare di colpo le ginocchia."
+    ],
+    "caution": "Tieni sempre la zona lombare contro lo schienale."
+  },
+  "bodyweight_squat": {
+    "name": "Squat a corpo libero a tempo",
+    "description": "Uno squat lento che migliora controllo e sicurezza.",
+    "technique": [
+      "Scendi in tre secondi.",
+      "Fai una pausa di un secondo.",
+      "Risali del tutto e contrai i glutei."
+    ],
+    "caution": "Se ti serve, tieniti allo stipite di una porta per l'equilibrio."
+  },
+  "box_squat": {
+    "name": "Box squat con manubri",
+    "description": "Lo squat sulla panca ti dà sempre la stessa profondità di riferimento.",
+    "technique": [
+      "Tieni i manubri lungo i fianchi.",
+      "Siediti indietro fino a sfiorare la panca.",
+      "Risali senza dondolare."
+    ],
+    "caution": "Sfiora la panca, non lasciarti cadere."
+  },
+  "split_squat": {
+    "name": "Split squat con manubri",
+    "description": "Un affondo sul posto che allena una gamba alla volta.",
+    "technique": [
+      "Fai un passo lungo e resta sull'avampiede della gamba dietro.",
+      "Scendi in verticale.",
+      "Risali spingendo sul tallone davanti."
+    ],
+    "caution": "Riduci il movimento se il ginocchio davanti ti dà fastidio."
+  },
+  "reverse_lunge": {
+    "name": "Affondi all'indietro",
+    "description": "Fare il passo indietro stressa meno le ginocchia rispetto all'affondo in avanti.",
+    "technique": [
+      "Fai un passo indietro e scendi con controllo.",
+      "Tieni la maggior parte del peso sul piede davanti.",
+      "Spingi per tornare in piedi."
+    ],
+    "caution": "Tieniti a un appoggio stabile finché non migliori l'equilibrio."
+  },
+  "step_up": {
+    "name": "Step-up con manubri",
+    "description": "Sali su un rialzo stabile, una gamba alla volta.",
+    "technique": [
+      "Appoggia tutto il piede sulla panca.",
+      "Inclinati leggermente in avanti e sali in piedi.",
+      "Scendi lentamente."
+    ],
+    "caution": "Controlla che la panca non possa scivolare."
+  },
+  "bulgarian_split": {
+    "name": "Squat bulgaro",
+    "description": "Uno split squat con il piede dietro sollevato, per un movimento più ampio.",
+    "technique": [
+      "Appoggia il piede dietro sulla panca.",
+      "Porta il ginocchio dietro verso il pavimento.",
+      "Risali spingendo sul piede davanti."
+    ],
+    "caution": "Imparalo prima senza pesi."
+  },
+  "romanian_deadlift": {
+    "name": "Stacco rumeno",
+    "description": "Un movimento di cerniera delle anche che rinforza la parte posteriore delle gambe.",
+    "technique": [
+      "Sblocca le ginocchia e spingi il bacino indietro.",
+      "Tieni il bilanciere a contatto con le cosce.",
+      "Risali quando senti allungare i femorali."
+    ],
+    "caution": "La posizione della schiena non deve cambiare durante la serie."
+  },
+  "db_rdl": {
+    "name": "Stacco rumeno con manubri",
+    "description": "La cerniera delle anche con i manubri, facile da imparare e da caricare.",
+    "technique": [
+      "Tieni i manubri davanti alle cosce.",
+      "Spingi il bacino indietro con le ginocchia morbide.",
+      "Contrai i glutei per risalire."
+    ],
+    "caution": "Smetti di scendere quando la schiena inizia a incurvarsi."
+  },
+  "kb_deadlift": {
+    "name": "Stacco con kettlebell",
+    "description": "Uno stacco da terra con il peso tra i piedi.",
+    "technique": [
+      "Mettiti con il kettlebell tra i piedi.",
+      "Piega le anche, afferra e metti in tensione prima di sollevare.",
+      "Alzati del tutto senza inclinarti indietro."
+    ],
+    "caution": "Se non arrivi al peso con la schiena piatta, appoggialo su un rialzo."
+  },
+  "glute_bridge": {
+    "name": "Ponte glutei",
+    "description": "Un'estensione delle anche da fare a terra.",
+    "technique": [
+      "Sdraiati con le ginocchia piegate.",
+      "Spingi sui talloni per sollevare il bacino.",
+      "Tieni la posizione in alto per due secondi."
+    ],
+    "caution": "Chiudi il movimento con i glutei, non con la zona lombare."
+  },
+  "hip_thrust": {
+    "name": "Hip thrust con bilanciere",
+    "description": "Un'estensione delle anche con carico, con le spalle sulla panca.",
+    "technique": [
+      "Appoggia le scapole sulla panca e metti un'imbottitura sul bilanciere.",
+      "Spingi il bacino in alto fino ad allinearlo.",
+      "Scendi con controllo."
+    ],
+    "caution": "In alto, tieni le costole basse."
+  },
+  "leg_curl": {
+    "name": "Leg curl da seduto",
+    "description": "Isola i femorali.",
+    "technique": [
+      "Allinea il ginocchio con il perno della macchina.",
+      "Piega le gambe in modo fluido.",
+      "Torna indietro in tre secondi."
+    ],
+    "caution": "Usa un'ampiezza di movimento comoda per le tue ginocchia."
+  },
+  "band_leg_curl": {
+    "name": "Leg curl con elastico",
+    "description": "Un curl per i femorali contro la resistenza di un elastico.",
+    "technique": [
+      "Fissa l'elastico in basso e passalo intorno alle caviglie.",
+      "Porta i talloni verso di te.",
+      "Torna lentamente."
+    ],
+    "caution": "Controlla che l'elastico non sia usurato prima di ogni allenamento."
+  },
+  "slider_curl": {
+    "name": "Leg curl a terra con asciugamano",
+    "description": "Un curl per i femorali a terra, con un asciugamano su una superficie liscia.",
+    "technique": [
+      "Solleva il bacino a ponte con i talloni sull'asciugamano.",
+      "Fai scivolare lentamente i piedi in avanti.",
+      "Richiamali tenendo il bacino alto."
+    ],
+    "caution": "Allontana i piedi solo fin dove riesci a controllare il movimento."
+  },
+  "calf_raise": {
+    "name": "Calf raise in piedi",
+    "description": "Rinforza i polpacci e la stabilità delle caviglie.",
+    "technique": [
+      "Mettiti sul bordo di un gradino.",
+      "Sali sulle punte.",
+      "Scendi in tre secondi."
+    ],
+    "caution": "Tieniti a un corrimano per l'equilibrio."
+  },
+  "bench_press": {
+    "name": "Panca piana con bilanciere",
+    "description": "La distensione con bilanciere per la forza della parte alta del corpo.",
+    "technique": [
+      "Porta le scapole indietro e in basso.",
+      "Scendi fino a metà petto.",
+      "Spingi in alto sopra le spalle."
+    ],
+    "caution": "Fatti assistere da qualcuno o usa i fermi di sicurezza."
+  },
+  "db_bench": {
+    "name": "Panca piana con manubri",
+    "description": "Una distensione per il petto in cui ogni braccio lavora da solo.",
+    "technique": [
+      "Parti con i manubri sopra le spalle.",
+      "Scendi con i gomiti a circa 45 gradi.",
+      "Spingi in alto senza farli sbattere."
+    ],
+    "caution": "Chiedi aiuto per portare in posizione i manubri più pesanti."
+  },
+  "push_up": {
+    "name": "Piegamenti sulle braccia",
+    "description": "Una spinta per tutto il corpo che puoi adattare ovunque.",
+    "technique": [
+      "Forma una linea retta dalla testa ai talloni.",
+      "Porta il petto tra le mani.",
+      "Spingi il pavimento lontano da te."
+    ],
+    "caution": "Se il bacino cede, appoggia le mani su una panca."
+  },
+  "chest_press_machine": {
+    "name": "Chest press alla macchina",
+    "description": "Una spinta guidata e facile da regolare.",
+    "technique": [
+      "Regola le impugnature all'altezza di metà petto.",
+      "Spingi senza alzare le spalle.",
+      "Torna lentamente."
+    ],
+    "caution": "Regola il sedile prima di aggiungere carico."
+  },
+  "floor_press": {
+    "name": "Floor press con manubri",
+    "description": "Una distensione sdraiati a terra, delicata per le spalle.",
+    "technique": [
+      "Sdraiati con le ginocchia piegate.",
+      "Scendi finché la parte alta delle braccia tocca il pavimento.",
+      "Fai una pausa, poi spingi."
+    ],
+    "caution": "Appoggia le braccia a terra con delicatezza."
+  },
+  "band_chest_press": {
+    "name": "Chest press con elastico",
+    "description": "Una spinta in piedi contro un elastico.",
+    "technique": [
+      "Fissa l'elastico dietro di te all'altezza del petto.",
+      "Spingi in avanti con le costole basse.",
+      "Torna lentamente."
+    ],
+    "caution": "Assicurati che l'ancoraggio sia ben saldo."
+  },
+  "db_shoulder_press": {
+    "name": "Lento avanti con manubri",
+    "description": "Una spinta sopra la testa con un percorso naturale delle braccia.",
+    "technique": [
+      "Parti all'altezza delle spalle.",
+      "Spingi in alto e leggermente verso l'interno.",
+      "Scendi fino alle orecchie."
+    ],
+    "caution": "Non inarcare la zona lombare per chiudere una ripetizione."
+  },
+  "landmine_press": {
+    "name": "Landmine press in mezzo ginocchio",
+    "description": "Una spinta inclinata, più delicata per le spalle rigide.",
+    "technique": [
+      "Incastra un'estremità del bilanciere in un angolo.",
+      "Appoggia un ginocchio a terra.",
+      "Spingi in alto e in avanti."
+    ],
+    "caution": "Proteggi il muro e blocca l'estremità del bilanciere."
+  },
+  "shoulder_machine": {
+    "name": "Shoulder press alla macchina",
+    "description": "Una spinta sopra la testa guidata.",
+    "technique": [
+      "Regola le impugnature all'altezza delle orecchie.",
+      "Spingi senza bloccare di colpo i gomiti.",
+      "Scendi con controllo."
+    ],
+    "caution": "Tieni la schiena contro lo schienale."
+  },
+  "pike_push_up": {
+    "name": "Pike push-up",
+    "description": "Una spinta per le spalle a corpo libero.",
+    "technique": [
+      "Alza il bacino formando una V rovesciata.",
+      "Porta la testa verso le mani.",
+      "Spingi per risalire."
+    ],
+    "caution": "Piega le ginocchia se i femorali sono rigidi."
+  },
+  "band_overhead": {
+    "name": "Lento avanti con elastico",
+    "description": "Una spinta sopra la testa con l'elastico sotto i piedi.",
+    "technique": [
+      "Sali sull'elastico.",
+      "Spingi sopra la testa con le costole basse.",
+      "Scendi lentamente."
+    ],
+    "caution": "Controlla che l'elastico sia centrato sotto i piedi."
+  },
+  "wall_press": {
+    "name": "Piegamenti al muro",
+    "description": "Una spinta più facile per imparare a controllare le spalle.",
+    "technique": [
+      "Appoggia le mani al muro poco sopra l'altezza delle spalle.",
+      "Avvicina la fronte al muro.",
+      "Spingi per allontanarti."
+    ],
+    "caution": "Avvicinati al muro per rendere l'esercizio più facile."
+  },
+  "cable_row": {
+    "name": "Pulley basso",
+    "description": "Una trazione orizzontale per la parte centrale della schiena.",
+    "technique": [
+      "Siediti con la schiena dritta.",
+      "Tira verso le costole basse.",
+      "Lascia che le scapole vadano in avanti."
+    ],
+    "caution": "Evita di oscillare con il busto."
+  },
+  "db_row": {
+    "name": "Rematore con manubrio a un braccio",
+    "description": "Un rematore con appoggio, un lato alla volta.",
+    "technique": [
+      "Appoggiati con una mano a un sostegno stabile.",
+      "Porta il gomito verso l'anca.",
+      "Scendi fino al massimo allungamento."
+    ],
+    "caution": "Tieni il bacino in linea."
+  },
+  "barbell_row": {
+    "name": "Rematore con bilanciere",
+    "description": "Un rematore senza appoggi per una schiena forte.",
+    "technique": [
+      "Inclina il busto a circa 45 gradi.",
+      "Tira il bilanciere verso l'ombelico.",
+      "Scendi senza raddrizzarti."
+    ],
+    "caution": "Termina la serie quando la posizione della schiena cambia."
+  },
+  "band_row": {
+    "name": "Rematore con elastico",
+    "description": "Un rematore che puoi fare ovunque, con un punto di ancoraggio.",
+    "technique": [
+      "Fissa l'elastico all'altezza del petto.",
+      "Porta i gomiti indietro.",
+      "Fai una pausa, poi torna."
+    ],
+    "caution": "Controlla l'ancoraggio prima di ogni serie."
+  },
+  "towel_row": {
+    "name": "Rematore a terra da prono",
+    "description": "Un rematore a terra che non richiede attrezzi.",
+    "technique": [
+      "Sdraiati a pancia in giù con le braccia avanti.",
+      "Solleva leggermente il petto e porta i gomiti verso le costole.",
+      "Allunga di nuovo le braccia avanti."
+    ],
+    "caution": "Solleva il busto solo finché la schiena sta comoda."
+  },
+  "lat_pulldown": {
+    "name": "Lat machine",
+    "description": "Una trazione verticale che ti prepara alle trazioni alla sbarra.",
+    "technique": [
+      "Impugna poco più largo delle spalle.",
+      "Tira la barra verso la parte alta del petto.",
+      "Riportala su con controllo."
+    ],
+    "caution": "Non tirare mai dietro il collo."
+  },
+  "pull_up": {
+    "name": "Trazioni alla sbarra",
+    "description": "La trazione verticale a corpo libero.",
+    "technique": [
+      "Parti appeso, in modo controllato.",
+      "Porta il petto verso la sbarra.",
+      "Scendi completamente."
+    ],
+    "caution": "Fermati una o due ripetizioni prima del cedimento."
+  },
+  "assisted_pull_up": {
+    "name": "Trazioni assistite con elastico",
+    "description": "Una trazione con un elastico che sostiene parte del tuo peso.",
+    "technique": [
+      "Passa l'elastico sulla sbarra e infilaci un ginocchio.",
+      "Tirati su.",
+      "Scendi in tre secondi."
+    ],
+    "caution": "Esci dall'elastico con attenzione."
+  },
+  "band_pulldown": {
+    "name": "Lat pulldown con elastico",
+    "description": "Una trazione verticale con l'elastico fissato in alto.",
+    "technique": [
+      "Inginocchiati sotto l'ancoraggio.",
+      "Porta i gomiti verso i fianchi.",
+      "Torna lentamente."
+    ],
+    "caution": "Proteggi gli occhi: prima controlla l'elastico."
+  },
+  "db_pullover": {
+    "name": "Pullover con manubrio",
+    "description": "Una trazione da sdraiati che allena i dorsali senza sbarra.",
+    "technique": [
+      "Sdraiati con un manubrio sopra il petto.",
+      "Portalo dietro la testa con i gomiti morbidi.",
+      "Riportalo sopra il petto."
+    ],
+    "caution": "Usa un peso leggero e blocca bene i dischi."
+  },
+  "prone_y": {
+    "name": "Alzate a Y da prono",
+    "description": "Allena i muscoli che controllano le scapole.",
+    "technique": [
+      "Sdraiati a pancia in giù con le braccia a Y.",
+      "Solleva i pollici verso il soffitto.",
+      "Scendi lentamente."
+    ],
+    "caution": "Tieni il collo lungo."
+  },
+  "db_curl": {
+    "name": "Curl con manubri",
+    "description": "Lavoro diretto per i bicipiti.",
+    "technique": [
+      "Stai in piedi, dritto, con i gomiti lungo i fianchi.",
+      "Fai il curl senza oscillare.",
+      "Scendi in tre secondi."
+    ],
+    "caution": "Riduci il carico se ti serve lo slancio."
+  },
+  "triceps_pushdown": {
+    "name": "Push down ai cavi per tricipiti",
+    "description": "Lavoro diretto per i tricipiti.",
+    "technique": [
+      "Blocca i gomiti lungo i fianchi.",
+      "Distendi le braccia.",
+      "Torna a 90 gradi."
+    ],
+    "caution": "Tieni i polsi dritti."
+  },
+  "band_curl": {
+    "name": "Curl con elastico",
+    "description": "Lavoro per i bicipiti con l'elastico.",
+    "technique": [
+      "Sali sull'elastico.",
+      "Fai il curl verso l'alto.",
+      "Scendi lentamente."
+    ],
+    "caution": "Tieni l'elastico sempre in tensione."
+  },
+  "close_push_up": {
+    "name": "Piegamenti a presa stretta",
+    "description": "Un piegamento che sposta il lavoro sui tricipiti.",
+    "technique": [
+      "Metti le mani poco più strette delle spalle.",
+      "Scendi con i gomiti vicini al corpo.",
+      "Spingi per risalire."
+    ],
+    "caution": "Per facilitarlo, fallo sulle ginocchia o con le mani su una panca."
+  },
+  "lateral_raise": {
+    "name": "Alzate laterali con manubri",
+    "description": "Rinforza la parte laterale delle spalle.",
+    "technique": [
+      "Guida il movimento con i gomiti.",
+      "Fermati all'altezza delle spalle.",
+      "Scendi lentamente."
+    ],
+    "caution": "Resta leggero e controllato."
+  },
+  "face_pull": {
+    "name": "Face pull al cavo",
+    "description": "Compensa il lavoro di spinta.",
+    "technique": [
+      "Regola il cavo all'altezza del viso.",
+      "Tira verso la fronte.",
+      "Ruota le mani all'indietro."
+    ],
+    "caution": "Tieni le costole basse."
+  },
+  "band_pull_apart": {
+    "name": "Aperture con elastico",
+    "description": "Un esercizio semplice per la salute delle spalle.",
+    "technique": [
+      "Tieni l'elastico all'altezza del petto.",
+      "Allargalo aprendo le braccia.",
+      "Torna con controllo."
+    ],
+    "caution": "Tieni le spalle basse."
+  },
+  "wall_slide": {
+    "name": "Scivolamenti al muro",
+    "description": "Insegna alle scapole a muoversi bene.",
+    "technique": [
+      "Appoggia schiena e avambracci al muro.",
+      "Fai scivolare le braccia verso l'alto.",
+      "Falle scendere con le costole chiuse."
+    ],
+    "caution": "Resta in un'ampiezza di movimento senza dolore."
+  },
+  "plank": {
+    "name": "Plank",
+    "description": "Una tenuta per il tronco che contrasta l'inarcamento della schiena.",
+    "technique": [
+      "Metti i gomiti sotto le spalle.",
+      "Ruota leggermente il bacino in retroversione.",
+      "Respira con regolarità."
+    ],
+    "caution": "Fermati quando il bacino cede."
+  },
+  "side_plank": {
+    "name": "Plank laterale",
+    "description": "Una tenuta per la parte laterale del tronco.",
+    "technique": [
+      "Sovrapponi i piedi o piega le ginocchia.",
+      "Solleva il bacino.",
+      "Mantieni il corpo in linea retta."
+    ],
+    "caution": "Piega le ginocchia per renderlo più facile."
+  },
+  "dead_bug": {
+    "name": "Dead bug",
+    "description": "Allena il tronco a restare fermo mentre braccia e gambe si muovono.",
+    "technique": [
+      "Premi la zona lombare sul pavimento.",
+      "Allontana il braccio e la gamba opposti.",
+      "Torna e cambia lato."
+    ],
+    "caution": "Accorcia il movimento se la schiena si stacca."
+  },
+  "bird_dog": {
+    "name": "Bird dog",
+    "description": "Un esercizio di stabilità delicato, a quattro zampe.",
+    "technique": [
+      "Allunga un braccio e la gamba opposta.",
+      "Tieni per due secondi.",
+      "Cambia lato senza spostare il corpo."
+    ],
+    "caution": "Tieni il bacino in linea."
+  },
+  "pallof_press": {
+    "name": "Pallof press",
+    "description": "Resisti alla rotazione contro un cavo o un elastico.",
+    "technique": [
+      "Mettiti di fianco rispetto all'ancoraggio.",
+      "Spingi le mani dritte in avanti.",
+      "Tieni, poi torna."
+    ],
+    "caution": "Usa meno resistenza se il busto ruota."
+  },
+  "farmer_carry": {
+    "name": "Farmer walk",
+    "description": "Camminare dritti con i pesi lungo i fianchi.",
+    "technique": [
+      "Stai dritto con le spalle basse.",
+      "Fai passi brevi e rapidi.",
+      "Appoggia i pesi a terra con la schiena piatta."
+    ],
+    "caution": "Prima libera il percorso."
+  },
+  "hip_flexor_stretch": {
+    "name": "Allungamento dei flessori dell'anca",
+    "description": "Apre la parte anteriore delle anche dopo essere stato seduto o aver fatto squat.",
+    "technique": [
+      "Appoggia un ginocchio a terra.",
+      "Porta il bacino in retroversione.",
+      "Sposta delicatamente il peso in avanti."
+    ],
+    "caution": "Metti un cuscino sotto il ginocchio."
+  },
+  "thoracic_rotation": {
+    "name": "Rotazione toracica open book",
+    "description": "Ridà mobilità in rotazione alla parte alta della schiena.",
+    "technique": [
+      "Sdraiati su un fianco con le ginocchia piegate.",
+      "Apri il braccio in alto verso il lato opposto.",
+      "Seguilo con lo sguardo."
+    ],
+    "caution": "Muoviti solo fin dove stai comodo."
+  },
+  "ankle_rocks": {
+    "name": "Mobilità delle caviglie in affondo",
+    "description": "Migliora la mobilità delle caviglie che serve per lo squat.",
+    "technique": [
+      "Mettiti in ginocchio con un piede avanti.",
+      "Spingi il ginocchio oltre le punte dei piedi.",
+      "Tieni il tallone a terra."
+    ],
+    "caution": "Riduci il movimento se senti pizzicare."
+  },
+  "childs_pose": {
+    "name": "Respirazione nella posizione del bambino",
+    "description": "Una posizione rilassante per chiudere l'allenamento.",
+    "technique": [
+      "Siediti indietro sui talloni.",
+      "Allunga le braccia in avanti.",
+      "Respira lentamente gonfiando la schiena."
+    ],
+    "caution": "Se le ginocchia protestano, metti un cuscino sotto il bacino."
+  },
+  "bike_easy": {
+    "name": "Cardio leggero a ritmo costante",
+    "description": "Camminata, bici o vogatore a un ritmo che ti permette ancora di parlare.",
+    "technique": [
+      "Inizia piano.",
+      "Stabilizzati a un ritmo in cui riesci a dire frasi intere.",
+      "Rallenta nell'ultimo minuto."
+    ],
+    "caution": "Rallenta se non riesci a parlare comodamente."
+  },
+  "crunch": {
+    "name": "Crunch",
+    "description": "Una breve flessione della parte alta del corpo che lavora la parte anteriore degli addominali.",
+    "technique": [
+      "Sdraiati con le ginocchia piegate e le mani vicino alle orecchie.",
+      "Stacca le scapole da terra.",
+      "Scendi lentamente senza lasciarti cadere."
+    ],
+    "caution": "Guarda il soffitto e non tirare mai il collo."
+  },
+  "reverse_crunch": {
+    "name": "Crunch inverso",
+    "description": "Porta il bacino verso le costole per lavorare la parte bassa degli addominali.",
+    "technique": [
+      "Sdraiati con le ginocchia sopra le anche.",
+      "Arrotola il bacino staccandolo da terra.",
+      "Riportalo giù lentamente."
+    ],
+    "caution": "Non slanciare le gambe. Riduci il movimento se la schiena si inarca."
+  },
+  "bicycle_crunch": {
+    "name": "Crunch bicicletta lento",
+    "description": "Aggiunge una torsione per far lavorare anche i fianchi.",
+    "technique": [
+      "Solleva spalle e ginocchia.",
+      "Ruota una spalla verso il ginocchio opposto.",
+      "Cambia lato lentamente."
+    ],
+    "caution": "Ruota partendo dalle costole, non dal collo."
+  },
+  "heel_taps": {
+    "name": "Tocchi ai talloni alternati",
+    "description": "Piccole flessioni laterali a terra per i fianchi dell'addome.",
+    "technique": [
+      "Sdraiati con le ginocchia piegate e le spalle appena staccate da terra.",
+      "Porta una mano verso il tallone.",
+      "Cambia lato con controllo."
+    ],
+    "caution": "Appoggia la testa tra una serie e l'altra se il collo si stanca."
+  },
+  "cable_crunch": {
+    "name": "Crunch al cavo in ginocchio",
+    "description": "Un crunch contro il cavo, così puoi aumentare il carico a piccoli passi.",
+    "technique": [
+      "Inginocchiati di fronte al cavo con la corda vicino alla testa.",
+      "Porta le costole verso il bacino.",
+      "Torna lentamente."
+    ],
+    "caution": "Fletti il tronco, non le anche, e inizia leggero."
+  },
+  "ab_machine": {
+    "name": "Crunch alla macchina",
+    "description": "Un crunch guidato con un carico regolabile.",
+    "technique": [
+      "Regola il sedile in modo che il perno sia allineato con la vita.",
+      "Fletti il busto in avanti con gli addominali.",
+      "Torna senza far cadere il peso."
+    ],
+    "caution": "Tieni un carico abbastanza leggero da poter fare una pausa in basso."
+  },
+  "lying_leg_raise": {
+    "name": "Sollevamento gambe da sdraiato",
+    "description": "Abbassa le gambe mentre gli addominali tengono ferma la schiena.",
+    "technique": [
+      "Sdraiati e premi la zona lombare sul pavimento.",
+      "Solleva le gambe fino a puntarle in alto.",
+      "Scendi solo finché la schiena resta aderente a terra."
+    ],
+    "caution": "Piega le ginocchia se la schiena si stacca dal pavimento."
+  },
+  "hanging_knee_raise": {
+    "name": "Sollevamento ginocchia alla sbarra",
+    "description": "Solleva le ginocchia mentre sei appeso alla sbarra.",
+    "technique": [
+      "Appenditi con le spalle attive.",
+      "Porta su le ginocchia e arrotola il bacino.",
+      "Scendi senza oscillare."
+    ],
+    "caution": "Fermati quando la presa o le spalle si stancano."
+  },
+  "treadmill_walk": {
+    "name": "Tapis roulant in salita",
+    "description": "Una camminata in salita a passo svelto che alza il battito con poco impatto.",
+    "technique": [
+      "Inizia in piano, poi aumenta la pendenza un po' alla volta.",
+      "Fai passi regolari con il petto alto.",
+      "Tieni un ritmo in cui riesci ancora a dire frasi intere."
+    ],
+    "caution": "Usa la clip di sicurezza e rallenta prima di scendere."
+  },
+  "stationary_bike": {
+    "name": "Cyclette",
+    "description": "Pedalata costante, delicata sulle articolazioni.",
+    "technique": [
+      "Regola la sella all'altezza dell'anca.",
+      "Pedala in modo fluido con le spalle rilassate.",
+      "Tieni un ritmo in cui riesci ancora a dire frasi intere."
+    ],
+    "caution": "Alza la sella se senti le ginocchia troppo chiuse."
+  },
+  "elliptical": {
+    "name": "Ellittica",
+    "description": "Cardio a basso impatto che fa lavorare insieme braccia e gambe.",
+    "technique": [
+      "Tieni tutto il piede sulla pedana.",
+      "Spingi e tira delicatamente le maniglie.",
+      "Tieni un ritmo in cui riesci ancora a dire frasi intere."
+    ],
+    "caution": "Tieniti alle maniglie fisse mentre sali e scendi."
+  },
+  "rowing_machine": {
+    "name": "Vogatore leggero",
+    "description": "Voga a ritmo costante che fa lavorare tutto il corpo.",
+    "technique": [
+      "Spingi prima con le gambe.",
+      "Inclinati leggermente indietro, poi tira verso le costole.",
+      "Torna con le braccia, poi il busto, poi le gambe."
+    ],
+    "caution": "Tieni la schiena lunga e rallenta se si stanca."
+  },
+  "stair_climber": {
+    "name": "Stair climber",
+    "description": "Salita costante che fa lavorare il cuore e i glutei.",
+    "technique": [
+      "Stai dritto con tutto il piede sul gradino.",
+      "Sali a un ritmo regolare.",
+      "Appoggia le mani leggermente sui corrimano."
+    ],
+    "caution": "Inizia piano e ferma i gradini prima di scendere."
+  },
+  "treadmill_jog": {
+    "name": "Corsa e camminata leggera",
+    "description": "Corsa leggera con pause di camminata, per aumentare la resistenza un passo alla volta.",
+    "technique": [
+      "Per iniziare cammina per tre minuti.",
+      "Corri piano per tre minuti, poi cammina per uno.",
+      "Ripeti e cammina negli ultimi tre minuti."
+    ],
+    "caution": "Cammina se senti dolore a ginocchia, stinchi o piedi."
+  },
+  "march_in_place": {
+    "name": "Marcia sul posto a basso impatto",
+    "description": "Marcia sul posto e passi laterali, per fare cardio senza attrezzi.",
+    "technique": [
+      "Marcia muovendo le braccia.",
+      "Passa ai passi laterali ogni minuto.",
+      "Tieni un ritmo in cui riesci ancora a dire frasi intere."
+    ],
+    "caution": "Tieni i passi bassi se ginocchia o anche protestano."
+  },
+  "cat_cow": {
+    "name": "Gatto e mucca",
+    "description": "Muove delicatamente la colonna, a quattro zampe.",
+    "technique": [
+      "Espira e arrotonda la schiena.",
+      "Inspira e lascia aprire il petto.",
+      "Passa lentamente da una posizione all'altra."
+    ],
+    "caution": "Resta in un'ampiezza di movimento che senti facile."
+  },
+  "hamstring_stretch": {
+    "name": "Allungamento dei femorali da sdraiato",
+    "description": "Allunga il retro della coscia con la colonna sostenuta.",
+    "technique": [
+      "Sdraiati e tieni una coscia.",
+      "Distendi quel ginocchio finché senti una leggera tensione.",
+      "Respira, poi cambia gamba."
+    ],
+    "caution": "Tieni il ginocchio leggermente piegato e non molleggiare."
+  }
+}
