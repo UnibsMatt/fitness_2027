@@ -36,9 +36,11 @@ DAIRY = CHEESE + (
     "bechamel, besciamella, quark, dulce de leche, curd, pesto, milk chocolate, ice cream, gelato"
 )
 GLUTEN = (
-    "gluten, glutine, wheat, frumento, grano, flour, farina, bread, pane, breadcrumbs, pangrattato, "
+    "gluten, glutine, wheat, frumento, grano, flour, farina, bread, pane, breadcrumbs, "
+    "pangrattato, "
     "pasta, spaghetti, penne, macaroni, lasagne, lasagna, linguine, fettuccine, tagliatelle, "
-    "noodles, vermicelli, orzo, gnocchi, couscous, cous cous, bulgur, semolina, semola, barley, rye, "
+    "noodles, vermicelli, orzo, gnocchi, couscous, cous cous, bulgur, semolina, semola, barley, "
+    "rye, "
     "segale, spelt, farro, kamut, seitan, malt, malto, beer, birra, ale, lager, stout, oats, oat, "
     "oatmeal, avena, crackers, biscuit, biscotti, cookie, cake, pastry, baguette, ciabatta, "
     "focaccia, pitta, pita, naan, brioche, croutons, soy sauce, worcestershire, stock cube"
@@ -60,7 +62,8 @@ CRUSTACEANS = (
 )
 MOLLUSCS = (
     "molluscs, mollusc, molluschi, squid, calamari, calamaro, octopus, polpo, cuttlefish, seppia, "
-    "mussel, cozza, clam, vongola, oyster, ostrica, scallop, capasanta, snail, lumaca, whelk, cockle"
+    "mussel, cozza, clam, vongola, oyster, ostrica, scallop, capasanta, snail, lumaca, whelk, "
+    "cockle"
 )
 NUTS = (
     "nuts, frutta a guscio, almond, mandorla, walnut, noce, noci, hazelnut, nocciola, cashew, "
@@ -73,7 +76,8 @@ SESAME = "sesame, sesamo, tahini, tahina, hummus, halva, gomasio, zaatar"
 STOCK = "stock, stock cube, bouillon, broth, brodo, dado"
 RED_MEAT = (
     "beef, manzo, bovino, veal, vitello, vitellone, pork, maiale, suino, lamb, agnello, mutton, "
-    "goat meat, venison, cervo, boar, cinghiale, bacon, pancetta, guanciale, ham, prosciutto, speck, "
+    "goat meat, venison, cervo, boar, cinghiale, bacon, pancetta, guanciale, ham, prosciutto, "
+    "speck, "
     "salami, salame, sausage, salsiccia, chorizo, pepperoni, mortadella, bresaola, nduja, lardons, "
     "lardo, steak, mince, minced meat, macinato, meatball, polpette, brisket, oxtail, hamburger, "
     "horse meat, cavallo"
@@ -112,6 +116,21 @@ ALLERGENS: dict[str, Group] = {
 }  # fmt: skip
 ALLERGENS["fish"] = Group(("pesci",), _split(FISH), frozenset({"fish"}))
 
+# Clear enough to state "contains X" from an ingredient list. Other groups use their names.
+LABEL_WORDS = {
+    "milk": _split("milk, latte, butter, burro, cream, panna, cheese, formaggio, yogurt, whey, "
+                   "lactose, lattosio, casein"),
+    "gluten": _split("gluten, glutine, wheat, frumento, grano, barley, rye, segale, spelt, farro, "
+                     "oats, avena, malt"),
+    "fish": _split(FISH),
+    "crustaceans": _split(CRUSTACEANS),
+    "molluscs": _split(MOLLUSCS),
+    "nuts": _split("nuts, frutta a guscio, almond, mandorla, walnut, hazelnut, nocciola, cashew, "
+                   "pecan, pistachio, pistacchio, macadamia, pine nut"),
+    "sesame": _split("sesame, sesamo, tahini, hummus"),
+    "soy": _split("soy, soia, tofu, tempeh"),
+}  # fmt: skip
+
 MEAT_GROUP = _group("meat, carne", MEAT, "", "meat")
 SEAFOOD = _group(
     "fish, pesce, seafood", f"{FISH}, {CRUSTACEANS}, {MOLLUSCS}", "fish, crustaceans, molluscs",
@@ -139,8 +158,10 @@ GROUPS: tuple[Group, ...] = (
     _group("red meat, carne rossa, carni rosse", RED_MEAT, "", "red_meat"),
     _group("white meat, carne bianca, poultry, pollame", POULTRY, "", "poultry"),
     _group("pork, maiale, suino, pig",
-           "bacon, ham, prosciutto, pancetta, guanciale, speck, salami, salame, sausage, salsiccia, "
-           "chorizo, pepperoni, mortadella, nduja, lardons, lardo, lard, strutto, gelatin, gelatine, "
+           "bacon, ham, prosciutto, pancetta, guanciale, speck, salami, salame, sausage, "
+           "salsiccia, "
+           "chorizo, pepperoni, mortadella, nduja, lardons, lardo, lard, strutto, gelatin, "
+           "gelatine, "
            "gelatina", "", "pork"),
     _group("beef, manzo, bovino", "veal, vitello, steak, brisket, oxtail, bresaola", "", "beef"),
     _group("cheese, formaggio", CHEESE, "", "cheese"),
@@ -177,7 +198,8 @@ GROUPS: tuple[Group, ...] = (
     _group("fruit, frutta", "", category="fruit"),
     _group("vegetables, verdura, verdure, ortaggi", "", category="vegetables"),
     _group("cereals, cereali, grains", "", category="grains"),
-    _group("alcohol, alcol, alcool", "wine, vino, beer, birra, brandy, rum, vodka, marsala, sherry, "
+    _group("alcohol, alcol, alcool", "wine, vino, beer, birra, brandy, rum, vodka, marsala, "
+    "sherry, "
            "liqueur, liquore, vermouth, port, whisky"),
     _group("ham, prosciutto", "speck, parma ham"),
     _group("bacon, pancetta", "guanciale, lardons"),
@@ -227,5 +249,72 @@ LOOKALIKES: dict[str, tuple[str, ...]] = {
 }  # fmt: skip
 
 FILLERS = frozenset(
-    ["no", "not", "any", "all", "every", "the", "some", "fresh", "raw", "products", "product", "allergy", "allergies", "allergic", "intolerance", "intolerant", "to", "anything", "everything", "with", "containing", "contains", "of", "kind", "kinds", "food", "foods", "my", "i", "cow", "vaccino", "senza", "niente", "nessun", "nessuna", "tutti", "tutte", "tutto", "il", "lo", "la", "gli", "le", "di", "del", "della", "dei", "delle", "al", "alla", "ai", "prodotti", "prodotto", "derivati", "allergia", "intolleranza", "allergico", "allergica", "intollerante", "fresco", "fresca", "freschi", "fresche", "crudo", "cruda", "cibi"]
+    [
+        "no",
+        "not",
+        "any",
+        "all",
+        "every",
+        "the",
+        "some",
+        "fresh",
+        "raw",
+        "products",
+        "product",
+        "allergy",
+        "allergies",
+        "allergic",
+        "intolerance",
+        "intolerant",
+        "to",
+        "anything",
+        "everything",
+        "with",
+        "containing",
+        "contains",
+        "of",
+        "kind",
+        "kinds",
+        "food",
+        "foods",
+        "my",
+        "i",
+        "cow",
+        "vaccino",
+        "senza",
+        "niente",
+        "nessun",
+        "nessuna",
+        "tutti",
+        "tutte",
+        "tutto",
+        "il",
+        "lo",
+        "la",
+        "gli",
+        "le",
+        "di",
+        "del",
+        "della",
+        "dei",
+        "delle",
+        "al",
+        "alla",
+        "ai",
+        "prodotti",
+        "prodotto",
+        "derivati",
+        "allergia",
+        "intolleranza",
+        "allergico",
+        "allergica",
+        "intollerante",
+        "fresco",
+        "fresca",
+        "freschi",
+        "fresche",
+        "crudo",
+        "cruda",
+        "cibi",
+    ]
 )

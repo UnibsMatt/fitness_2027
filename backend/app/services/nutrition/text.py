@@ -70,9 +70,7 @@ def positions(text: Words, phrase: Words, language: str) -> list[int]:
     return [
         start
         for start in range(len(text) - size + 1)
-        if all(
-            not wanted[n].isdisjoint(forms(text[start + n], language)) for n in range(size)
-        )
+        if all(not wanted[n].isdisjoint(forms(text[start + n], language)) for n in range(size))
     ]
 
 

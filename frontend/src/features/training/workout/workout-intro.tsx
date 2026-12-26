@@ -13,6 +13,7 @@ import { targetText } from "./set-logic";
 export function WorkoutIntro({ workout }: { workout: Workout }) {
   const start = useStartWorkout(workout.id);
   const missed = workout.status === "missed";
+  const later = !missed && workout.scheduled_on > todayIso(); // the server only starts workouts from their day on
   return (
     <Page
       title={workout.title}
@@ -28,17 +29,20 @@ export function WorkoutIntro({ workout }: { workout: Workout }) {
         </div>
         <Notices notices={workout.notices} />
         {missed && <p>This one wasn't done, and that's fine. Pick up with the next workout in your plan.</p>}
-        {!missed && workout.scheduled_on > todayIso() && (
-          <p className="text-muted-foreground">Planned for later. Resting until then is part of the plan.</p>
+        {later ? (
+          <p className="text-muted-foreground">
+            You can start this on {formatDate(workout.scheduled_on, "long")}. Resting until then is part of the plan.
+          </p>
+        ) : (
+          <Button
+            className="h-14 w-full text-lg"
+            variant={missed ? "outline" : "default"}
+            disabled={start.isPending}
+            onClick={() => start.mutate()}
+          >
+            {start.isPending ? "Starting…" : missed ? "Do it anyway" : "Start workout"}
+          </Button>
         )}
-        <Button
-          className="h-14 w-full text-lg"
-          variant={missed ? "outline" : "default"}
-          disabled={start.isPending}
-          onClick={() => start.mutate()}
-        >
-          {start.isPending ? "Starting…" : missed ? "Do it anyway" : "Start workout"}
-        </Button>
         <ol className="divide-y rounded-card border bg-card">
           {workout.exercises.map((entry) => (
             <li key={entry.id}>

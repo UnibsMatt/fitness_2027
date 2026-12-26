@@ -8,7 +8,7 @@ const TAB = "flex min-h-14 w-full min-w-0 flex-col items-center justify-center g
 
 export function TabBar() {
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t bg-background pb-safe lg:hidden">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t bg-background pb-safe lg:hidden print:hidden">
       <ul className="grid grid-cols-5">
         {TAB_ITEMS.map((item) => <li key={item.to}><TabLink {...item} /></li>)}
         <li><MoreSheet /></li>

@@ -19,7 +19,7 @@ export function GymSection() {
       <Choice
         name="equipment"
         legend="What can you use there?"
-        hint="Nothing at all is fine too: you'll get bodyweight exercises."
+        hint="At home without equipment? Leave this empty and you'll get bodyweight exercises."
         options={EQUIPMENT}
         multiple
       />

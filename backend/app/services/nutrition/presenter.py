@@ -92,7 +92,9 @@ class View:
         self._summaries: dict[uuid.UUID, RecipeSummary] = {}
 
     def food(self, food: Food) -> FoodOut:
-        columns = {name: getattr(food, name) for name in FoodOut.model_fields if hasattr(food, name)}
+        columns = {
+            name: getattr(food, name) for name in FoodOut.model_fields if hasattr(food, name)
+        }
         return FoodOut(
             **columns,
             per_100g=nutrition.per_100g(food.nutrients, self.show_energy),
@@ -244,7 +246,9 @@ def meals_for_day(
 def first_active_day(plan: MealPlan, timezone: str | None) -> date:
     """A plan made midweek only counts from the day it was made."""
     made = plan.created_at.astimezone(ZoneInfo(timezone or DEFAULT_TIMEZONE)).date()
-    return made if plan.week_start < made <= plan.week_start + timedelta(days=6) else plan.week_start
+    return (
+        made if plan.week_start < made <= plan.week_start + timedelta(days=6) else plan.week_start
+    )
 
 
 def adherence(db: Session, user_id: uuid.UUID, start: date, end: date) -> float | None:

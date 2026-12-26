@@ -65,9 +65,7 @@ class Week:
 
 
 class Chooser:
-    def __init__(
-        self, db: Session, ctx: UserContext, exclusions: Exclusions, week_start: date
-    ):
+    def __init__(self, db: Session, ctx: UserContext, exclusions: Exclusions, week_start: date):
         self.profile = ctx.profile
         self.exclusions = exclusions
         self.week_start = week_start
@@ -129,7 +127,9 @@ class Chooser:
         pool = [c for c in self.candidates.values() if kind in c.recipe.slots]
         rng = random.Random(f"{self.seed}:{day}:{slot}")
         jitter = {c.id: rng.random() * 1.5 for c in sorted(pool, key=lambda c: c.recipe.key)}
-        decided = [self.candidates.get(r.id) for (_, s), r in week.chosen.items() if s in MAIN_SLOTS]
+        decided = [
+            self.candidates.get(r.id) for (_, s), r in week.chosen.items() if s in MAIN_SLOTS
+        ]
         mains = [c for c in decided if c]
 
         def score(candidate: Candidate) -> tuple:
@@ -140,7 +140,7 @@ class Chooser:
         return sorted(pool, key=score)
 
     def _strain(self, week: Week, day: date, slot: str, c: Candidate, mains: list) -> int:
-        """Which preferences a choice would break. Zero for most; higher only if nothing else fits."""
+        """The preferences a choice would break; above zero only when nothing better fits."""
         yesterday, tomorrow = day - timedelta(days=1), day + timedelta(days=1)
         near = week.on(yesterday) | week.on(tomorrow)
         if day == week.start:

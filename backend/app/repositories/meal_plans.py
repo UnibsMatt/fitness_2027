@@ -20,9 +20,7 @@ from app.models import (
 
 MEAL = (
     selectinload(Meal.ingredients).selectinload(MealIngredient.food),
-    selectinload(Meal.recipe)
-    .selectinload(Recipe.ingredients)
-    .selectinload(RecipeIngredient.food),
+    selectinload(Meal.recipe).selectinload(Recipe.ingredients).selectinload(RecipeIngredient.food),
 )
 DAYS = selectinload(MealPlan.days).selectinload(MealPlanDay.meals).options(*MEAL)
 
@@ -120,9 +118,7 @@ def shopping_item(db: Session, user_id: uuid.UUID, item_id: uuid.UUID) -> Shoppi
     )
 
 
-def prep_task(
-    db: Session, user_id: uuid.UUID, task_id: uuid.UUID
-) -> tuple[PrepTask, date] | None:
+def prep_task(db: Session, user_id: uuid.UUID, task_id: uuid.UUID) -> tuple[PrepTask, date] | None:
     row = db.execute(
         select(PrepTask, MealPlan.week_start)
         .join(MealPlan, MealPlan.id == PrepTask.plan_id)

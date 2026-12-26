@@ -100,10 +100,11 @@ def test_change_password_and_delete_account(make_user, db):
     wrong = {"current_password": "nope", "new_password": "another password"}
     assert client.post("/api/users/me/password", json=wrong).status_code == 400
     assert client.request("DELETE", "/api/users/me", json={"password": "no"}).status_code == 400
+    user_id = ctx.user.id
     ok = client.request("DELETE", "/api/users/me", json={"password": PASSWORD})
     assert ok.status_code == 204
     db.expire_all()
-    assert db.scalar(select(User).where(User.id == ctx.user.id)) is None
+    assert db.scalar(select(User).where(User.id == user_id)) is None
 
 
 def test_login_is_rate_limited(new_client, monkeypatch):

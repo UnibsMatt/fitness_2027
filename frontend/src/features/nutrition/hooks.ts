@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import type { Meal, MealDetail, MealPlan } from "@/types/api";
+import type { Dashboard, Meal, MealDetail, MealPlan } from "@/types/api";
 
 import * as foodApi from "./api";
 import { errorText } from "./error-text";
@@ -48,6 +48,11 @@ export function useCompleteMeal() {
   const show = (id: string, completed: boolean) => {
     client.setQueriesData<MealPlan | null>({ queryKey: ["meal-plan"] }, (plan) => replaceMeal(plan, { id, completed }));
     client.setQueryData<MealDetail>(["meal", id], (meal) => (meal ? { ...meal, completed } : meal));
+    client.setQueryData<Dashboard>(
+      ["dashboard"],
+      (today) =>
+        today && { ...today, meals: today.meals.map((meal) => (meal.id === id ? { ...meal, completed } : meal)) },
+    );
   };
   return useMutation({
     mutationFn: ({ id, completed }: { id: string; completed: boolean }) => foodApi.setMealCompleted(id, completed),
@@ -55,6 +60,7 @@ export function useCompleteMeal() {
       await Promise.all([
         client.cancelQueries({ queryKey: ["meal-plan"] }),
         client.cancelQueries({ queryKey: ["meal", id] }),
+        client.cancelQueries({ queryKey: ["dashboard"] }),
       ]);
       show(id, completed);
     },

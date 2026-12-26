@@ -1,5 +1,5 @@
 key|name|name_it|category|fdc_id|allergens|tags|contains|sub_group|color|unit|aliases
-pasta|Durum wheat pasta|Pasta di semola|grains|168927|gluten|wheat;pasta||pasta|#e8c874||spaghetti;penne;fusilli;rigatoni;linguine;tagliatelle;farfalle;macaroni;penne rigate;fettuccine
+pasta|Durum wheat pasta|Pasta di semola|grains|168927|gluten|wheat;pasta||pasta|#e8c874||spaghetti;penne;fusilli;rigatoni;linguine;farfalle;macaroni;penne rigate
 pasta_wholewheat|Wholewheat pasta|Pasta integrale|grains|@pasta whole-wheat dry|gluten|wheat;pasta||pasta|#b98a55||whole wheat pasta;wholemeal pasta
 pasta_gf|Gluten-free corn pasta|Pasta di mais senza glutine|grains|168899||pasta;corn;maize|sweetcorn|pasta|#f0c84a||corn pasta
 rice|Carnaroli-style rice|Riso|grains|169760||rice||grain|#f2ecdb||arborio rice;risotto rice;white rice;carnaroli
@@ -110,7 +110,7 @@ chia|Chia seeds|Semi di chia|other|170554||seeds||seeds|#5d5753||
 flaxseed|Ground flaxseed|Semi di lino|other|169414||seeds||seeds|#8a5a34||
 sesame|Sesame seeds|Semi di sesamo|other|170150|sesame|seeds||seeds|#e6d6ad||
 tahini|Tahini|Tahina|other|168604|sesame|seeds|sesame|spread|#d0b27c||
-olive_oil|Extra virgin olive oil|Olio extravergine d'oliva|other|171413|||olives|oil|#b7a52b|tbsp:13.5|olive oil;extra virgin olive oil
+olive_oil|Extra virgin olive oil|Olio extravergine d'oliva|other|171413||||oil|#b7a52b|tbsp:13.5|olive oil;extra virgin olive oil
 honey|Honey|Miele|other|169640||honey||sweetener|#e0a030||
 maple_syrup|Maple syrup|Sciroppo d'acero|other|169661||||sweetener|#a85c20||
 jam|Fruit preserve|Confettura di frutta|other|169641|sulphites||strawberries|sweetener|#a92a3c||jam

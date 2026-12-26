@@ -172,6 +172,8 @@ def check_item(db: Session, ctx: UserContext, item_id: uuid.UUID, checked: bool)
 def delete_item(db: Session, ctx: UserContext, item_id: uuid.UUID) -> None:
     item = _item(db, ctx, item_id)
     if not item.is_manual:
-        raise DomainError("This comes from your meal plan. Tick it off, or change the meal instead.")
+        raise DomainError(
+            "This comes from your meal plan. Tick it off, or change the meal instead."
+        )
     db.delete(item)
     db.commit()

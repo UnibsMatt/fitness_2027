@@ -44,7 +44,8 @@ def _replace_exclusions(db: Session, user: User, data: ExclusionsIO) -> None:
 
 def save_exclusions(db: Session, ctx: UserContext, data: ExclusionsIO) -> ExclusionsIO:
     _replace_exclusions(db, ctx.user, data)
-    db.commit()
+    db.flush()
+    # Commits the new rules and the replaced meals together, so unsafe meals can never remain.
     planner.reconcile_exclusions(db, ctx)
     return read_exclusions(db, ctx.user)
 
@@ -75,14 +76,17 @@ def save_profile(db: Session, user: User, data: ProfileInput) -> ProfileOut:
     db.execute(delete(FitnessGoal).where(FitnessGoal.user_id == user.id))
     db.add_all(FitnessGoal(user_id=user.id, kind=goal) for goal in data.goals)
     _replace_exclusions(db, user, data)
-    db.commit()
+    db.flush()
     db.expire(user)
 
     ctx = user_context(user)
+    if is_new:
+        db.commit()
+    else:
+        # Commits the new rules and the replaced meals together, so unsafe meals can never remain.
+        planner.reconcile_exclusions(db, ctx)
     if before and before != {name: getattr(profile, name) for name in TRAINING_FIELDS}:
         plans.rebuild_upcoming(db, ctx)
-    if not is_new:
-        planner.reconcile_exclusions(db, ctx)
     return read_profile(db, ctx)
 
 

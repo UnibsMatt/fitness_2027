@@ -6,7 +6,7 @@ import { NotificationsPopover } from "./notifications-popover";
 
 export function SideRail() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col overflow-y-auto border-r px-3 py-5 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-60 print:hidden shrink-0 flex-col overflow-y-auto border-r px-3 py-5 lg:flex">
       <div className="mb-6 flex items-center justify-between pl-3">
         <Link to="/" aria-label="Fiveplate, today"><Brand className="text-lg" /></Link>
         <NotificationsPopover />

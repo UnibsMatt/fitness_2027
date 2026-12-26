@@ -29,7 +29,12 @@ export function SwapSheet({ workoutId, entry, open, onClose }: SwapSheetProps) {
           <SheetTitle>Swap {entry.exercise.name}</SheetTitle>
           <SheetDescription>These train the same movement with what you have.</SheetDescription>
         </SheetHeader>
-        {open && <SwapForm workoutId={workoutId} entry={entry} onClose={onClose} />}
+        {open &&
+          (entry.sets.length > 0 ? (
+            <p>You already logged sets here. Remove them first if you want to swap.</p>
+          ) : (
+            <SwapForm workoutId={workoutId} entry={entry} onClose={onClose} />
+          ))}
       </SheetContent>
     </Sheet>
   );
@@ -78,9 +83,6 @@ function SwapForm({ workoutId, entry, onClose }: Omit<SwapSheetProps, "open">) {
         options={alternatives.data.map((item) => ({ value: item.id, label: item.name, detail: item.description }))}
       />
       <ChoiceList legend="Use it in" name="scope" value={scope} onChange={setScope} options={SCOPES} />
-      {entry.sets.length > 0 && (
-        <p className="text-sm text-muted-foreground">You already logged sets here. Swap before the first set if you can.</p>
-      )}
       <Button
         className="h-12 w-full"
         disabled={!replacement || isPending}

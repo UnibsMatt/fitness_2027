@@ -44,7 +44,7 @@ export function SetForm({ entry, setNumber, onSave, onCancel }: SetFormProps) {
       {usesWeight(exercise) && (
         <NumberStepper
           label="Weight in kg"
-          hint="optional"
+          hint={exercise.load_kind === "dumbbell" ? "one dumbbell, optional" : "optional"}
           value={weight}
           onChange={setWeight}
           step={weightStep(exercise)}

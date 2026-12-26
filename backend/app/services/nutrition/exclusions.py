@@ -15,12 +15,15 @@ from app.services.nutrition.vocabulary import (
     DIETS,
     FILLERS,
     GROUPS,
+    LABEL_WORDS,
     LOOKALIKES,
     Group,
 )
 
 UNCONFIRMED = "Allergens not confirmed"
-WATER = tuple(words(w) for w in ("water", "boiling water", "cold water", "hot water", "ice", "acqua"))
+WATER = tuple(
+    words(w) for w in ("water", "boiling water", "cold water", "hot water", "ice", "acqua")
+)
 
 
 class FoodLike(Protocol):
@@ -113,13 +116,19 @@ def _names(food: FoodLike) -> tuple[Words, ...]:
     return tuple(words(n) for n in (food.key, food.name, food.name_it, *food.aliases) if n)
 
 
-def infer_allergens(text: str) -> set[str]:
-    """Allergens a text gives away. Finding none proves nothing."""
+def infer_allergens(text: str, declared_only: bool = False) -> set[str]:
+    """Allergens a text gives away. Finding none proves nothing.
+
+    `declared_only` keeps to the plain words for each allergen, which is precise enough to show.
+    """
     tokens = words(text)
     return {
         allergen
         for allergen, group in ALLERGENS.items()
-        if any(mentions(tokens, words(word)) for word in group.words)
+        if any(
+            mentions(tokens, words(word))
+            for word in (LABEL_WORDS.get(allergen, group.names) if declared_only else group.words)
+        )
     }
 
 
