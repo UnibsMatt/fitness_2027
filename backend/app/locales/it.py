@@ -286,6 +286,7 @@ TRAINING = {
     "This week can't be reviewed right now.":
         "In questo momento non puoi fare la revisione di questa settimana.",
     "Start a challenge to get a report.": "Inizia un percorso per avere un resoconto.",
+    "You don't have a challenge to print yet.": "Non hai ancora un percorso da stampare.",
 }  # fmt: skip
 
 PROFILE = {
