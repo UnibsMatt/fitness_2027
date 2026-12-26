@@ -116,7 +116,9 @@ def make_user(db, new_client):
             return client, None
         response = client.put("/api/profile", json=profile | overrides)
         assert response.status_code == 200, response.text
-        return client, user_context(db.get(User, uuid.UUID(client.get("/api/users/me").json()["id"])))
+        return client, user_context(
+            db.get(User, uuid.UUID(client.get("/api/users/me").json()["id"]))
+        )
 
     return create
 

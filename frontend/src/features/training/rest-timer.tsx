@@ -26,27 +26,25 @@ function Timer({ seconds, onDone, autoStart = false }: RestTimerProps) {
 
   return (
     <section aria-label="Rest timer" className="flex items-center gap-4">
-      <ProgressDisc value={timer.totalMs ? timer.leftMs / timer.totalMs : 0} label="Rest left" size={84}>
-        <span role="timer" aria-live="off" className="text-lg font-semibold tabular-nums">
-          {formatClock(left)}
-        </span>
+      <ProgressDisc value={timer.totalMs ? timer.leftMs / timer.totalMs : 0} label={`${formatClock(left)} of rest left`} size={84}>
+        <span className="text-lg">{formatClock(left)}</span>
       </ProgressDisc>
       <div className="min-w-0 flex-1 space-y-2">
         <p className="text-sm text-muted-foreground">{statusText(timer)}</p>
         <div className="flex flex-wrap gap-2">
           {timer.running ? (
-            <Button size="icon" className="size-11" onClick={timer.pause} aria-label="Pause rest">
+            <Button size="icon" onClick={timer.pause} aria-label="Pause rest">
               <Pause aria-hidden />
             </Button>
           ) : (
-            <Button size="icon" className="size-11" onClick={timer.start} disabled={timer.done} aria-label="Start rest">
+            <Button size="icon" onClick={timer.start} disabled={timer.done} aria-label="Start rest">
               <Play aria-hidden />
             </Button>
           )}
-          <Button variant="outline" className="h-11 px-3" onClick={() => timer.extend(15)} aria-label="Add 15 seconds">
+          <Button variant="outline" className="px-3" onClick={() => timer.extend(15)} aria-label="Add 15 seconds">
             +15 s
           </Button>
-          <Button variant="ghost" size="icon" className="size-11" onClick={timer.reset} aria-label="Reset rest">
+          <Button variant="ghost" size="icon" onClick={timer.reset} aria-label="Reset rest">
             <RotateCcw aria-hidden />
           </Button>
         </div>

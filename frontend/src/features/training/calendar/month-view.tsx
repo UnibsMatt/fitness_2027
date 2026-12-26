@@ -17,7 +17,7 @@ interface MonthViewProps {
 export function MonthView({ weeks, onOpenWeek }: MonthViewProps) {
   return (
     <div className="space-y-4">
-      <div className="rounded-[14px] border bg-card p-2 sm:p-5">
+      <div className="rounded-card border bg-card p-2 sm:p-5">
         <div aria-hidden className="grid grid-cols-7 text-center text-sm text-muted-foreground">
           {WEEKDAYS.map((day) => (
             <span key={day}>{day}</span>
@@ -28,7 +28,7 @@ export function MonthView({ weeks, onOpenWeek }: MonthViewProps) {
             <button
               type="button"
               onClick={() => onOpenWeek(week.number)}
-              className="flex min-h-11 w-full items-center rounded-[10px] px-2 text-left hover:bg-raised"
+              className="flex min-h-11 w-full items-center rounded-control px-2 text-left hover:bg-raised"
               aria-label={`Open week ${week.number}`}
             >
               <WeekLabel week={week} />
@@ -53,7 +53,7 @@ function DayCell({ day }: { day: CalendarDay }) {
       <span
         aria-hidden
         className={cn(
-          "grid h-6 min-w-6 place-items-center rounded-full px-1 text-sm tabular-nums",
+"grid h-6 min-w-6 place-items-center rounded-full px-1 text-sm tabular-nums",
           day.isToday ? "bg-foreground font-semibold text-background" : "text-muted-foreground",
         )}
       >
@@ -63,7 +63,7 @@ function DayCell({ day }: { day: CalendarDay }) {
       <span className="sr-only">{description}</span>
     </>
   );
-  const className = "flex min-h-18 flex-col items-center justify-center gap-1 rounded-[10px] py-1";
+  const className = "flex min-h-18 flex-col items-center justify-center gap-1 rounded-control py-1";
   return (
     <li aria-current={day.isToday ? "date" : undefined}>
       {day.workout ? (

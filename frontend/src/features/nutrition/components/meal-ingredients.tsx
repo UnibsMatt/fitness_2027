@@ -82,11 +82,13 @@ export function MealIngredients({ meal }: { meal: MealDetail }) {
               )}
               {ingredient.grams !== null && (
                 <GramsField
-                  key={`${ingredient.food_id}-${ingredient.grams}-${change.failureCount}`}
+                  key={`${ingredient.food_id}-${ingredient.grams}`}
                   name={ingredient.name}
                   grams={ingredient.grams}
                   disabled={change.isPending}
-                  onCommit={(grams) => change.mutate({ ingredientId: ingredient.id, change: { grams } })}
+                  onCommit={(grams, reset) =>
+                    change.mutate({ ingredientId: ingredient.id, change: { grams } }, { onError: reset })
+                  }
                 />
               )}
             </li>

@@ -13,7 +13,7 @@ export function Upcoming({ weeks, today }: { weeks: CalendarWeek[]; today: strin
   return (
     <aside className="space-y-4">
       {todayEntry && (
-        <section aria-labelledby="today-heading" className="rounded-[14px] border bg-card p-4">
+        <section aria-labelledby="today-heading" className="rounded-card border bg-card p-4">
           <h2 id="today-heading" className="font-semibold">
             Today
           </h2>
@@ -27,13 +27,13 @@ export function Upcoming({ weeks, today }: { weeks: CalendarWeek[]; today: strin
             </p>
           </div>
           {todayEntry.workout && (
-            <Button asChild className="mt-3 h-11 w-full">
+            <Button asChild className="mt-3 w-full">
               <Link to={`/training/workouts/${todayEntry.workout.id}`}>{actionLabel(todayEntry.workout)}</Link>
             </Button>
           )}
         </section>
       )}
-      <section aria-labelledby="upcoming-heading" className="rounded-[14px] border bg-card p-4">
+      <section aria-labelledby="upcoming-heading" className="rounded-card border bg-card p-4">
         <h2 id="upcoming-heading" className="font-semibold">
           Coming up
         </h2>

@@ -14,7 +14,7 @@ import { WeekLabel } from "./week-label";
 export function WeekView({ week, today }: { week: CalendarWeek; today: string }) {
   const [moving, setMoving] = useState<WorkoutSummary | null>(null);
   return (
-    <section aria-label={`Week ${week.number}`} className="rounded-[14px] border bg-card">
+    <section aria-label={`Week ${week.number}`} className="rounded-card border bg-card">
       <div className="border-b p-4">
         <WeekLabel week={week} />
         {week.isDeload && (
@@ -65,7 +65,7 @@ function DayRow({ day, onMove }: { day: CalendarDay; onMove?: (workout: WorkoutS
         )}
       </div>
       {workout && onMove && (
-        <Button variant="outline" className="h-11" onClick={() => onMove(workout)} aria-label={`Move ${workout.title}`}>
+        <Button variant="outline" onClick={() => onMove(workout)} aria-label={`Move ${workout.title}`}>
           <CalendarClock aria-hidden />
           <span className="max-sm:sr-only">Move</span>
         </Button>

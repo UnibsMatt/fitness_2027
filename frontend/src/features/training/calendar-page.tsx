@@ -19,8 +19,15 @@ export function CalendarPage() {
   const range = challenge.data ? { start: challenge.data.start_date, end: challenge.data.end_date } : null;
   const calendar = useCalendar(range);
 
-  if (challenge.error) return <ErrorState error={challenge.error} onRetry={() => void challenge.refetch()} />;
-  if (calendar.error) return <ErrorState error={calendar.error} onRetry={() => void calendar.refetch()} />;
+  const failed = challenge.error ? challenge : calendar.error ? calendar : null;
+
+  if (failed) {
+    return (
+      <Page title="Training">
+        <ErrorState error={failed.error} onRetry={() => void failed.refetch()} />
+      </Page>
+    );
+  }
   if (challenge.data === null) {
     return (
       <Page title="Training">
@@ -28,7 +35,7 @@ export function CalendarPage() {
           title="No challenge yet"
           body="Start your 20 weeks and every workout and rest day will appear here."
           action={
-            <Button asChild className="h-11">
+            <Button asChild>
               <Link to="/challenge">Set up my challenge</Link>
             </Button>
           }
@@ -63,7 +70,7 @@ function Calendar({ challenge, workouts }: { challenge: Challenge; workouts: Wor
       title="Training"
       description={`${challenge.split_name}, ${challenge.days_per_week} days a week for 20 weeks`}
       actions={
-        <Button asChild variant="outline" className="h-11">
+        <Button asChild variant="outline">
           <Link to="/training/exercises">
             <Dumbbell aria-hidden /> Exercises
           </Link>
@@ -77,7 +84,7 @@ function Calendar({ challenge, workouts }: { challenge: Challenge; workouts: Wor
               <TabsTrigger value="month">Month</TabsTrigger>
               <TabsTrigger value="week">Week</TabsTrigger>
             </TabsList>
-            <Button variant="ghost" className="h-11" onClick={() => show(view, currentWeekNumber(weeks, today))}>
+            <Button variant="ghost" onClick={() => show(view, currentWeekNumber(weeks, today))}>
               Go to today
             </Button>
           </div>

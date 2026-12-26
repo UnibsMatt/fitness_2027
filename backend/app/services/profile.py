@@ -19,7 +19,9 @@ TRAINING_FIELDS = (
 
 def read_exclusions(db: Session, user: User) -> ExclusionsIO:
     terms = db.scalars(
-        select(FoodExclusion.term).where(FoodExclusion.user_id == user.id).order_by(FoodExclusion.term)
+        select(FoodExclusion.term)
+        .where(FoodExclusion.user_id == user.id)
+        .order_by(FoodExclusion.term)
     )
     allergies = db.scalars(
         select(FoodAllergy).where(FoodAllergy.user_id == user.id).order_by(FoodAllergy.allergen)

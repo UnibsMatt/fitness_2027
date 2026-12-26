@@ -130,9 +130,7 @@ def _fill_week(
         )
         used: set[str] = set()
         for pattern in day.patterns:
-            exercise = choose(
-                pools[pattern], occurrence=seen[pattern], phase=week.phase, used=used
-            )
+            exercise = choose(pools[pattern], occurrence=seen[pattern], phase=week.phase, used=used)
             seen[pattern] += 1
             if exercise is None:
                 continue
@@ -198,7 +196,11 @@ def rebuild_upcoming(db: Session, ctx: UserContext) -> None:
 
 
 def apply_adaptation(
-    ctx: UserContext, previous: ChallengeWeek, week: ChallengeWeek, decision: str, reasons: list[str]
+    ctx: UserContext,
+    previous: ChallengeWeek,
+    week: ChallengeWeek,
+    decision: str,
+    reasons: list[str],
 ) -> None:
     """Adjusts the untouched workouts of `week`. Only "progress" may move to a harder phase."""
     week.adaptation = decision

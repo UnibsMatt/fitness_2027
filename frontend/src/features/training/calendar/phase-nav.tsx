@@ -24,7 +24,7 @@ export function PhaseNav({ challenge, weeks, unit, onStep, canGoBack, canGoForwa
       <Button
         variant="outline"
         size="icon"
-        className="size-11"
+       
         disabled={!canGoBack}
         onClick={() => onStep(-1)}
         aria-label={`Previous ${unit}`}
@@ -32,8 +32,8 @@ export function PhaseNav({ challenge, weeks, unit, onStep, canGoBack, canGoForwa
         <ChevronLeft aria-hidden />
       </Button>
       <div className="min-w-0 flex-1 text-center sm:text-left" aria-live="polite">
-        <h2 className="flex items-center justify-center gap-2 text-lg font-bold sm:justify-start">
-          <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-(--phase)">
+        <h2 className="flex items-center justify-center gap-2 text-lg sm:justify-start">
+          <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-phase">
             <span className="size-1.5 rounded-full bg-background" />
           </span>
           Month {first.phase}
@@ -47,7 +47,7 @@ export function PhaseNav({ challenge, weeks, unit, onStep, canGoBack, canGoForwa
       <Button
         variant="outline"
         size="icon"
-        className="size-11"
+       
         disabled={!canGoForward}
         onClick={() => onStep(1)}
         aria-label={`Next ${unit}`}

@@ -78,7 +78,9 @@ class ExclusionsIO(Schema):
 
 
 class ProfileInput(ExclusionsIO):
-    first_name: Annotated[str, StringConstraints(min_length=1, max_length=80, strip_whitespace=True)]
+    first_name: Annotated[
+        str, StringConstraints(min_length=1, max_length=80, strip_whitespace=True)
+    ]
     date_of_birth: date
     sex: Literal["female", "male", "other"] | None = None
     height_cm: float = Field(ge=100, le=250)

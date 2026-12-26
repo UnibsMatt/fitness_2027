@@ -9,7 +9,8 @@ interface GramsFieldProps {
   name: string;
   grams: number;
   disabled: boolean;
-  onCommit: (grams: number) => void;
+  /** Call `reset` to put the saved amount back when the change is refused. */
+  onCommit: (grams: number, reset: () => void) => void;
 }
 
 /** Saves on Enter or when focus leaves. Give it a key that includes the grams, so a saved value resets the draft. */
@@ -24,7 +25,7 @@ export function GramsField({ name, grams, disabled, onCommit }: GramsFieldProps)
     }
     const value = Number(draft);
     if (draft === "" || !Number.isFinite(value) || value < MIN || value > MAX) setDraft(saved);
-    else if (Math.round(value) !== Number(saved)) onCommit(Math.round(value));
+    else if (Math.round(value) !== Number(saved)) onCommit(Math.round(value), () => setDraft(saved));
   };
   return (
     <span className="flex items-center gap-1.5">

@@ -2,7 +2,15 @@ import uuid
 from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import ARRAY, CheckConstraint, ForeignKey, SmallInteger, String, Text, UniqueConstraint
+from sqlalchemy import (
+    ARRAY,
+    CheckConstraint,
+    ForeignKey,
+    SmallInteger,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -115,7 +123,9 @@ class Workout(IdMixin, TimestampMixin, Base):
     )
     title: Mapped[str] = mapped_column(String(80))
     scheduled_on: Mapped[date] = mapped_column(index=True)
-    status: Mapped[str] = mapped_column(String(20), default="planned")  # planned, started, completed
+    status: Mapped[str] = mapped_column(
+        String(20), default="planned"
+    )  # planned, started, completed
     started_at: Mapped[datetime | None]
     completed_at: Mapped[datetime | None]
 

@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121617;
+  --card: #1c2122;
+  --raised: #272e2f;
+  --border: #333b3c;
+  --control-border: #6d7876;
+  --foreground: #eef0ea;
+  --muted-foreground: #a3ada9;
+  --primary: #eef0ea;
+  --primary-foreground: #121617;
+  --destructive: #f0705f;
+  --destructive-foreground: #121617;
+  --plate-1: #2f9e63;
+  --plate-2: #c98d0a;
+  --plate-3: #3f7fe0;
+  --plate-4: #e0483e;
+  --plate-5: #8d79c9;
+  --dish: #e4e7df;
+  --dish-rim: #cfd4ca;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #e9ece6;
+  --card: #ffffff;
+  --raised: #dfe3dc;
+  --border: #cdd3ca;
+  --control-border: #7c8782;
+  --foreground: #161b1b;
+  --muted-foreground: #56605c;
+  --primary: #161b1b;
+  --primary-foreground: #ffffff;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --plate-1: #14703f;
+  --plate-2: #b97a00;
+  --plate-3: #2f6bd0;
+  --plate-4: #cf3a31;
+  --plate-5: #7a63bd;
+  --dish: #f4f5f1;
+  --dish-rim: #cdd3ca;
+}
+
+/* The current month's plate colour is the only accent on a screen. */
+:root { --phase: var(--plate-1); }
+[data-phase="1"] { --phase: var(--plate-1); }
+[data-phase="2"] { --phase: var(--plate-2); }
+[data-phase="3"] { --phase: var(--plate-3); }
+[data-phase="4"] { --phase: var(--plate-4); }
+[data-phase="5"] { --phase: var(--plate-5); }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--raised);
+  --color-popover-foreground: var(--foreground);
+  --color-raised: var(--raised);
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--raised);
+  --color-accent-foreground: var(--foreground);
+  --color-secondary: var(--raised);
+  --color-secondary-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--control-border);
+  --color-ring: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-phase: var(--phase);
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Hanken Grotesk Variable", system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --animate-plate-on: plate-on 250ms ease-out backwards;
+  --animate-press: press 200ms ease-out;
+  --animate-overlay-in: overlay-in 160ms ease-out;
+  --animate-pop-in: pop-in 160ms ease-out;
+  --animate-sheet-up: sheet-up 220ms ease-out;
+  --animate-sheet-side: sheet-side 220ms ease-out;
+}
+
+@keyframes plate-on { from { transform: translateX(28px); opacity: 0; } }
+@keyframes press { 40% { transform: scale(0.9); } }
+@keyframes overlay-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; scale: 0.97; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes sheet-side { from { transform: translateX(100%); } }
+
+/* Headings and big numerals: Archivo at full width. */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer base {
+  *, ::before, ::after { border-color: var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 { @apply display; text-wrap: balance; overflow-wrap: break-word; }
+  p { text-wrap: pretty; }
+  button, [role="button"], label, summary { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
