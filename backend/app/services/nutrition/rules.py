@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import UserContext
-from app.models import FoodAllergy, FoodExclusion
+from app.models import FoodAllergy, FoodExclusion, UserProfile
 from app.repositories import foods
 from app.services.nutrition.exclusions import Exclusions, Rules
 
@@ -20,7 +20,7 @@ def exclusions_for(db: Session, ctx: UserContext) -> Exclusions:
         .order_by(FoodExclusion.term)
     )
     rules = Rules(
-        diet=ctx.profile.diet,
+        diet=db.scalar(select(UserProfile.diet).where(UserProfile.user_id == ctx.user.id)),
         allergies={row.allergen: row.kind for row in allergies},
         terms=tuple(terms),
     )

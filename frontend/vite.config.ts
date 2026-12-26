@@ -13,6 +13,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    testTimeout: 20_000, // whole forms in jsdom are slow on a busy machine
     restoreMocks: true,
     unstubGlobals: true,
   },

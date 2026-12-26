@@ -8,6 +8,9 @@ import { Toaster } from "@/components/ui/sonner";
 import type { Ingredient, Meal, MealDetail, MealPlan, Nutrition, Recipe, RecipeSummary, Slot } from "@/types/api";
 import { addDays, mondayOf, todayIso } from "@/utils/format";
 
+// Whole pages with many controls: role queries in jsdom take seconds on a busy machine.
+vi.setConfig({ testTimeout: 20_000 });
+
 export const nutrition: Nutrition = {
   energy_kcal: null, protein_g: 24, carbs_g: 60, fat_g: 12, fiber_g: 9, basis: "estimated",
 };

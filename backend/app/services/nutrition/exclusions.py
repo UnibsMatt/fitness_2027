@@ -192,7 +192,7 @@ class Exclusions:
             return True
         if group.category and group.category in facts.categories:
             return True
-        if facts.curated:
+        if facts.curated and (group.allergens or group.tags or group.category):
             return False
         return any(
             mentions(text, words(word), language, group.literal)

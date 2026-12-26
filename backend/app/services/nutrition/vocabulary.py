@@ -204,6 +204,8 @@ GROUPS: tuple[Group, ...] = (
     _group("ham, prosciutto", "speck, parma ham"),
     _group("bacon, pancetta", "guanciale, lardons"),
     _group("anchovy, acciuga, alici, alice"),
+    _group("olive oil, olio d oliva, olio di oliva, evo oil, olio evo",
+           "olio extravergine d oliva, olio extravergine di oliva"),
     _group("wine, vino"),
     _group("sugar, zucchero"),
     _group("vinegar, aceto", "", "", "vinegar"),
@@ -229,6 +231,8 @@ LOOKALIKES: dict[str, tuple[str, ...]] = {
                      "cocoa butter, butter beans"),
     "burro": _split("burro di arachidi, burro di cacao, burro di mandorle, burro di nocciole"),
     "egg": _split("egg plant"),
+    "olive": _split("olive oil, olio d oliva, olio di oliva, olio extravergine d oliva, "
+                    "olio extravergine di oliva"),
     "noce": _split("noce moscata, noce di cocco"),
     "grano": _split("grano saraceno"),
     "wheat": _split("buck wheat"),

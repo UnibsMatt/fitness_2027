@@ -95,7 +95,7 @@ export function emptyProfile(): Partial<ProfileForm> {
 }
 
 export function toForm(profile: Profile): ProfileForm {
-  const { age: _age, reminders: _reminders, policy: _policy, ...input } = profile;
+  const { age, reminders, policy, ...input } = profile;
   return { ...input, exclusion_draft: "" };
 }
 

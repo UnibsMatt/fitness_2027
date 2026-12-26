@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
 
@@ -106,7 +106,7 @@ it("counts quick water taps in order and shows them at once", async () => {
   const add = await screen.findByRole("button", { name: /Add a glass/ });
   await user.click(add);
   await user.click(add);
-  expect(await screen.findByText("1")).toBeInTheDocument();
+  expect(await within(screen.getByRole("group", { name: "Water" })).findByText("1")).toBeInTheDocument();
   expect(saved.water_ml).toBe(500);
   first.release({});
   await waitFor(() => expect(saved.water_ml).toBe(1000));

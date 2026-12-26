@@ -30,7 +30,7 @@ beforeEach(() => {
 describe("logging sets", () => {
   it("saves the set, shows it and starts the rest timer", async () => {
     show();
-    fireEvent.change(await screen.findByLabelText(/^Weight in kg/), { target: { value: "12,5" } });
+    fireEvent.change(await screen.findByRole("textbox", { name: /^Weight in kg/ }), { target: { value: "12,5" } });
     click("Reps: 1 more");
     click("Log set 1 of 2");
     await waitFor(() =>
@@ -61,10 +61,15 @@ describe("logging sets", () => {
   });
 
   it("goes back to the saved state when a set cannot be saved", async () => {
-    vi.mocked(api.put).mockRejectedValue(new Error("Offline"));
+    let fail = () => {};
+    vi.mocked(api.put).mockImplementation(
+      () => new Promise((_resolve, reject) => (fail = () => reject(new Error("Offline")))),
+    );
     show();
     fireEvent.click(await findButton("Log set 1 of 2"));
     expect(await findButton("Log set 2 of 2")).toBeInTheDocument();
+    await waitFor(() => expect(api.put).toHaveBeenCalled());
+    fail();
     expect(await findButton("Log set 1 of 2")).toBeInTheDocument();
   });
 

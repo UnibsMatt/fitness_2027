@@ -13,11 +13,11 @@ interface ConfirmCheckProps {
 export function ConfirmCheck({ name, label, hint }: ConfirmCheckProps) {
   const id = useId();
   const { control } = useFormContext<ProfileForm>();
-  const { field, fieldState } = useController({ control, name });
+  const { field: { ref, value, onChange }, fieldState } = useController({ control, name });
   return (
     <div>
       <div className="flex gap-3 rounded-control border border-input p-4">
-        <Checkbox id={id} ref={field.ref} checked={field.value} onCheckedChange={(checked) => field.onChange(checked === true)} aria-describedby={`${id}-hint`} />
+        <Checkbox id={id} ref={ref} checked={value} onCheckedChange={(checked) => onChange(checked === true)} aria-describedby={`${id}-hint`} />
         <div>
           <label htmlFor={id} className="font-semibold">{label}</label>
           <p id={`${id}-hint`} className="text-sm text-muted-foreground">{hint}</p>
