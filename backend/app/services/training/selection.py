@@ -32,8 +32,11 @@ def candidates(
     usable = [e for e in library if e.pattern == pattern and is_available(e, equipment, policy)]
     return sorted(
         usable,
-        key=lambda e: (e.load_kind == "bodyweight", -e.level, KIND_ORDER.index(e.load_kind), e.key),
-    )
+        key=lambda e: (
+            e.load_kind == "bodyweight", -e.level, not e.equipment, KIND_ORDER.index(e.load_kind),
+            e.key,
+        ),
+    )  # fmt: skip
 
 
 def choose(

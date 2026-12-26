@@ -1,11 +1,13 @@
 import { Suspense, type ReactNode } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { ErrorState, PageSkeleton } from "@/components/layout/page";
+import { useSavedLocale } from "@/hooks/use-saved-locale";
 import { useUser } from "@/hooks/use-user";
 import type { User } from "@/types/api";
 
 function WithUser({ children }: { children: (user: User | null) => ReactNode }) {
   const user = useUser();
+  useSavedLocale(user.data);
   if (user.isPending) return <PageSkeleton />;
   if (user.isError) {
     return (

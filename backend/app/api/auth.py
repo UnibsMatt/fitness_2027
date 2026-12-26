@@ -21,7 +21,7 @@ REFRESH_PATH = "/api/auth"
 
 
 def user_out(user: User) -> UserOut:
-    return UserOut(id=user.id, email=user.email, onboarded=user.profile is not None)
+    return UserOut(id=user.id, email=user.email, onboarded=user.profile is not None, locale=user.locale)
 
 
 def _set_cookie(response: Response, name: str, value: str, *, path: str = "/", http_only=True):

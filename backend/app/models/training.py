@@ -73,6 +73,8 @@ class TrainingPlan(IdMixin, TimestampMixin, Base):
     version: Mapped[int] = mapped_column(SmallInteger, default=1)
     name: Mapped[str] = mapped_column(String(80))
     days_per_week: Mapped[int] = mapped_column(SmallInteger)
+    # Which version of the session rules built this plan; older plans are rebuilt once.
+    rules_version: Mapped[int] = mapped_column(SmallInteger, server_default="1")
 
     challenge: Mapped[Challenge] = relationship(back_populates="plans")
     days: Mapped[list["TrainingDay"]] = relationship(

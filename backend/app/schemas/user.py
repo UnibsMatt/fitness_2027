@@ -16,6 +16,7 @@ Equipment = Literal[
     "dumbbells", "barbell", "rack", "bench", "kettlebell", "machines", "cables", "bands",
     "pullup_bar",
 ]  # fmt: skip
+Locale = Literal["en", "it"]
 Goal = Literal[
     "build_strength", "build_muscle", "general_fitness", "endurance", "mobility", "build_habit"
 ]
@@ -51,10 +52,15 @@ class DeleteAccountInput(Input):
     password: Annotated[str, StringConstraints(max_length=128, strip_whitespace=False)]
 
 
+class LocaleInput(Input):
+    locale: Locale
+
+
 class UserOut(Schema):
     id: uuid.UUID
     email: str
     onboarded: bool
+    locale: Locale | None  # None until a language is saved
 
 
 class AllergyItem(Schema):
@@ -91,7 +97,7 @@ class ProfileInput(ExclusionsIO):
     equipment: list[Equipment]
     days_per_week: Literal[3, 4, 5]
     training_weekdays: list[Annotated[int, Field(ge=0, le=6)]]
-    session_minutes: Literal[30, 45, 60, 75, 90]
+    session_minutes: Literal[30, 45, 60, 75, 90, 105, 120]
     needs_professional_review: bool = False
     guardian_confirmed: bool = False
     diet: Literal["omnivore", "pescatarian", "vegetarian", "vegan"] = "omnivore"

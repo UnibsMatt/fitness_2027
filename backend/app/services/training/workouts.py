@@ -27,7 +27,7 @@ from app.schemas.training import (
     WorkoutOut,
     WorkoutSummaryOut,
 )
-from app.services.challenge.plans import week_target
+from app.services.challenge.plans import fit_session, week_target
 from app.services.training.prescription import WARM_UP_MINUTES, Target, estimated_seconds
 from app.services.training.selection import candidates, is_available, owned_equipment
 from app.services.training.suggestions import suggest
@@ -245,6 +245,19 @@ def workout_alternatives(
     return [e for e in options if e.id not in present]
 
 
+def _refit(ctx: UserContext, item: WorkoutExercise) -> None:
+    """Sets the targets of a swapped exercise. A session in progress keeps its other targets."""
+    workout = item.workout
+    if workout.status == "planned":
+        fit_session(ctx, workout.week, workout)
+        return
+    if item.exercise.pattern == "conditioning":
+        return  # same block of time on another machine
+    target = week_target(ctx, workout.week, item.exercise)
+    item.target_sets, item.target_min = target.sets, target.minimum
+    item.target_max, item.rest_seconds = target.maximum, target.rest_seconds
+
+
 def replace_exercise(
     db: Session,
     ctx: UserContext,
@@ -279,8 +292,6 @@ def replace_exercise(
         if any(e.exercise_id == replacement.id for e in each.workout.exercises):
             continue
         each.exercise = replacement
-        target = week_target(ctx, each.workout.week, replacement)
-        each.target_sets, each.target_min = target.sets, target.minimum
-        each.target_max, each.rest_seconds = target.maximum, target.rest_seconds
+        _refit(ctx, each)
     db.commit()
     return detail(db, ctx, workout)

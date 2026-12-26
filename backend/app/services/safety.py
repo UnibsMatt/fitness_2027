@@ -8,6 +8,7 @@ from app.models import UserProfile
 MINIMUM_AGE = 14
 ADULT_AGE = 18
 OLDER_ADULT_AGE = 65
+GYM_SESSION_MINUTES = 90
 
 
 @dataclass(frozen=True)
@@ -20,6 +21,9 @@ class SafetyPolicy:
     minimum_reps: int
     maximum_sets: int
     maximum_level: int
+    minimum_session_minutes: int
+    maximum_session_minutes: int
+    maximum_cardio_seconds: int
 
 
 def age_on(born: date, day: date) -> int:
@@ -56,4 +60,10 @@ def policy_for(profile: UserProfile, today: date) -> SafetyPolicy:
         minimum_reps=8 if cautious else 6,
         maximum_sets=3 if cautious else 5,
         maximum_level=min(level, 1 if cautious else 3),
+        # A trip to the gym is a full session, unless age or health is a reason to do less.
+        minimum_session_minutes=30
+        if cautious or profile.gym_access == "home"
+        else GYM_SESSION_MINUTES,
+        maximum_session_minutes=90 if cautious else 120,
+        maximum_cardio_seconds=(25 if cautious else 60) * 60,
     )

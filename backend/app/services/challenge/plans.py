@@ -22,16 +22,21 @@ from app.models import (
 )
 from app.services.challenge.phases import TOTAL_WEEKS, is_deload, phase_of
 from app.services.training.prescription import (
+    MINIMUM_CARDIO_SECONDS,
     WARM_UP_MINUTES,
+    SessionItem,
     Target,
+    balance,
+    cardio_reserve,
     estimated_seconds,
     lighter_phase,
     prescribe,
 )
 from app.services.training.selection import candidates, choose, owned_equipment
-from app.services.training.splits import SESSION_ORDER, SPLITS, prioritised_patterns
+from app.services.training.splits import SESSION_ORDER, SPLITS, fixed_patterns, prioritised_patterns
 
 FULLEST_PHASE = 4
+RULES_VERSION = 2  # 2: gym sessions of 90 minutes or more, with abs and cardio every time
 
 
 def current_challenge(db: Session, user_id: uuid.UUID) -> Challenge | None:
@@ -62,16 +67,33 @@ def week_target(ctx: UserContext, week: ChallengeWeek, exercise: Exercise) -> Ta
     )
 
 
+def fit_session(ctx: UserContext, week: ChallengeWeek, workout: Workout) -> None:
+    """Gives every exercise this week's target, then fills the session to its chosen length."""
+    items = [
+        SessionItem(e.exercise.pattern, e.exercise.unit, week_target(ctx, week, e.exercise))
+        for e in workout.exercises
+    ]
+    balance(items, ctx.profile.session_minutes, ctx.policy.maximum_cardio_seconds)
+    for exercise, item in zip(workout.exercises, items, strict=True):
+        exercise.target_sets = item.target.sets
+        exercise.target_min = item.target.minimum
+        exercise.target_max = item.target.maximum
+        exercise.rest_seconds = item.target.rest_seconds
+
+
 def _patterns_that_fit(
-    ctx: UserContext, patterns: list[str], pools: dict[str, list[Exercise]]
+    ctx: UserContext,
+    patterns: list[str],
+    pools: dict[str, list[Exercise]],
+    *,
+    endurance: bool = False,
 ) -> list[str]:
     """Keeps patterns in priority order while the fullest phase still fits the session length."""
-    budget = (ctx.profile.session_minutes - WARM_UP_MINUTES) * 60
-    kept: list[str] = []
-    for pattern in patterns:
-        if len(pools[pattern]) <= kept.count(pattern):
-            continue
-        slowest = max(
+    minutes = ctx.profile.session_minutes
+    budget = (minutes - WARM_UP_MINUTES) * 60
+
+    def slowest(pattern: str) -> int:
+        return max(
             estimated_seconds(
                 prescribe(
                     pattern, e.unit, e.rest_seconds, phase=FULLEST_PHASE,
@@ -81,10 +103,19 @@ def _patterns_that_fit(
             )
             for e in pools[pattern][:3]
         )  # fmt: skip
-        if slowest > budget and len(kept) >= 2:
+
+    fixed = fixed_patterns(minutes)
+    kept = list(fixed)
+    budget -= sum(slowest(p) for p in fixed)
+    budget -= cardio_reserve(minutes, endurance=endurance) - MINIMUM_CARDIO_SECONDS
+    for pattern in patterns:
+        if len(pools[pattern]) <= kept.count(pattern):
+            continue
+        seconds = slowest(pattern)
+        if seconds > budget and len(kept) > len(fixed):
             continue
         kept.append(pattern)
-        budget -= slowest
+        budget -= seconds
     return sorted(kept, key=SESSION_ORDER.index)
 
 
@@ -100,12 +131,17 @@ def _add_training_plan(
     name, templates = SPLITS[ctx.profile.days_per_week]
     goals = list(db.scalars(select(FitnessGoal.kind).where(FitnessGoal.user_id == ctx.user.id)))
     plan = TrainingPlan(
-        name=name, days_per_week=ctx.profile.days_per_week, version=len(challenge.plans) + 1
+        name=name,
+        days_per_week=ctx.profile.days_per_week,
+        version=len(challenge.plans) + 1,
+        rules_version=RULES_VERSION,
     )
     for position, (weekday, template) in enumerate(
         zip(ctx.profile.training_weekdays, templates, strict=True)
     ):
-        patterns = _patterns_that_fit(ctx, prioritised_patterns(template, goals), pools)
+        patterns = _patterns_that_fit(
+            ctx, prioritised_patterns(template, goals), pools, endurance="endurance" in goals
+        )
         plan.days.append(
             TrainingDay(position=position, weekday=weekday, title=template.title, patterns=patterns)
         )
@@ -120,11 +156,13 @@ def _fill_week(
     plan: TrainingPlan,
     pools: dict[str, list[Exercise]],
     not_before: date,
+    moved: dict[tuple[int, int], date] | None = None,
 ) -> None:
     taken = {w.scheduled_on for w in week.workouts}
     seen: Counter[str] = Counter()
     for day in plan.days:
-        scheduled_on = week.starts_on + timedelta(days=day.weekday)
+        usual_day = week.starts_on + timedelta(days=day.weekday)
+        scheduled_on = (moved or {}).get((week.number, day.position), usual_day)
         workout = Workout(
             user_id=ctx.user.id, training_day_id=day.id, title=day.title, scheduled_on=scheduled_on
         )
@@ -135,17 +173,10 @@ def _fill_week(
             if exercise is None:
                 continue
             used.add(exercise.key)
-            target = week_target(ctx, week, exercise)
             workout.exercises.append(
-                WorkoutExercise(
-                    position=len(workout.exercises),
-                    exercise=exercise,
-                    target_sets=target.sets,
-                    target_min=target.minimum,
-                    target_max=target.maximum,
-                    rest_seconds=target.rest_seconds,
-                )
+                WorkoutExercise(position=len(workout.exercises), exercise=exercise)
             )
+        fit_session(ctx, week, workout)
         if scheduled_on >= not_before and scheduled_on not in taken:
             week.workouts.append(workout)
 
@@ -169,6 +200,7 @@ def start_challenge(db: Session, ctx: UserContext, start: str) -> Challenge:
                 is_deload=is_deload(number),
             )
         )
+    _apply_minimum_length(ctx)
     pools = _pools(db, ctx)
     plan = _add_training_plan(db, ctx, challenge, pools)
     for week in challenge.weeks:
@@ -177,7 +209,31 @@ def start_challenge(db: Session, ctx: UserContext, start: str) -> Challenge:
     return challenge
 
 
-def rebuild_upcoming(db: Session, ctx: UserContext) -> None:
+def _apply_minimum_length(ctx: UserContext) -> None:
+    """Profiles saved before gym sessions had a minimum length may still ask for less."""
+    ctx.profile.session_minutes = max(
+        ctx.profile.session_minutes, ctx.policy.minimum_session_minutes
+    )
+
+
+def upgrade(db: Session, ctx: UserContext, challenge: Challenge) -> None:
+    """Rebuilds the untouched workouts once when the plan was made with older session rules."""
+    if challenge.plans[-1].rules_version >= RULES_VERSION:
+        return
+    _apply_minimum_length(ctx)
+    positions = {day.id: day.position for plan in challenge.plans for day in plan.days}
+    moved = {
+        (week.number, positions[w.training_day_id]): w.scheduled_on
+        for week in challenge.weeks
+        for w in week.workouts
+        if w.status == "planned" and w.training_day_id in positions
+    }
+    rebuild_upcoming(db, ctx, moved)
+
+
+def rebuild_upcoming(
+    db: Session, ctx: UserContext, moved: dict[tuple[int, int], date] | None = None
+) -> None:
     """After a profile change: replaces untouched workouts from today on, keeps everything else."""
     challenge = active_challenge(db, ctx.user.id)
     if not challenge:
@@ -191,7 +247,7 @@ def rebuild_upcoming(db: Session, ctx: UserContext) -> None:
     plan = _add_training_plan(db, ctx, challenge, pools)
     for week in challenge.weeks:
         if week.starts_on + timedelta(days=7) > ctx.today:
-            _fill_week(ctx, week, plan, pools, ctx.today)
+            _fill_week(ctx, week, plan, pools, ctx.today, moved)
     db.commit()
 
 
@@ -211,13 +267,8 @@ def apply_adaptation(
         else lighter_phase(week.phase, previous.prescription_phase)
     )
     for workout in week.workouts:
-        if workout.status != "planned":
-            continue
-        for item in workout.exercises:
-            target = week_target(ctx, week, item.exercise)
-            item.target_sets = target.sets
-            item.target_min = target.minimum
-            item.target_max = target.maximum
+        if workout.status == "planned":
+            fit_session(ctx, week, workout)
 
 
 def stop_challenge(db: Session, ctx: UserContext) -> Challenge:

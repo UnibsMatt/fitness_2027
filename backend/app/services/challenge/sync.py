@@ -70,6 +70,7 @@ def sync_user(db: Session, ctx: UserContext) -> None:
         _close_finished_weeks(db, ctx, challenge)
         if challenge.status != "active":
             return
+        plans.upgrade(db, ctx, challenge)
         monday = monday_of(ctx.today)
         _plan_meals(db, ctx, max(monday, challenge.start_date))
         if ctx.today.weekday() == SUNDAY and challenge.start_date <= ctx.today:

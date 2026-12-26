@@ -34,7 +34,7 @@ PROFILE = {
     "equipment": ["dumbbells", "barbell", "rack", "bench", "machines", "cables", "bands"],
     "days_per_week": 3,
     "training_weekdays": [0, 2, 4],
-    "session_minutes": 60,
+    "session_minutes": 90,
     "needs_professional_review": False,
     "guardian_confirmed": False,
     "diet": "omnivore",

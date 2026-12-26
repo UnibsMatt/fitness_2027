@@ -1,5 +1,22 @@
 /** The one place that talks to the backend: cookies, CSRF header, a single token refresh and readable errors. */
 
+import { locale, messages } from "@/i18n";
+
+const t = messages(
+  {
+    offline: "We can't reach Fiveplate. Check your connection and try again.",
+    session: "We couldn't confirm your session. Please try again.",
+    tooMany: "Too many attempts. Wait a minute and try again.",
+    server: "Something went wrong on our side. Please try again.",
+  },
+  {
+    offline: "Non riusciamo a raggiungere Fiveplate. Controlla la connessione e riprova.",
+    session: "Non siamo riusciti a confermare la tua sessione. Riprova.",
+    tooMany: "Troppi tentativi. Aspetta un minuto e riprova.",
+    server: "Qualcosa è andato storto da parte nostra. Riprova.",
+  },
+);
+
 export class ApiError extends Error {
   readonly status: number; // 0 when the request never reached the server
 
@@ -27,7 +44,7 @@ function csrfCookie(): string {
 }
 
 async function send(method: Method, path: string, body?: unknown): Promise<Response> {
-  const headers: Record<string, string> = { Accept: "application/json" };
+  const headers: Record<string, string> = { Accept: "application/json", "Accept-Language": locale };
   try {
     if (method !== "GET") {
       if (!csrfCookie()) await fetch("/api/auth/csrf", { credentials: "same-origin" });
@@ -41,7 +58,7 @@ async function send(method: Method, path: string, body?: unknown): Promise<Respo
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(0, "We can't reach Fiveplate. Check your connection and try again.");
+    throw new ApiError(0, t.offline);
   }
 }
 
@@ -51,7 +68,7 @@ function refreshSession(): Promise<boolean> {
     .then((response) => {
       if (response.ok) return true;
       if (response.status === 401 || response.status === 403) return false;
-      throw new ApiError(response.status, "We couldn't confirm your session. Please try again.");
+      throw new ApiError(response.status, t.session);
     })
     .finally(() => {
       refreshing = null;
@@ -70,8 +87,8 @@ async function errorFrom(response: Response): Promise<ApiError> {
     const messages = detail.map((item: { msg?: string }) => item.msg?.replace(/^Value error, /, "")).filter(Boolean);
     if (messages.length) return new ApiError(response.status, messages.join(". "));
   }
-  if (response.status === 429) return new ApiError(429, "Too many attempts. Wait a minute and try again.");
-  return new ApiError(response.status, "Something went wrong on our side. Please try again.");
+  if (response.status === 429) return new ApiError(429, t.tooMany);
+  return new ApiError(response.status, t.server);
 }
 
 async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {

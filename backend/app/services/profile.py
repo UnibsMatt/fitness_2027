@@ -62,6 +62,16 @@ def _check_age(data: ProfileInput) -> None:
         data.weight_kg = None
 
 
+def _check_session_length(ctx: UserContext) -> None:
+    minutes, policy = ctx.profile.session_minutes, ctx.policy
+    if minutes < policy.minimum_session_minutes:
+        raise DomainError(f"Gym sessions last at least {policy.minimum_session_minutes} minutes.")
+    if minutes > policy.maximum_session_minutes:
+        raise DomainError(
+            f"Choose a session of at most {policy.maximum_session_minutes} minutes for now."
+        )
+
+
 def save_profile(db: Session, user: User, data: ProfileInput) -> ProfileOut:
     _check_age(data)
     profile = user.profile
@@ -80,6 +90,7 @@ def save_profile(db: Session, user: User, data: ProfileInput) -> ProfileOut:
     db.expire(user)
 
     ctx = user_context(user)
+    _check_session_length(ctx)
     if is_new:
         db.commit()
     else:

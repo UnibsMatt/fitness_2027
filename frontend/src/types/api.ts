@@ -1,4 +1,4 @@
-/** Shapes returned by the API. Dates are "YYYY-MM-DD"; weekdays are 0 = Monday to 6 = Sunday. */
+/** Shapes returned by the API. Texts, names and titles arrive in the user's language. Dates are "YYYY-MM-DD"; weekdays are 0 = Monday to 6 = Sunday. */
 
 export type Experience = "beginner" | "intermediate" | "advanced";
 export type Diet = "omnivore" | "pescatarian" | "vegetarian" | "vegan";
@@ -15,7 +15,7 @@ export type FoodCategory = "vegetables" | "fruit" | "protein" | "dairy" | "grain
 export type Decision = "recover" | "hold" | "progress";
 export type ReminderKind = "workout" | "meal_plan" | "sunday_prep" | "log_workout" | "weekly_review";
 
-export interface User { id: string; email: string; onboarded: boolean }
+export interface User { id: string; email: string; onboarded: boolean; locale: "en" | "it" | null }
 
 export interface ProfileInput {
   first_name: string;
@@ -29,7 +29,7 @@ export interface ProfileInput {
   equipment: Equipment[];
   days_per_week: 3 | 4 | 5;
   training_weekdays: number[]; // exactly days_per_week entries
-  session_minutes: 30 | 45 | 60 | 75 | 90;
+  session_minutes: 30 | 45 | 60 | 75 | 90 | 105 | 120; // 90 or more at a gym, unless age or health allows less
   needs_professional_review: boolean; // the user reports a condition, injury, pregnancy or medication
   guardian_confirmed: boolean; // must be true for ages 14-17; under 14 is rejected
   diet: Diet;

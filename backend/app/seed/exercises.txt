@@ -240,3 +240,71 @@ bike_easy | Easy steady cardio | conditioning | heart, legs | none | 1 | bodywei
 d: Walking, cycling or rowing at a pace where you can still talk.
 t: Start slowly. / Settle at a pace where you can speak in full sentences. / Ease down for the last minute.
 c: Slow down if you cannot talk comfortably.
+crunch | Crunch | abs | abs | none | 1 | bodyweight | reps | 45
+d: A short curl of the upper body that works the front of the abs.
+t: Lie down with knees bent and hands by your ears. / Lift your shoulder blades off the floor. / Lower slowly without dropping.
+c: Look at the ceiling and never pull on your neck.
+reverse_crunch | Reverse crunch | abs | abs | none | 1 | bodyweight | reps | 45
+d: Curls the hips towards the ribs to work the lower part of the abs.
+t: Lie down with knees over your hips. / Curl your hips off the floor. / Lower them slowly.
+c: Don't swing your legs. Make the movement smaller if your back arches.
+bicycle_crunch | Slow bicycle crunch | abs | abs, obliques | none | 1 | bodyweight | reps | 45
+d: Adds a twist so the sides of the trunk work too.
+t: Lift your shoulders and knees. / Turn one shoulder towards the opposite knee. / Switch sides slowly.
+c: Turn from your ribs, not from your neck.
+heel_taps | Alternating heel taps | abs | obliques, abs | none | 1 | bodyweight | reps | 45
+d: Small side bends on the floor for the sides of the abs.
+t: Lie down with knees bent and shoulders just off the floor. / Reach one hand to your heel. / Switch sides with control.
+c: Rest your head down between sets if your neck gets tired.
+cable_crunch | Kneeling cable crunch | abs | abs | cables | 1 | machine | reps | 60
+d: A crunch against a cable, so you can add load in small steps.
+t: Kneel facing the cable with the rope by your head. / Curl your ribs towards your hips. / Return slowly.
+c: Bend your trunk, not your hips, and start light.
+ab_machine | Abdominal machine crunch | abs | abs | machines | 1 | machine | reps | 60
+d: A guided crunch with a load you can adjust.
+t: Set the seat so the pivot lines up with your waist. / Curl forward with your abs. / Return without letting the weight drop.
+c: Keep the load light enough to pause at the bottom.
+lying_leg_raise | Lying leg raise | abs | abs, hip flexors | none | 2 | bodyweight | reps | 60
+d: Lowers the legs while the abs keep the back still.
+t: Lie down and press your lower back to the floor. / Lift your legs until they point up. / Lower only as far as your back stays flat.
+c: Bend your knees if your back lifts off the floor.
+hanging_knee_raise | Hanging knee raise | abs | abs, grip | pullup_bar | 2 | bodyweight | reps | 75
+d: Lifts the knees while you hang from a bar.
+t: Hang with your shoulders active. / Bring your knees up and curl your hips. / Lower without swinging.
+c: Stop when your grip or shoulders get tired.
+treadmill_walk | Incline treadmill walk | conditioning | heart, legs, glutes | machines | 1 | bodyweight | seconds | 60
+d: A brisk uphill walk that raises your heart rate with little impact.
+t: Start flat, then raise the incline a little at a time. / Take steady steps with a tall chest. / Keep a pace at which you can still speak in sentences.
+c: Use the safety clip, and slow down before you step off.
+stationary_bike | Stationary bike | conditioning | heart, legs | machines | 1 | bodyweight | seconds | 60
+d: Steady cycling that is easy on the joints.
+t: Set the saddle at hip height. / Pedal smoothly with relaxed shoulders. / Keep a pace at which you can still speak in sentences.
+c: Raise the saddle if your knees feel cramped.
+elliptical | Elliptical trainer | conditioning | heart, legs, arms | machines | 1 | bodyweight | seconds | 60
+d: Low-impact cardio that uses the arms and legs together.
+t: Keep your whole foot on the pedal. / Push and pull the handles gently. / Keep a pace at which you can still speak in sentences.
+c: Hold the fixed handles while you get on and off.
+rowing_machine | Easy rowing | conditioning | heart, back, legs | machines | 1 | bodyweight | seconds | 60
+d: Steady rowing that works the whole body.
+t: Push with your legs first. / Lean back slightly, then pull to your ribs. / Return arms, trunk, then legs.
+c: Keep your back long, and ease off if it gets tired.
+stair_climber | Stair climber | conditioning | heart, glutes, legs | machines | 2 | bodyweight | seconds | 60
+d: Steady climbing that works the heart and the glutes.
+t: Stand tall with your whole foot on the step. / Climb at an even pace. / Rest your hands lightly on the rails.
+c: Start slowly, and stop the steps before you get off.
+treadmill_jog | Easy run-walk | conditioning | heart, legs, calves | machines | 2 | bodyweight | seconds | 60
+d: Easy running with walking breaks, to build endurance step by step.
+t: Walk for three minutes to begin. / Run easily for three minutes, then walk for one. / Repeat, and walk the last three minutes.
+c: Walk instead if you feel pain in your knees, shins or feet.
+march_in_place | Low-impact marching | conditioning | heart, legs | none | 1 | bodyweight | seconds | 60
+d: Marching on the spot and side steps, for cardio without equipment.
+t: March with your arms swinging. / Switch to side steps every minute. / Keep a pace at which you can still speak in sentences.
+c: Keep your steps low if your knees or hips complain.
+cat_cow | Cat-cow | mobility | back | none | 1 | bodyweight | reps | 20
+d: Moves the spine gently on hands and knees.
+t: Breathe out and round your back. / Breathe in and let your chest open. / Move slowly between the two.
+c: Stay in a range that feels easy.
+hamstring_stretch | Lying hamstring stretch | mobility | hamstrings | none | 1 | bodyweight | seconds | 20
+d: Stretches the back of the thigh with the spine supported.
+t: Lie down and hold one thigh. / Straighten that knee until you feel a gentle pull. / Breathe, then switch legs.
+c: Keep a small bend in the knee and never bounce.
